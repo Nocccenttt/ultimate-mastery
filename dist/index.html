@@ -98,7 +98,7 @@
       <table class="compare-table collapsed" id="compare-table">
         <caption class="sr-only">What Success Blueprint, Ultimate Mastery and Ultimate Mastery Plus include</caption>
         <thead>
-          <tr><th scope="col"><span class="sr-only">Included</span></th><th scope="col">Success Blueprint<small>$99/mo.</small></th><th scope="col" class="um">Ultimate Mastery<small>$199/mo.</small></th><th scope="col" class="plus">Ultimate Mastery Plus<small>$399/mo.</small></th></tr>
+          <tr><th scope="col"><span class="sr-only">Included</span></th><th scope="col">Success Blueprint<small>$99/mo.</small></th><th scope="col" class="um">Ultimate Mastery<small>$199/mo.</small></th><th scope="col" class="plus"><span class="long">Ultimate Mastery </span>Plus<small>$399/mo.</small></th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">The Success Blueprint course and workbook</th><td><span class="yes" role="img" aria-label="Included"></span></td><td class="um"><span class="yes" role="img" aria-label="Included"></span></td><td class="plus"><span class="yes" role="img" aria-label="Included"></span></td></tr>
@@ -237,20 +237,6 @@
   </div>
 </section>
 
-<section class="section next-steps" aria-labelledby="steps-title">
-  <div class="wrap">
-    <div class="split-head reveal">
-      <div><p class="overline">AFTER YOU JOIN</p><h2 id="steps-title">Day one. <span class="muted">Here’s what opens.</span></h2></div>
-      <p>No waiting for a start date. The library, the workbooks and the rooms are there from the moment you join.</p>
-    </div>
-    <ol class="steps">
-      <li class="reveal"><span class="step-no" aria-hidden="true">1</span><h3>Join Ultimate Mastery.</h3><p>One membership at $199 a month, billed monthly in US dollars.</p></li>
-      <li class="reveal"><span class="step-no" aria-hidden="true">2</span><h3>Open all seven courses.</h3><p>Every course opens the moment you join, each with its own downloadable workbook.</p></li>
-      <li class="reveal"><span class="step-no" aria-hidden="true">3</span><h3>Take your seat in the room.</h3><p>Join both live masterminds in person or by live stream, and the inner circle between them. Recordings of every session stay there for you.</p></li>
-    </ol>
-  </div>
-</section>
-
 <section class="section enroll" id="pricing" aria-labelledby="pricing-title">
   <div class="wrap enroll-grid">
     <div class="enroll-copy reveal">
@@ -275,6 +261,14 @@
       <button class="button wide" type="button" data-join>Join Ultimate Mastery <span aria-hidden="true">→</span></button>
       <p class="fineprint">Renewal and cancellation terms will be confirmed before enrollment opens. Read the draft <a href="terms.html">membership terms</a> and <a href="refunds.html">refund policy</a>. Live event tickets, including Power Talks, are sold separately.</p>
     </div>
+  </div>
+  <div class="wrap day-one" aria-labelledby="steps-title" role="group">
+    <h3 class="day-one-title reveal" id="steps-title">Day one. <span class="muted">Here’s what opens.</span></h3>
+    <ol class="steps">
+      <li class="reveal"><span class="step-no" aria-hidden="true">1</span><h4>Join Ultimate Mastery.</h4><p>One membership at $199 a month, billed monthly in US dollars.</p></li>
+      <li class="reveal"><span class="step-no" aria-hidden="true">2</span><h4>Open all seven courses.</h4><p>Every course opens the moment you join, each with its own downloadable workbook.</p></li>
+      <li class="reveal"><span class="step-no" aria-hidden="true">3</span><h4>Take your seat in the room.</h4><p>Join both live masterminds in person or by live stream, and the inner circle between them. Recordings of every session stay there for you.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -330,7 +324,7 @@
   <p><strong>Ultimate Mastery</strong><span>$199/mo · Billed monthly</span></p>
   <button class="button small" type="button" data-join>Join <span aria-hidden="true">↗</span></button>
 </aside>
-<dialog id="course-dialog" aria-labelledby="course-title"><button class="close round" type="button" data-close aria-label="Close course details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><div id="course-detail"></div></dialog>
+<dialog id="course-dialog" aria-labelledby="course-title"><div class="cd-sheet" aria-hidden="true"></div><button class="close round" type="button" data-close aria-label="Close course details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><div id="course-detail"></div></dialog>
 <dialog id="enroll-dialog" aria-labelledby="enroll-title"><button class="close round" type="button" data-close aria-label="Close membership preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><div class="checkout-shell"><div class="checkout-intro"><p class="overline">YOUR NEXT CHAPTER</p><h2 id="enroll-title">Make room <br>for everything.</h2><p>Membership checkout preview</p><div class="order-summary"><span>Ultimate Mastery</span><strong>$199</strong><span>USD per month</span></div><p class="fineprint">Design preview only. No payment or membership will be created.</p></div><div class="checkout-panel"><form id="enroll-form"><p class="step-label">STEP 1 OF 2 · YOUR DETAILS</p><h3>A little about you.</h3><label>Full name<input name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></label><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label><button class="button wide" type="submit">Review membership</button><p class="fineprint">Your details stay in this browser preview and are not submitted.</p></form><section id="review" hidden><p class="step-label">STEP 2 OF 2 · REVIEW</p><h3>Everything in view.</h3><p class="review-person"><strong id="review-name"></strong><span id="review-email"></span></p><ul class="checklist" id="review-benefits"></ul><p class="fineprint">Payment options, renewal and cancellation terms will appear here when live enrollment is connected.</p><button class="button wide" type="button" id="finish-preview">Finish preview</button><button class="text-link edit-details" type="button" id="edit-details">Edit your details</button></section><section id="complete" hidden aria-live="polite"><span class="success-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><p class="overline">PREVIEW COMPLETE</p><h3>Your next chapter<br>looks good on you.</h3><p>You’ve reached the end of the membership preview. No payment was collected and no account was created.</p><button class="button wide" type="button" data-close>Back to the page</button></section></div></div></dialog>
 </body>
 </html>

@@ -38,5 +38,19 @@ export async function membershipSmoke(page) {
   assert.match(await page.locator('#complete').innerText(), /No payment was collected and no account was created/);
   await page.getByRole('button', {name: 'Back to the page', exact: true}).click();
   await page.locator('#enroll-dialog').waitFor({state: 'hidden'});
-  return {passed: true, checks: ['one price to buy ($199); $99 only in the table, $399 only in the table and Plus teaser', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes']};
+
+  // Course detail: opens from a tile, steps through all seven (wrapping), closes back to the tile it shows.
+  const dialog = page.locator('#course-dialog');
+  await page.locator('#collection .unlock').nth(2).click();
+  await dialog.waitFor({state: 'visible'});
+  assert.equal(await dialog.getByRole('heading', {level: 2}).innerText(), 'Self Mastery');
+  assert.equal(await dialog.locator('.cd-count').innerText(), '3 of 7');
+  await dialog.getByRole('button', {name: 'Next course', exact: true}).click();
+  assert.equal(await dialog.getByRole('heading', {level: 2}).innerText(), 'Sales Mastery');
+  for (let i = 0; i < 4; i++) await dialog.getByRole('button', {name: 'Previous course', exact: true}).click();
+  assert.equal(await dialog.locator('.cd-count').innerText(), '7 of 7');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state: 'hidden'});
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.course), '6');
+  return {passed: true, checks: ['one price to buy ($199); $99 only in the table, $399 only in the table and Plus teaser', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes', 'course detail steps and returns focus']};
 }

@@ -3,11 +3,11 @@
 const courses = [
   {name: 'The Success Blueprint', tag: 'YOUR FOUNDATION', line: 'Start with your patterns.', image: 'workbook.webp', description: 'Explore the Success Blueprint course alongside its downloadable workbook. Build a practice of noticing your patterns and applying what you learn.'},
   {name: '10 Powerful Skills', tag: 'EXPAND YOUR TOOLKIT', line: 'Make room for new capabilities.', image: 'teaching.webp', description: 'Explore 10 Powerful Skills as part of your course library, with its own downloadable workbook.'},
-  {name: 'Self Mastery', tag: 'START WITH YOU', line: 'A deeper look inward.', image: 'self.webp', description: 'Continue your personal learning with Self Mastery. Work through the online course and its accompanying downloadable workbook.'},
-  {name: 'Sales Mastery', tag: 'GROW YOUR PRACTICE', line: 'Build your sales toolkit.', image: 'coaching.webp', description: 'Access the Sales Mastery online course and its downloadable workbook, and put each lesson into practice.'},
-  {name: 'Art of Persuasion', tag: 'CONNECT WITH PURPOSE', line: 'Explore the way you communicate.', image: 'community.webp', description: 'Discover Art of Persuasion in your course library and use its downloadable workbook to put your learning into practice.'},
+  {name: 'Self Mastery', tag: 'START WITH YOU', line: 'A deeper look inward.', image: 'c-self.webp', description: 'Continue your personal learning with Self Mastery. Work through the online course and its accompanying downloadable workbook.'},
+  {name: 'Sales Mastery', tag: 'GROW YOUR PRACTICE', line: 'Build your sales toolkit.', image: 'c-sales.webp', description: 'Access the Sales Mastery online course and its downloadable workbook, and put each lesson into practice.'},
+  {name: 'Art of Persuasion', tag: 'CONNECT WITH PURPOSE', line: 'Explore the way you communicate.', image: 'c-persuasion.webp', description: 'Discover Art of Persuasion in your course library and use its downloadable workbook to put your learning into practice.'},
   {name: 'Straightline System', tag: 'BUILD YOUR APPROACH', line: 'Bring structure to your learning.', image: 'room.webp', description: 'Study the Straightline System online course with its own downloadable workbook.'},
-  {name: 'Time of Your Life', tag: 'MAKE SPACE FOR MORE', line: 'Your next chapter starts here.', image: 'teaching.webp', description: 'Explore Time of Your Life as part of your membership, with an accompanying downloadable workbook.'}
+  {name: 'Time of Your Life', tag: 'MAKE SPACE FOR MORE', line: 'Your next chapter starts here.', image: 'c-time.webp', description: 'Explore Time of Your Life as part of your membership, with an accompanying downloadable workbook.'}
 ];
 
 // The single source for what the $199 membership includes: the pricing list and the checkout review both read it.
@@ -28,14 +28,15 @@ const listItems = items => items.map(item => {
 });
 
 // Course collection: Success Blueprint unlocks course 1; Ultimate Mastery unlocks all seven.
+// Chess pieces, one per course, drawn as filled silhouettes.
 const icons = [
-  '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-  '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-  '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
-  '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
-  '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
-  '<path d="M4 12h15"/><path d="m14 6 6 6-6 6"/>',
-  '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'
+  '<path d="M12 3.2a3 3 0 0 1 1.9 5.3h1.3v1.7h-1.6c.3 2.5 1.3 4.4 3 5.9H7.4c1.7-1.5 2.7-3.4 3-5.9H8.8V8.5h1.3A3 3 0 0 1 12 3.2z"/><path d="M6 17.5h12a1 1 0 0 1 1 1v1.6a.4.4 0 0 1-.4.4H5.4a.4.4 0 0 1-.4-.4v-1.6a1 1 0 0 1 1-1z"/>',
+  '<path fill-rule="evenodd" d="M7.6 16.2c-.1-2.7 1.1-4.3 3.1-5.8-1.4 0-2.6.6-3.5 1.5L5.6 10.6c.5-2.3 1.9-4.3 3.9-5.5L9.8 3l2 1.5c3.6.4 6 3.4 6 7.6v4.1zm4.8-9.5a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z"/><path d="M6 17.5h12a1 1 0 0 1 1 1v1.6a.4.4 0 0 1-.4.4H5.4a.4.4 0 0 1-.4-.4v-1.6a1 1 0 0 1 1-1z"/>',
+  '<path d="M11.2 2h1.6v1.6h1.6v1.6h-1.6v1.6h-1.6V5.2H9.6V3.6h1.6z"/><path d="M7.6 7.6h8.8l-1.5 4.6h1.2v1.5h-1.3c.3 1.1 1 1.8 1.9 2.4H7.3c.9-.6 1.6-1.3 1.9-2.4H7.9v-1.5h1.2z"/><path d="M6 17.5h12a1 1 0 0 1 1 1v1.6a.4.4 0 0 1-.4.4H5.4a.4.4 0 0 1-.4-.4v-1.6a1 1 0 0 1 1-1z"/>',
+  '<circle cx="6" cy="5.3" r="1.25"/><circle cx="12" cy="3.4" r="1.25"/><circle cx="18" cy="5.3" r="1.25"/><path d="M6 6.6l2.3 4.9L12 4.8l3.7 6.7L18 6.6l-1.2 6H7.2zM7.5 13.3h9v1.4h-9zm.8 1.9h7.4c.3.9.9 1.6 1.6 2.3H6.7c.7-.7 1.3-1.4 1.6-2.3z"/><path d="M6 17.5h12a1 1 0 0 1 1 1v1.6a.4.4 0 0 1-.4.4H5.4a.4.4 0 0 1-.4-.4v-1.6a1 1 0 0 1 1-1z"/>',
+  '<path fill-rule="evenodd" d="M12 2.4a1.3 1.3 0 0 1 1.1 2c2 1.2 3.5 3.4 3.5 5.7 0 1.7-1 3-2.3 3.7l.8 2.2H8.9l.8-2.2C8.4 13.1 7.4 11.8 7.4 10.1c0-2.3 1.5-4.5 3.5-5.7a1.3 1.3 0 0 1 1.1-2zm1.7 4.2-3 3.7.9.7 3-3.7z"/><path d="M6 17.5h12a1 1 0 0 1 1 1v1.6a.4.4 0 0 1-.4.4H5.4a.4.4 0 0 1-.4-.4v-1.6a1 1 0 0 1 1-1z"/>',
+  '<path d="M6 3h2.3v2.1h2.5V3h2.4v2.1h2.5V3H18v4.6l-2.1 1.8V15l1.6 1H6.5l1.6-1V9.4L6 7.6z"/><path d="M6 17.5h12a1 1 0 0 1 1 1v1.6a.4.4 0 0 1-.4.4H5.4a.4.4 0 0 1-.4-.4v-1.6a1 1 0 0 1 1-1z"/>',
+  '<path fill-rule="evenodd" d="M3.6 9.2h16.8c.6 0 1.1.5 1.1 1.1v8.3c0 .6-.5 1.1-1.1 1.1H3.6c-.6 0-1.1-.5-1.1-1.1v-8.3c0-.6.5-1.1 1.1-1.1zM8 11.2a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm8 0a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2z"/><path d="M6.4 6.6h3.2v2H6.4zm8.4.6h3v1.4h-3zM7.5 12.3h1v2.6h-1zm8.2 2.4 1.9-1.5.6.7-1.9 1.5z"/>'
 ];
 const lockIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const collection = document.querySelector('#collection');
@@ -46,7 +47,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 const tiles = courses.map((course, index) => {
   const li = document.createElement('li');
-  li.innerHTML = `<button class="unlock" type="button" data-course="${index}"><img class="unlock-photo" src="assets/${course.image}" alt="" loading="lazy" width="600" height="800"><span class="unlock-desat"></span><span class="unlock-shade"></span><span class="unlock-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span></span><span class="unlock-text"><span class="unlock-tag">${course.tag}</span><span class="unlock-name">${course.name}</span><span class="unlock-line">${course.line}</span><span class="unlock-state"></span></span></button>`;
+  li.innerHTML = `<button class="unlock" type="button" data-course="${index}"><img class="unlock-photo" src="assets/${course.image}" alt="" loading="lazy" width="600" height="800"><span class="unlock-desat"></span><span class="unlock-shade"></span><span class="unlock-icon"><svg class="piece" viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span></span><span class="unlock-text"><span class="unlock-tag">${course.tag}</span><span class="unlock-name">${course.name}</span><span class="unlock-line">${course.line}</span><span class="unlock-state"></span></span></button>`;
   collection.append(li);
   return li.firstElementChild;
 });
@@ -339,6 +340,98 @@ function closeDialog(dialog) {
   }, {once: true});
 }
 
+// Course detail: the tile's photo grows into the dialog (desktop, pointer, motion allowed),
+// the copy follows in a short stagger, and closing sends the photo back to its tile.
+const courseDetail = document.querySelector('#course-detail');
+const wide = matchMedia('(min-width: 761px)');
+let current = 0;
+
+function renderCourse(index, dir = 0) {
+  current = index;
+  const course = courses[index];
+  const locked = tiles[index].classList.contains('locked');
+  const where = index === 0 ? 'In Success Blueprint and Ultimate Mastery' : 'Unlocks with Ultimate Mastery';
+  courseDetail.style.setProperty('--dx', `${dir * 16}px`);
+  courseDetail.style.setProperty('--base', dir ? '0ms' : '140ms');
+  courseDetail.classList.toggle('stepped', dir !== 0);
+  courseDetail.innerHTML = `<div class="cd-media"><img class="cd-photo" src="assets/${course.image}" alt="" width="960" height="1200"><span class="cd-piece${locked ? ' is-locked' : ''}"><svg class="piece" viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span></span></div>
+<div class="cd-copy">
+  <p class="overline cd-in" style="--i:0">${course.tag}</p>
+  <h2 id="course-title" class="cd-in" style="--i:1">${course.name}</h2>
+  <p class="cd-line cd-in" style="--i:2">${course.line}</p>
+  <p class="cd-desc cd-in" style="--i:3">${course.description}</p>
+  <ul class="cd-meta cd-in" style="--i:4"><li>Online course</li><li>Downloadable workbook</li><li>${where}</li></ul>
+  <div class="cd-actions cd-in" style="--i:5">
+    <button class="button" type="button" id="course-to-pricing">${locked ? 'Unlock with Ultimate Mastery' : 'See membership details'} <span aria-hidden="true">→</span></button>
+    <div class="cd-nav"><button class="round cd-step" type="button" data-step="-1" aria-label="Previous course"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span class="cd-count" aria-live="polite">${index + 1} of ${courses.length}</span><button class="round cd-step" type="button" data-step="1" aria-label="Next course"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  </div>
+</div>`;
+}
+
+// Where the tile's photo sits relative to the dialog's photo, as a transform.
+function tileTransform(index) {
+  const from = tiles[index].getBoundingClientRect();
+  const media = courseDialog.querySelector('.cd-media');
+  const to = media.getBoundingClientRect();
+  const visible = from.bottom > 0 && from.top < innerHeight;
+  if (!visible) return null;
+  return `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+}
+
+function canMorph(trigger) {
+  return wide.matches && !reduce.matches && !(trigger?.matches(':focus-visible'));
+}
+
+function openCourse(index, trigger) {
+  courseDetail.classList.toggle('instant', Boolean(trigger?.matches(':focus-visible')));
+  renderCourse(index);
+  const morph = canMorph(trigger);
+  courseDialog.classList.toggle('morph', morph);
+  showDialog(courseDialog, trigger);
+  if (!morph) return;
+  courseDialog.style.animation = 'none';
+  const media = courseDialog.querySelector('.cd-media');
+  const start = tileTransform(index);
+  const sheet = courseDialog.querySelector('.cd-sheet');
+  const appear = {duration: 320, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards', delay: 40};
+  sheet.animate([{opacity: 0, transform: 'scale(.96)'}, {opacity: 1, transform: 'none'}], appear);
+  courseDialog.querySelector('.close').animate([{opacity: 0}, {opacity: 1}], {...appear, delay: 160});
+  start
+    ? media.animate([{transform: start, borderRadius: '28px'}, {transform: 'none', borderRadius: '20px'}], {duration: 520, easing: 'cubic-bezier(.32,.72,0,1)'})
+    : media.animate([{opacity: 0, transform: 'scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 320, easing: 'cubic-bezier(.23,1,.32,1)'});
+}
+
+function closeCourse() {
+  if (!courseDialog.classList.contains('morph') || reduce.matches) return closeDialog(courseDialog);
+  if (courseDialog.classList.contains('closing')) return;
+  courseDialog.classList.add('closing');
+  const media = courseDialog.querySelector('.cd-media');
+  const end = tileTransform(current);
+  const fast = {duration: 260, easing: 'cubic-bezier(.32,.72,0,1)', fill: 'forwards'};
+  courseDialog.querySelectorAll('.cd-copy, .close').forEach(el => el.animate([{opacity: 1}, {opacity: 0}], {duration: 120, fill: 'forwards'}));
+  courseDialog.querySelector('.cd-sheet').animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...fast, duration: 200});
+  const back = end
+    ? media.animate([{transform: 'none', borderRadius: '20px'}, {transform: end, borderRadius: '28px'}], fast)
+    : media.animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...fast, duration: 180});
+  opener = tiles[current];
+  back.finished.then(() => {
+    courseDialog.classList.remove('closing');
+    courseDialog.close();
+    courseDialog.getAnimations({subtree: true}).forEach(animation => animation.cancel());
+  });
+}
+
+function stepCourse(dir, animated) {
+  const next = (current + dir + courses.length) % courses.length;
+  courseDetail.classList.toggle('instant', !animated || reduce.matches);
+  renderCourse(next, dir);
+  opener = tiles[next];
+}
+
+courseDialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') stepCourse(event.key === 'ArrowRight' ? 1 : -1, false);
+});
+
 function openEnroll(trigger) {
   showStep('enroll-form');
   showDialog(enrollDialog, trigger);
@@ -346,15 +439,13 @@ function openEnroll(trigger) {
 
 document.addEventListener('click', event => {
   const courseButton = event.target.closest('[data-course]');
-  if (courseButton) {
-    const course = courses[Number(courseButton.dataset.course)];
-    document.querySelector('#course-detail').innerHTML = `<img class="course-detail-image" src="assets/${course.image}" alt="" width="1000" height="500"><div class="course-detail-copy"><p class="overline">INCLUDED IN ULTIMATE MASTERY</p><h2 id="course-title">${course.name}</h2><p>${course.description}</p><p>Online course + downloadable workbook.</p><button class="button" id="course-to-pricing">See membership details</button></div>`;
-    showDialog(courseDialog, courseButton);
-  }
+  if (courseButton) openCourse(Number(courseButton.dataset.course), courseButton);
+  const stepButton = event.target.closest('.cd-step');
+  if (stepButton) stepCourse(Number(stepButton.dataset.step), event.detail !== 0);
   const joinButton = event.target.closest('[data-join]');
   if (joinButton) openEnroll(joinButton);
   const closeButton = event.target.closest('[data-close]');
-  if (closeButton) closeDialog(closeButton.closest('dialog'));
+  if (closeButton) closeButton.closest('dialog') === courseDialog ? closeCourse() : closeDialog(closeButton.closest('dialog'));
   if (event.target.closest('#course-to-pricing')) {
     courseDialog.close();
     opener = null;
@@ -368,12 +459,12 @@ document.addEventListener('click', event => {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeDialog(dialog);
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog === courseDialog ? closeCourse() : closeDialog(dialog);
   });
   // Escape plays the same exit as the close button.
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
-    closeDialog(dialog);
+    dialog === courseDialog ? closeCourse() : closeDialog(dialog);
   });
   dialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
 });
