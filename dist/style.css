@@ -66,7 +66,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 /* Stage: scroll-scrubbed frame sequence (Apple "Design" pattern). Static by default; pinned once JS runs. */
 .scrub{position:relative;background:linear-gradient(#fff,var(--surface));--c:1}
 .scrub-pin{position:relative;height:min(82svh,760px);min-height:460px;overflow:hidden}
-.scrub-figure{position:absolute;left:50%;bottom:0;height:94%;aspect-ratio:607/900;transform:translateX(-30%)}
+.scrub-figure{position:absolute;left:50%;bottom:0;height:90%;aspect-ratio:1070/900;transform:translateX(-36%)}
 .scrub-figure>*{position:absolute;inset:0;width:100%;height:100%}
 .scrub-canvas{filter:grayscale(calc(1 - var(--c))) brightness(calc(.18 + .82 * var(--c)))}
 .scrub-lines{position:absolute;inset:0;display:grid;align-items:center;pointer-events:none}
@@ -78,7 +78,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .stage-caption{position:absolute;inset:auto 0 26px;display:flex;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:.13em;color:var(--muted)}
 .stage-caption span:last-child{letter-spacing:0;font-size:13px}
 .scrub-line:not(:last-child){opacity:0}
-.js .scrub.live{height:340svh}
+.js .scrub.live{height:560svh}
 .js .scrub.live .scrub-pin{position:sticky;top:0;height:100svh;max-height:none}
 .js .scrub.live .scrub-poster{opacity:0}
 .js .scrub.live .scrub-line{opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 14px))}
@@ -330,7 +330,7 @@ body:has(dialog[open]){overflow:hidden}
   .lead{font-size:17px;margin-top:22px}
   .actions{margin-top:28px}
   .hero-meta span:last-child{display:none}
-  .scrub-figure{height:72%;transform:translateX(-50%)}
+  .scrub-figure{left:0;width:100%;height:auto;bottom:96px;transform:none}
   .scrub-lines{align-items:start;padding-top:92px}
   .scrub-line{font-size:min(44px,11vw);max-width:none}
   .scrub-end{left:20px;right:20px;bottom:56px;justify-items:stretch;text-align:center}

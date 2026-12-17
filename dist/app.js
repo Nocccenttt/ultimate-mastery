@@ -157,9 +157,9 @@ if ('IntersectionObserver' in window) {
       current = frames[index] ? index : -1;
     }
     // Colour in across the middle of the scroll: silhouette, then full colour.
-    section.style.setProperty('--c', Math.max(0, Math.min(1, (p - 0.12) / 0.6)).toFixed(3));
+    section.style.setProperty('--c', Math.max(0, Math.min(1, (p - 0.04) / 0.62)).toFixed(3));
     lines.forEach(line => line.style.setProperty('--o', ramp(p, Number(line.dataset.from), Number(line.dataset.to)).toFixed(3)));
-    const end = Math.max(0, Math.min(1, (p - 0.86) / 0.08));
+    const end = Math.max(0, Math.min(1, (p - 0.92) / 0.05));
     section.style.setProperty('--e', end.toFixed(3));
     section.style.setProperty('--ev', end > 0 ? 'visible' : 'hidden');
   }
