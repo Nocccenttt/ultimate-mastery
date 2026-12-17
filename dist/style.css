@@ -63,11 +63,26 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 30px;margin-top:36px}
 .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin-top:26px;font-size:12px;color:var(--gray)}
 .hero-meta span+span:before{content:"·";margin-inline:10px}
-.stage{position:relative;background:var(--black);height:clamp(420px,46vw,640px);overflow:hidden;isolation:isolate}
-.stage-glow{position:absolute;inset:auto 0 -40% 0;height:90%;z-index:-1;background:radial-gradient(50% 60% at 50% 100%,rgba(0,113,227,.32),transparent 70%)}
-.stage img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
-.stage-caption{position:absolute;inset:auto 0 26px;display:flex;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:.13em;color:#a1a1a8}
+/* Stage: scroll-scrubbed frame sequence (Apple "Design" pattern). Static by default; pinned once JS runs. */
+.scrub{position:relative;background:linear-gradient(#fff,var(--surface));--c:1}
+.scrub-pin{position:relative;height:min(82svh,760px);min-height:460px;overflow:hidden}
+.scrub-figure{position:absolute;left:50%;bottom:0;height:94%;aspect-ratio:607/900;transform:translateX(-30%)}
+.scrub-figure>*{position:absolute;inset:0;width:100%;height:100%}
+.scrub-canvas{filter:grayscale(calc(1 - var(--c))) brightness(calc(.18 + .82 * var(--c)))}
+.scrub-lines{position:absolute;inset:0;display:grid;align-items:center;pointer-events:none}
+.scrub-line{grid-area:1/1;max-width:430px;font-size:clamp(40px,5vw,72px);font-weight:650;line-height:1.02;letter-spacing:-.05em;color:var(--ink)}
+.scrub-line span{display:block;color:var(--gray)}
+.scrub-end{position:absolute;right:max(40px,calc((100vw - 1120px)/2));bottom:72px;display:grid;justify-items:end;gap:14px;text-align:right}
+.scrub-end p{font-size:14px;color:var(--muted)}
+.scrub-end strong{color:var(--ink)}
+.stage-caption{position:absolute;inset:auto 0 26px;display:flex;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:.13em;color:var(--muted)}
 .stage-caption span:last-child{letter-spacing:0;font-size:13px}
+.scrub-line:not(:last-child){opacity:0}
+.js .scrub.live{height:340svh}
+.js .scrub.live .scrub-pin{position:sticky;top:0;height:100svh;max-height:none}
+.js .scrub.live .scrub-poster{opacity:0}
+.js .scrub.live .scrub-line{opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 14px))}
+.js .scrub.live .scrub-end{opacity:var(--e,0);transform:translateY(calc((1 - var(--e,0)) * 10px));visibility:var(--ev,hidden)}
 
 /* Stats strip (Success Blueprint pattern) */
 .stats{background:var(--surface)}
@@ -315,7 +330,11 @@ body:has(dialog[open]){overflow:hidden}
   .lead{font-size:17px;margin-top:22px}
   .actions{margin-top:28px}
   .hero-meta span:last-child{display:none}
-  .stage{height:300px}
+  .scrub-figure{height:72%;transform:translateX(-50%)}
+  .scrub-lines{align-items:start;padding-top:92px}
+  .scrub-line{font-size:min(44px,11vw);max-width:none}
+  .scrub-end{left:20px;right:20px;bottom:56px;justify-items:stretch;text-align:center}
+  .scrub-end p{display:none}
   .stage-caption{bottom:16px}
   .stage-caption span:last-child{display:none}
   .stats-grid{grid-template-columns:1fr 1fr;row-gap:22px;padding-block:26px}

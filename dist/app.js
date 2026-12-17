@@ -107,6 +107,77 @@ if ('IntersectionObserver' in window) {
   revealed.forEach(el => io.observe(el));
 }
 
+// Stage scrub: MJ plays frame by frame with scroll, colouring in from a silhouette.
+(function stageScrub() {
+  const section = document.querySelector('#stage');
+  if (!section || reduce.matches || !('IntersectionObserver' in window)) return; // static poster + final line
+  const canvas = section.querySelector('.scrub-canvas');
+  const ctx = canvas.getContext('2d');
+  const lines = [...section.querySelectorAll('.scrub-line')];
+  const count = Number(section.dataset.count);
+  const set = innerWidth < 760 ? 'm' : 'd';
+  const frames = Array.from({length: count}, () => null);
+  let current = -1;
+  let queued = false;
+
+  const load = index => new Promise(resolve => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => { frames[index] = img; resolve(); };
+    img.onerror = resolve;
+    img.src = `${section.dataset.base}/${set}/${String(index).padStart(3, '0')}.webp`;
+  });
+  // Nearest frame that has loaded, so scrubbing never shows a blank canvas while the rest stream in.
+  const nearest = index => {
+    for (let d = 0; d < count; d++) {
+      if (frames[index - d]) return frames[index - d];
+      if (frames[index + d]) return frames[index + d];
+    }
+    return null;
+  };
+  const size = () => {
+    const r = canvas.getBoundingClientRect();
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(r.width * ratio);
+    canvas.height = Math.round(r.height * ratio);
+    current = -1;
+  };
+  const ramp = (p, from, to, edge = 0.06) => Math.max(0, Math.min(1, (p - from) / edge, (to - p) / edge));
+
+  function render() {
+    queued = false;
+    const rect = section.getBoundingClientRect();
+    const travel = section.offsetHeight - innerHeight;
+    const p = Math.max(0, Math.min(1, -rect.top / travel));
+    const index = Math.round(p * (count - 1));
+    const img = nearest(index);
+    if (img && index !== current) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      current = frames[index] ? index : -1;
+    }
+    // Colour in across the middle of the scroll: silhouette, then full colour.
+    section.style.setProperty('--c', Math.max(0, Math.min(1, (p - 0.12) / 0.6)).toFixed(3));
+    lines.forEach(line => line.style.setProperty('--o', ramp(p, Number(line.dataset.from), Number(line.dataset.to)).toFixed(3)));
+    const end = Math.max(0, Math.min(1, (p - 0.86) / 0.08));
+    section.style.setProperty('--e', end.toFixed(3));
+    section.style.setProperty('--ev', end > 0 ? 'visible' : 'hidden');
+  }
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
+
+  load(0).then(() => {
+    section.classList.add('live');
+    size();
+    render();
+    addEventListener('scroll', request, {passive: true});
+    addEventListener('resize', () => { size(); request(); });
+    // Stream the rest in order, a few at a time, redrawing as they land.
+    let next = 1;
+    const worker = () => next < count ? load(next++).then(() => { request(); return worker(); }) : null;
+    for (let i = 0; i < 4; i++) worker();
+  });
+})();
+
 // Dialogs: open with the CSS entrance, close by playing the exit (same path back) before closing.
 const courseDialog = document.querySelector('#course-dialog');
 const enrollDialog = document.querySelector('#enroll-dialog');
