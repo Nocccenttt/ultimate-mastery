@@ -5,7 +5,7 @@ export async function membershipSmoke(page) {
   assert.equal(await page.getByRole('heading', {name: 'Go beyond the blueprint. Master every part of you.', exact: true}).count(), 1);
 
   // One price to buy: $199. Success Blueprint's $99 appears only in the comparison table, and
-  // Ultimate Mastery Plus ($399) only in its teaser, which has no checkout button. No Platinum.
+  // Ultimate Mastery Plus ($399) only in the table and its teaser, neither with a checkout button. No Platinum.
   const prices = text => [...new Set(text.match(/\$[\d,]+/g) ?? [])].sort();
   const outside = await page.evaluate(() => {
     const asides = [...document.querySelectorAll('.compare-table, .plus-teaser')];
@@ -16,7 +16,8 @@ export async function membershipSmoke(page) {
   });
   assert.deepEqual(prices(outside), ['$199']);
   assert.doesNotMatch(outside, /\$399|\$99\b/);
-  assert.deepEqual(prices(await page.locator('.compare-table thead').innerText()), ['$199', '$99']);
+  assert.deepEqual(prices(await page.locator('.compare-table thead').innerText()), ['$199', '$399', '$99']);
+  assert.equal(await page.locator('.compare-table [data-join]').count(), 0);
   assert.deepEqual(prices(await page.locator('.plus-teaser').innerText()), ['$399']);
   assert.equal(await page.locator('.plus-teaser [data-join]').count(), 0);
   assert.doesNotMatch(await page.locator('body').innerText(), /Platinum|\$1,499/);
@@ -37,5 +38,5 @@ export async function membershipSmoke(page) {
   assert.match(await page.locator('#complete').innerText(), /No payment was collected and no account was created/);
   await page.getByRole('button', {name: 'Back to the page', exact: true}).click();
   await page.locator('#enroll-dialog').waitFor({state: 'hidden'});
-  return {passed: true, checks: ['one price to buy ($199); $99 only in the table, $399 only in the Plus teaser', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes']};
+  return {passed: true, checks: ['one price to buy ($199); $99 only in the table, $399 only in the table and Plus teaser', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes']};
 }

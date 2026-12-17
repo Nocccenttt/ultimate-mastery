@@ -46,7 +46,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 const tiles = courses.map((course, index) => {
   const li = document.createElement('li');
-  li.innerHTML = `<button class="unlock" type="button" data-course="${index}"><img class="unlock-photo" src="assets/${course.image}" alt="" loading="lazy" width="600" height="800"><span class="unlock-desat"></span><span class="unlock-shade"></span><span class="unlock-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span></span><span class="unlock-text"><span class="unlock-name">${course.name}</span><span class="unlock-state"></span></span></button>`;
+  li.innerHTML = `<button class="unlock" type="button" data-course="${index}"><img class="unlock-photo" src="assets/${course.image}" alt="" loading="lazy" width="600" height="800"><span class="unlock-desat"></span><span class="unlock-shade"></span><span class="unlock-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span></span><span class="unlock-text"><span class="unlock-tag">${course.tag}</span><span class="unlock-name">${course.name}</span><span class="unlock-line">${course.line}</span><span class="unlock-state"></span></span></button>`;
   collection.append(li);
   return li.firstElementChild;
 });
@@ -256,7 +256,7 @@ const nextMastermind = {date: null, place: null};
   card.querySelector('.next-mm-meta').textContent = [time, nextMastermind.place, 'In person or by live stream'].filter(Boolean).join(' · ');
 })();
 
-// Comparison table: on phones, the six rows that are new in Ultimate Mastery show first.
+// Comparison table: on phones, the rows that are new (in Ultimate Mastery or Plus) show first.
 (function compareToggle() {
   const table = document.querySelector('#compare-table');
   const more = document.querySelector('.compare-more');
@@ -264,7 +264,7 @@ const nextMastermind = {date: null, place: null};
   more.addEventListener('click', () => {
     const open = table.classList.toggle('collapsed') === false;
     more.setAttribute('aria-expanded', String(open));
-    more.innerHTML = open ? 'Show fewer rows <span aria-hidden="true">↑</span>' : 'Show all 8 rows <span aria-hidden="true">↓</span>';
+    more.innerHTML = open ? 'Show fewer rows <span aria-hidden="true">↑</span>' : 'Show all 9 rows <span aria-hidden="true">↓</span>';
   });
 })();
 
