@@ -238,6 +238,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .story{scroll-snap-align:start;flex:none;width:372px}
 .story figure{display:flex;flex-direction:column;height:100%;margin:0;border-radius:var(--radius);background:var(--surface);overflow:hidden}
 .story img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 30%;background:#06070c}
+.story-ph{display:grid;place-items:center;aspect-ratio:5/4;background:linear-gradient(160deg,#e8e8ed,#d2d2d7)}
+.story-ph svg{width:64px;height:64px;stroke:#a1a1a6;stroke-width:1.6}
 .story-tag{margin:26px 28px 12px;font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .story blockquote{margin:0 28px 24px}
 .story blockquote p{margin:0;font-size:19px;line-height:1.45;font-weight:550;letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
