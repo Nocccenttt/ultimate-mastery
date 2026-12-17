@@ -264,7 +264,7 @@ const nextMastermind = {date: null, place: null};
   more.addEventListener('click', () => {
     const open = table.classList.toggle('collapsed') === false;
     more.setAttribute('aria-expanded', String(open));
-    more.innerHTML = open ? 'Show fewer rows <span aria-hidden="true">↑</span>' : 'Show all 9 rows <span aria-hidden="true">↓</span>';
+    more.innerHTML = open ? 'Show fewer rows <span aria-hidden="true">↑</span>' : 'Show all 8 rows <span aria-hidden="true">↓</span>';
   });
 })();
 
