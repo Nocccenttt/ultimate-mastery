@@ -142,7 +142,7 @@ if ('IntersectionObserver' in window) {
     canvas.height = Math.round(r.height * ratio);
     current = -1;
   };
-  const ramp = (p, from, to, edge = 0.06) => Math.max(0, Math.min(1, (p - from) / edge, (to - p) / edge));
+  const ramp = (p, from, to, edge = 0.025) => Math.max(0, Math.min(1, (p - from) / edge, (to - p) / edge));
 
   function render() {
     queued = false;
@@ -157,7 +157,7 @@ if ('IntersectionObserver' in window) {
       current = frames[index] ? index : -1;
     }
     // Colour in across the middle of the scroll: silhouette, then full colour.
-    section.style.setProperty('--c', Math.max(0, Math.min(1, (p - 0.04) / 0.62)).toFixed(3));
+    section.style.setProperty('--c', Math.max(0, Math.min(1, p / 0.2)).toFixed(3));
     lines.forEach(line => line.style.setProperty('--o', ramp(p, Number(line.dataset.from), Number(line.dataset.to)).toFixed(3)));
     const end = Math.max(0, Math.min(1, (p - 0.92) / 0.05));
     section.style.setProperty('--e', end.toFixed(3));
@@ -165,7 +165,15 @@ if ('IntersectionObserver' in window) {
   }
   const request = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
 
-  load(0).then(() => {
+  // Start downloading only when the visitor is near the section, not on page open.
+  const near = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    near.disconnect();
+    start();
+  }, {rootMargin: '150% 0px'});
+  near.observe(section);
+
+  const start = () => load(0).then(() => {
     section.classList.add('live');
     size();
     render();

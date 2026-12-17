@@ -5,7 +5,7 @@ Usage: python -I tools/scrub_frames.py <frames-dir> <out-dir>
 - Keys out the white background into alpha and removes the white fringe (unpremultiply),
   so the figure can be darkened into a silhouette and coloured in without touching the background.
 - Crops every frame to one shared box around MJ (union of all frames), so he never jumps.
-- Writes desktop (900px tall) and mobile (560px tall) WebP sets plus manifest.json.
+- Writes desktop (900px tall, fixed crop) and phone (560px tall, a portrait window that follows him) WebP sets.
 Re-running replaces the output folder's frames, so it is safe to repeat.
 """
 import json
@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 SIZES = {'d': 900, 'm': 560}
+PHONE_ASPECT = 0.8  # width / height of the phone window that tracks him
 
 
 def key_white(rgb):
@@ -41,19 +42,22 @@ def background_only(alpha):
     return outside
 
 
-def main(src, out):
+def main(src, out, only=tuple(SIZES)):
     frames = sorted(pathlib.Path(src).glob('*.png'), key=lambda p: int(p.stem) if p.stem.isdigit() else p.stem)
     if not frames:
         sys.exit(f'No PNG frames in {src}')
 
-    # Pass 1: shared crop box from a quick downscaled alpha of every frame.
+    # Pass 1: shared crop box, and where his body is in each frame, from a quick downscaled alpha.
     box = None
+    centers = []
     for path in frames:
         small = Image.open(path).convert('RGB').reduce(8)
         _, alpha = key_white(np.asarray(small))
         ys, xs = np.nonzero(alpha > 0.5)
         if not len(xs):
+            centers.append(centers[-1] if centers else None)
             continue
+        centers.append(float(xs.mean()) * 8)  # centroid follows his body, not an outstretched arm
         b = (xs.min() * 8, ys.min() * 8, (xs.max() + 1) * 8, (ys.max() + 1) * 8)
         box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
     full_w, full_h = Image.open(frames[0]).size
@@ -62,8 +66,15 @@ def main(src, out):
     right, bottom = min(full_w, box[2] + pad), full_h  # keep the floor edge: he is cut at the frame bottom
     crop = (left, top, right, bottom)
 
+    # Phone frames: a portrait window that follows him, smoothed so the framing glides instead of wobbling.
+    first = next(c for c in centers if c is not None)
+    centers = np.array([first if c is None else c for c in centers]) - left
+    kernel = np.ones(15) / 15
+    smooth = np.convolve(np.pad(centers, 7, mode='edge'), kernel, mode='valid')
+    phone_w = round(PHONE_ASPECT * (bottom - top))
+
     out = pathlib.Path(out)
-    for key in SIZES:
+    for key in only:
         (out / key).mkdir(parents=True, exist_ok=True)
         for old in (out / key).glob('*.webp'):
             old.unlink()
@@ -79,17 +90,23 @@ def main(src, out):
         alpha = np.asarray(Image.fromarray(alpha.astype(np.uint8)).filter(ImageFilter.MinFilter(3)), dtype=np.float32)
         rgba = np.dstack([color, alpha]).astype(np.uint8)
         img = Image.fromarray(rgba, 'RGBA')
-        for key, height in SIZES.items():
-            w = round(img.width * height / img.height)
-            img.resize((w, height), Image.LANCZOS).save(out / key / f'{i:03d}.webp', 'WEBP', quality=72, method=5)
+        for key in only:
+            height = SIZES[key]
+            frame = img
+            if key == 'm':
+                x0 = int(min(max(smooth[i] - phone_w / 2, 0), img.width - phone_w))
+                frame = img.crop((x0, 0, x0 + phone_w, img.height))
+            w = round(frame.width * height / frame.height)
+            frame.resize((w, height), Image.LANCZOS).save(out / key / f'{i:03d}.webp', 'WEBP', quality=72, method=5)
         print(f'{i + 1}/{len(frames)} {path.name}', end='\r')
 
-    manifest = {'count': len(frames), 'aspect': round((right - left) / (bottom - top), 4),
-                'sizes': {k: [round((right - left) * h / (bottom - top)), h] for k, h in SIZES.items()}}
+    aspects = {'d': (right - left) / (bottom - top), 'm': PHONE_ASPECT}
+    manifest = {'count': len(frames), 'sizes': {k: [round(aspects[k] * h), h] for k, h in SIZES.items()}}
     (out / 'manifest.json').write_text(json.dumps(manifest))
     total = sum(f.stat().st_size for f in out.rglob('*.webp'))
     print(f'\n{len(frames)} frames, crop {crop}, {total // 1024} KB total')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    # Optional third argument limits the run to one set, e.g. 'm' to rebuild only the phone frames.
+    main(sys.argv[1], sys.argv[2], tuple(sys.argv[3]) if len(sys.argv) > 3 else tuple(SIZES))

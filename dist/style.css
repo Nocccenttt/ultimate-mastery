@@ -68,7 +68,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .scrub-pin{position:relative;height:min(82svh,760px);min-height:460px;overflow:hidden}
 .scrub-figure{position:absolute;left:50%;bottom:0;height:90%;aspect-ratio:1070/900;transform:translateX(-36%)}
 .scrub-figure>*{position:absolute;inset:0;width:100%;height:100%}
-.scrub-canvas{filter:grayscale(calc(1 - var(--c))) brightness(calc(.18 + .82 * var(--c)))}
+.scrub-poster img{width:100%;height:100%}
+.scrub-canvas{filter:grayscale(calc(1 - var(--c))) brightness(calc(.6 + .4 * var(--c)))}
 .scrub-lines{position:absolute;inset:0;display:grid;align-items:center;pointer-events:none}
 .scrub-line{grid-area:1/1;max-width:430px;font-size:clamp(40px,5vw,72px);font-weight:650;line-height:1.02;letter-spacing:-.05em;color:var(--ink)}
 .scrub-line span{display:block;color:var(--gray)}
@@ -330,7 +331,7 @@ body:has(dialog[open]){overflow:hidden}
   .lead{font-size:17px;margin-top:22px}
   .actions{margin-top:28px}
   .hero-meta span:last-child{display:none}
-  .scrub-figure{left:0;width:100%;height:auto;bottom:96px;transform:none}
+  .scrub-figure{height:68%;aspect-ratio:448/560;transform:translateX(-50%)}
   .scrub-lines{align-items:start;padding-top:92px}
   .scrub-line{font-size:min(44px,11vw);max-width:none}
   .scrub-end{left:20px;right:20px;bottom:56px;justify-items:stretch;text-align:center}
