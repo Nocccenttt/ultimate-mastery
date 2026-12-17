@@ -31,12 +31,25 @@ const track = document.querySelector('#course-track');
 courses.forEach((course, index) => {
   const card = document.createElement('article');
   card.className = 'course-card';
-  card.innerHTML = `<img src="assets/${course.image}" alt="" loading="lazy" width="700" height="930"><div class="course-copy"><p class="eyebrow">${course.tag}</p><h3>${course.name}</h3><p>${course.line}</p><button class="button" data-course="${index}" aria-label="Explore ${course.name}">Explore course</button></div>`;
+  const badge = index === 0 ? '<span class="badge">From Success Blueprint</span>' : '';
+  card.innerHTML = `<img src="assets/${course.image}" alt="" loading="lazy" width="700" height="930"><span class="course-num">${String(index + 1).padStart(2, '0')} / ${String(courses.length).padStart(2, '0')}</span>${badge}<div class="course-copy"><p class="eyebrow">${course.tag}</p><h3>${course.name}</h3><p>${course.line}</p><button class="button" data-course="${index}" aria-label="Explore ${course.name}">Explore course</button></div>`;
   track.append(card);
 });
 
 document.querySelector('#inclusions').replaceChildren(...listItems(inclusions));
 document.querySelector('#review-benefits').replaceChildren(...listItems(inclusions));
+
+// Scroll reveal: content is visible by default; it only hides once this script runs, and shows as it enters view.
+const revealed = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('in');
+    io.unobserve(entry.target);
+  }), {rootMargin: '0px 0px -8% 0px'});
+  revealed.forEach(el => io.observe(el));
+}
 
 // Course carousel
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');

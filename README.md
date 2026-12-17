@@ -2,6 +2,8 @@
 
 Single-price membership page for MJ Lopez: Ultimate Mastery at $199 USD/month. Apple.com is the design reference (Apple TV+ / Apple Music single-subscription pattern for pricing). Buildless static site in `dist/`.
 
+Visual direction: the premium tier above Success Blueprint. Black and graphite surfaces with a single champagne accent (Success Blueprint uses Apple blue on light), and an "Everything in Success Blueprint, plus" comparison near the top so members see what they gain.
+
 Preview locally:
 
 ```
