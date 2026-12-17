@@ -27,14 +27,56 @@ const listItems = items => items.map(item => {
   return li;
 });
 
-const track = document.querySelector('#course-track');
-courses.forEach((course, index) => {
-  const card = document.createElement('article');
-  card.className = 'course-card';
-  const badge = index === 0 ? '<span class="badge">From Success Blueprint</span>' : '';
-  card.innerHTML = `<img src="assets/${course.image}" alt="" loading="lazy" width="700" height="930"><span class="course-num">${String(index + 1).padStart(2, '0')} / ${String(courses.length).padStart(2, '0')}</span>${badge}<div class="course-copy"><p class="overline">${course.tag}</p><h3>${course.name}</h3><p>${course.line}</p><button class="button" data-course="${index}" aria-label="Explore ${course.name}">Explore course</button></div>`;
-  track.append(card);
+// Course collection: Success Blueprint unlocks course 1; Ultimate Mastery unlocks all seven.
+const icons = [
+  '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
+  '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
+  '<path d="M4 12h15"/><path d="m14 6 6 6-6 6"/>',
+  '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'
+];
+const lockIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const collection = document.querySelector('#collection');
+const unlockCount = document.querySelector('#unlock-count');
+const meter = document.querySelector('.meter span');
+const tierButtons = document.querySelectorAll('.tier-switch button');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+const tiles = courses.map((course, index) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<button class="unlock" type="button" data-course="${index}"><span class="unlock-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span></span><span class="unlock-name">${course.name}</span><span class="unlock-state"></span></button>`;
+  collection.append(li);
+  return li.firstElementChild;
 });
+
+function setTier(tier, instant) {
+  const all = tier === 'um';
+  collection.dataset.tier = tier;
+  collection.classList.toggle('instant', instant || reduce.matches);
+  tierButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tier === tier)));
+  let order = 0;
+  tiles.forEach((tile, index) => {
+    const locked = !all && index > 0;
+    const unlocking = tile.classList.contains('locked') && !locked;
+    tile.classList.toggle('locked', locked);
+    tile.classList.remove('unlocking');
+    tile.style.setProperty('--d', unlocking ? `${order++ * 70}ms` : '0ms');
+    if (unlocking) {
+      void tile.offsetWidth; // restart the pop if the switch is flipped quickly
+      tile.classList.add('unlocking');
+    }
+    const state = index === 0 ? 'In Success Blueprint' : locked ? 'Locked' : 'Unlocked';
+    tile.querySelector('.unlock-state').textContent = state;
+    tile.setAttribute('aria-label', `${courses[index].name}. ${locked ? 'Locked. Unlocks with Ultimate Mastery' : 'Unlocked'}. View course`);
+  });
+  const count = all ? tiles.length : 1;
+  unlockCount.innerHTML = `<strong>${count}</strong> of ${tiles.length} unlocked`;
+  meter.style.setProperty('--progress', String(count / tiles.length));
+}
+tierButtons.forEach(button => button.addEventListener('click', event => setTier(button.dataset.tier, event.detail === 0)));
+setTier('sb', true);
 
 document.querySelector('#inclusions').replaceChildren(...listItems(inclusions));
 document.querySelector('#review-benefits').replaceChildren(...listItems(inclusions));
@@ -50,33 +92,6 @@ if ('IntersectionObserver' in window) {
   }), {rootMargin: '0px 0px -8% 0px'});
   revealed.forEach(el => io.observe(el));
 }
-
-// Course carousel
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const viewport = document.querySelector('.course-viewport');
-const prev = document.querySelector('#course-prev');
-const next = document.querySelector('#course-next');
-
-function updateCarousel() {
-  prev.disabled = viewport.scrollLeft < 2;
-  next.disabled = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 2;
-}
-function moveCourses(direction, keyboard) {
-  const step = track.firstElementChild.getBoundingClientRect().width + 24;
-  viewport.scrollBy({left: direction * step, behavior: reduce.matches || keyboard ? 'instant' : 'smooth'});
-}
-prev.addEventListener('click', event => moveCourses(-1, event.detail === 0));
-next.addEventListener('click', event => moveCourses(1, event.detail === 0));
-viewport.addEventListener('scroll', updateCarousel, {passive: true});
-window.addEventListener('resize', updateCarousel);
-updateCarousel();
-viewport.addEventListener('keydown', event => {
-  if (event.target !== viewport) return;
-  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-    event.preventDefault();
-    moveCourses(event.key === 'ArrowRight' ? 1 : -1, true);
-  }
-});
 
 // Dialogs: open with the CSS entrance, close by playing the exit (same path back) before closing.
 const courseDialog = document.querySelector('#course-dialog');

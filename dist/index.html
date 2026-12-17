@@ -86,11 +86,21 @@
 </section>
 
 <section class="section library" id="courses" aria-labelledby="courses-title">
-  <div class="wrap split-head reveal">
-    <div><p class="overline">THE LIBRARY</p><h2 id="courses-title">Seven courses. <span class="muted">One library.</span></h2><p class="sub">Start with Success Blueprint, then go further. Every course comes with its own workbook.</p></div>
-    <div class="arrows"><button class="round" type="button" id="course-prev" aria-label="Previous courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button class="round" type="button" id="course-next" aria-label="Next courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
+  <div class="wrap">
+    <div class="split-head reveal">
+      <div><p class="overline">THE COLLECTION</p><h2 id="courses-title">Seven courses. <span class="muted">Unlock them all.</span></h2><p class="sub">Success Blueprint unlocks the first. Ultimate Mastery unlocks all seven, each with its own workbook.</p></div>
+      <div class="tier-switch" role="group" aria-label="Show the courses unlocked with">
+        <button type="button" data-tier="sb" aria-pressed="true">Success Blueprint</button>
+        <button type="button" data-tier="um" aria-pressed="false">Ultimate Mastery</button>
+      </div>
+    </div>
+    <div class="unlock-meter reveal">
+      <p id="unlock-count" aria-live="polite"><strong>1</strong> of 7 unlocked</p>
+      <div class="meter" aria-hidden="true"><span></span></div>
+    </div>
+    <ul class="collection reveal" id="collection" data-tier="sb"></ul>
+    <div class="collection-foot reveal"><p>Every course opens the moment you join.</p><button class="button" type="button" data-join>Unlock all seven <span aria-hidden="true">→</span></button></div>
   </div>
-  <div class="course-viewport" role="region" aria-label="Included courses" tabindex="0"><div class="course-track" id="course-track"></div></div>
 </section>
 
 <section class="section parts" aria-labelledby="parts-title">

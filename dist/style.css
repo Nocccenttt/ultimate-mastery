@@ -104,21 +104,35 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin:0 2px 2px;vertical-align:middle}
 
 /* Course library (Success Blueprint "stories" pattern) */
-.library{background:var(--surface);overflow:hidden}
-.arrows{display:flex;gap:10px}
-.course-viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px max(40px,calc((100vw - 1120px)/2)) 6px;scroll-padding-inline:max(40px,calc((100vw - 1120px)/2))}
-.course-viewport::-webkit-scrollbar{display:none}
-.course-track{display:flex;gap:24px;width:max-content}
-.course-card{position:relative;width:300px;height:470px;border-radius:24px;overflow:hidden;scroll-snap-align:start;background:#101721;color:#fff;isolation:isolate}
-.course-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;z-index:-2}
-.course-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88) 12%,transparent 68%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 24%);z-index:-1}
-.course-num{position:absolute;top:22px;left:24px;font-size:11px;font-weight:600;letter-spacing:.13em;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
-.course-card .badge{position:absolute;top:17px;right:17px;font-size:11px;font-weight:600;background:#fff;color:var(--ink);padding:5px 11px;border-radius:99px}
-.course-copy{position:absolute;inset:auto 24px 26px}
-.course-copy .overline{font-size:10px;margin-bottom:12px;color:#cfe3fb}
-.course-card h3{font-size:30px}
-.course-copy p:not(.overline){margin-top:10px;font-size:14px;color:#e2e3e8}
-.course-copy .button{margin-top:20px;min-height:40px;padding:9px 18px;font-size:13px;background:#fff;color:var(--ink)}
+.library{background:var(--surface)}
+.tier-switch{display:inline-flex;flex:none;padding:4px;border-radius:99px;background:#e3e3e8}
+.tier-switch button{min-height:40px;padding:9px 18px;border-radius:99px;background:none;color:#424245;font-size:13px;font-weight:500;transition:background-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.tier-switch button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.unlock-meter{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+.unlock-meter p{flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.unlock-meter strong{color:var(--ink)}
+.meter{flex:1;height:4px;border-radius:99px;background:#dedee3;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--blue);border-radius:inherit;transform-origin:left;transform:scaleX(var(--progress,.1429));transition:transform 700ms var(--ease-out)}
+.collection{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.unlock{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:28px 12px 22px;border-radius:24px;background:#fff;color:var(--ink);text-align:center;transition:transform 160ms var(--ease-out)}
+.unlock:active{transform:scale(.97)}
+.unlock-icon{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:22px;background:#e6e6eb;color:rgba(29,29,31,.2);isolation:isolate;transition:color 300ms ease var(--d,0ms)}
+.unlock-icon:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(160deg,#2b8cff,#0066d6);box-shadow:0 10px 24px rgba(0,102,214,.28);opacity:1;transition:opacity 300ms ease var(--d,0ms)}
+.unlock-icon>svg{width:34px;height:34px;stroke-width:1.7}
+.lock{position:absolute;right:-7px;bottom:-7px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#424245;box-shadow:0 2px 8px rgba(0,0,0,.14);opacity:0;transform:scale(.6);transition:opacity 150ms ease,transform 150ms var(--ease-out)}
+.lock svg{width:15px;height:15px;stroke-width:2}
+.unlock-name{margin-top:18px;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.unlock-state{margin-top:6px;font-size:12px;color:var(--blue);font-weight:500}
+.unlock:not(.locked) .unlock-icon{color:#fff}
+.unlock.locked .unlock-icon{transition-delay:0ms;transition-duration:150ms}
+.unlock.locked .unlock-icon:before{opacity:0;transition-delay:0ms;transition-duration:150ms}
+.unlock.locked .lock{opacity:1;transform:none}
+.unlock.locked .unlock-state{color:var(--muted)}
+.unlock.unlocking .unlock-icon{animation:unlock-pop 460ms var(--ease-out) var(--d,0ms) both}
+.collection.instant *{transition-delay:0ms!important;animation:none!important}
+.collection-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px}
+.collection-foot p{font-size:14px}
+@keyframes unlock-pop{0%{transform:scale(1)}40%{transform:scale(.92)}75%{transform:scale(1.05)}100%{transform:scale(1)}}
 
 /* Four-part tiles (Success Blueprint "Four parts" pattern) */
 .parts{padding-bottom:0}
@@ -245,12 +259,12 @@ body:has(dialog[open]){overflow:hidden}
 /* Hover only on devices that really hover (Emil) */
 @media(hover:hover) and (pointer:fine){
   .button:hover{background:var(--blue-hover)}
-  .course-copy .button:hover{background:#e8e8ed}
   .round:hover:not(:disabled){background:#dcdce1}
   .text-link:hover{text-decoration:underline;text-underline-offset:4px}
   .navlinks a:hover,.footer-link:hover{color:var(--blue)}
-  .course-card img{transition:transform 450ms var(--ease-out)}
-  .course-card:hover img{transform:scale(1.035)}
+  .tier-switch button[aria-pressed="false"]:hover{color:var(--ink)}
+  .unlock{transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+  .unlock:hover{box-shadow:0 8px 24px rgba(0,0,0,.07)}
 }
 
 @media(max-width:1000px){
@@ -263,6 +277,12 @@ body:has(dialog[open]){overflow:hidden}
   .enroll-grid,.mentor{gap:48px}
   .faq-grid{gap:48px}
   .tile{padding-inline:28px}
+  .collection{grid-template-columns:repeat(6,1fr)}
+  .collection li:first-child{grid-column:1/-1}
+  .collection li:first-child .unlock{display:grid;grid-template-columns:auto 1fr;column-gap:18px;justify-items:start;align-items:center;text-align:left;padding:18px 20px}
+  .collection li:first-child .unlock-icon{grid-row:1/span 2}
+  .collection li:first-child .unlock-name{margin-top:0;align-self:end}
+  .collection li:first-child .unlock-state{align-self:start;margin-top:4px}
 }
 
 @media(max-width:760px){
@@ -286,7 +306,7 @@ body:has(dialog[open]){overflow:hidden}
   h2{font-size:min(36px,9.6vw)}
   .split-head{display:block;margin-bottom:36px}
   .split-head>p{margin-top:18px}
-  .arrows{margin-top:24px}
+  .tier-switch{margin-top:24px}
   .table-wrap{padding:6px;border-radius:22px;margin-inline:-8px}
   .compare-table{font-size:13px}
   .compare-table th,.compare-table td{padding:14px 10px}
@@ -296,9 +316,18 @@ body:has(dialog[open]){overflow:hidden}
   .compare-table tr.new th:before{margin-right:6px}
   .compare-table tr:not(.new) th{padding-left:10px}
   .compare-foot{flex-direction:column;align-items:stretch;text-align:center}
-  .course-viewport{padding-inline:20px;scroll-padding-inline:20px}
-  .course-track{gap:14px}
-  .course-card{width:min(78vw,300px);height:430px}
+  .tier-switch{display:flex}
+  .tier-switch button{flex:1;padding-inline:10px}
+  .collection{grid-template-columns:repeat(3,1fr);gap:8px}
+  .collection li:first-child .unlock{padding:16px}
+  .unlock{padding:20px 6px 16px;border-radius:20px}
+  .unlock-icon{width:60px;height:60px;border-radius:18px}
+  .unlock-icon>svg{width:28px;height:28px}
+  .lock{width:24px;height:24px;right:-6px;bottom:-6px}
+  .lock svg{width:13px;height:13px}
+  .unlock-name{font-size:13px;margin-top:14px}
+  .unlock-state{font-size:11px}
+  .collection-foot{flex-direction:column;align-items:stretch;text-align:center}
   .tiles{grid-template-columns:1fr;padding:0;gap:10px}
   .tile{min-height:0;padding:44px 20px 64px}
   .tile img{width:100%;box-shadow:0 0 0 5px #2a2a2e}
@@ -340,6 +369,8 @@ body:has(dialog[open]){overflow:hidden}
   dialog[open]{animation:fade-in 150ms ease!important}
   dialog.closing{animation:fade-out 150ms ease forwards!important}
   .checkout-panel .enter-step{animation:none!important}
+  .unlock.unlocking .unlock-icon{animation:none!important}
+  .meter span{transition:none!important}
 }
 @media(prefers-reduced-transparency:reduce){
   .header{background:#fafafa;-webkit-backdrop-filter:none;backdrop-filter:none}
