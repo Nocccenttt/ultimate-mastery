@@ -61,7 +61,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .hero h1{font-size:clamp(46px,6.6vw,92px);line-height:1.02;letter-spacing:-.055em;max-width:980px}
 .lead{font-size:20px;line-height:1.5;max-width:600px;margin-top:30px}
 .actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 30px;margin-top:36px}
-.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin-top:26px;font-size:12px;color:var(--gray)}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin-top:26px;font-size:12px;color:var(--muted)}
 .hero-meta span+span:before{content:"·";margin-inline:10px}
 /* Stage: scroll-scrubbed frame sequence (Apple "Design" pattern). Static by default; pinned once JS runs. */
 .scrub{position:relative;background:linear-gradient(#fff,var(--surface))}
@@ -93,7 +93,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .reach{background:var(--surface)}
 .reach-inner{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:28px 56px;padding-block:44px 30px}
 .reach-label{font-size:22px;line-height:1.15;letter-spacing:-.03em;max-width:9ch}
-.reach-label span{display:block;color:var(--gray)}
+.reach-label span{display:block;color:var(--muted)}
 .reach-grid{display:grid;grid-template-columns:repeat(4,1fr)}
 .reach-grid>div{display:flex;flex-direction:column-reverse;align-items:center;border-left:1px solid var(--line)}
 .reach-grid dd{font-size:30px;font-weight:650;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
@@ -230,6 +230,14 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .plus-events strong{font-size:17px;font-weight:600;color:#f5f5f7;letter-spacing:-.02em}
 .plus-events span{font-size:13px;color:#a1a1a6}
 .plus-note{grid-column:1/-1;font-size:13px;color:#86868b;margin:0}
+/* After you join: three plain steps. */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin:48px 0 0;padding:0}
+.steps li{padding:32px 30px 34px;border-radius:var(--radius);background:var(--surface)}
+.step-no{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:26px}
+.steps h3{font-size:21px;letter-spacing:-.03em;margin-bottom:10px}
+.steps p{font-size:15px;margin:0}
+.js .steps .reveal:nth-child(2){transition-delay:70ms}
+.js .steps .reveal:nth-child(3){transition-delay:140ms}
 /* Phones: a compact join bar slides up once the hero and the stage are behind you. */
 .join-bar{display:none}
 .enroll-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:90px;align-items:center}
@@ -448,6 +456,10 @@ body:has(dialog[open]){overflow:hidden}
   .reach-label span{display:inline}
 }
 @media(max-width:759px){
+  .steps{grid-template-columns:1fr;gap:10px;margin-top:32px}
+  .steps li{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:22px 20px}
+  .step-no{grid-row:span 2;margin:0}
+  .steps h3{font-size:18px;margin-bottom:6px}
   .plus-teaser{padding:0 0 10px}
   .plus-inner{grid-template-columns:1fr;padding:48px 20px;border-radius:0}
   .plus-events li{padding:16px}
