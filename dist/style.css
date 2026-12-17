@@ -230,6 +230,21 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .plus-events strong{font-size:17px;font-weight:600;color:#f5f5f7;letter-spacing:-.02em}
 .plus-events span{font-size:13px;color:#a1a1a6}
 .plus-note{grid-column:1/-1;font-size:13px;color:#86868b;margin:0}
+/* Member stories: a sideways rail of real quotes. */
+.stories{overflow:hidden}
+.story-rail{--edge:max(40px,calc((100vw - 1120px)/2));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scrollbar-width:none;outline-offset:-4px}
+.story-rail::-webkit-scrollbar{display:none}
+.story-track{display:flex;gap:16px;list-style:none;margin:0;padding:4px var(--edge) 8px;width:max-content}
+.story{scroll-snap-align:start;flex:none;width:372px}
+.story figure{display:flex;flex-direction:column;height:100%;margin:0;border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.story img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 30%;background:#06070c}
+.story-tag{margin:26px 28px 12px;font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.story blockquote{margin:0 28px 24px}
+.story blockquote p{margin:0;font-size:19px;line-height:1.45;font-weight:550;letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
+.story figcaption{display:grid;gap:3px;margin:auto 28px 28px;padding-top:18px;border-top:1px solid var(--line)}
+.story figcaption strong{font-size:15px;font-weight:650;color:var(--ink)}
+.story figcaption span{font-size:13px;color:var(--muted)}
+.story-nav{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}
 /* After you join: three plain steps. */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin:48px 0 0;padding:0}
 .steps li{padding:32px 30px 34px;border-radius:var(--radius);background:var(--surface)}
@@ -285,6 +300,23 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .footer{background:var(--surface);border-top:1px solid var(--line)}
 .footer-top{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-block:44px}
 .footer-top p{font-size:12px}
+/* Policy pages */
+.legal{max-width:760px;padding-block:72px 96px}
+.legal h1{font-size:clamp(36px,5vw,56px);letter-spacing:-.035em;line-height:1.05}
+.legal-date{margin:14px 0 28px;font-size:14px;color:var(--muted)}
+.legal-draft{padding:18px 20px;border-radius:18px;background:#fff8e1;color:#5c4a00;font-size:14px;line-height:1.6}
+.legal-body{margin-top:40px}
+.legal-body h2{margin:44px 0 12px;font-size:21px;letter-spacing:-.02em;line-height:1.25}
+.legal-body p,.legal-body li{font-size:16px;line-height:1.7;color:#424245}
+.legal-body ul{padding-left:22px;margin:0}
+.legal-body li+li{margin-top:8px}
+.legal-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.legal-body p.lead-legal{font-size:19px;color:var(--ink)}
+mark.todo{padding:1px 4px;border-radius:5px;background:#ffe9a8;color:#3d3000}
+.footer-legal a[aria-current]{color:var(--ink);font-weight:600}
+.footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-block:6px 22px;border-top:1px solid var(--line);font-size:12px;color:#65656c}
+.footer-legal a{display:inline-flex;align-items:center;min-height:44px;color:#424245}
+.footer-legal span{margin-left:auto}
 .footer-link{display:inline-flex;align-items:center;min-height:44px;font-size:12px;color:#65656c}
 
 /* Scroll reveal: subtle (UI/UX Pro Max motion 3/10). Visible by default; hidden only once JS runs. */
@@ -456,6 +488,11 @@ body:has(dialog[open]){overflow:hidden}
   .reach-label span{display:inline}
 }
 @media(max-width:759px){
+  .story-rail{--edge:20px}
+  .story-track{gap:12px}
+  .story{width:min(82vw,330px)}
+  .story blockquote p{font-size:17px}
+  .story-nav{display:none}
   .steps{grid-template-columns:1fr;gap:10px;margin-top:32px}
   .steps li{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:22px 20px}
   .step-no{grid-row:span 2;margin:0}

@@ -270,6 +270,32 @@ const nextMastermind = {date: null, place: null};
 
 // Phones: join bar appears once the hero and the stage are behind you, and steps aside wherever
 // the page already shows a join button (pricing, closing band, footer).
+// Member stories: arrows page the rail by what fits; they disable at either end.
+(function storyRail() {
+  const rail = document.getElementById('story-rail');
+  if (!rail) return;
+  const prev = document.querySelector('.story-prev');
+  const next = document.querySelector('.story-next');
+  const page = dir => {
+    const card = rail.querySelector('.story');
+    const step = card ? card.getBoundingClientRect().width + 16 : rail.clientWidth;
+    const fit = Math.max(1, Math.floor((rail.clientWidth - 80) / step));
+    rail.scrollBy({left: dir * fit * step, behavior: reduce.matches ? 'auto' : 'smooth'});
+  };
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const max = rail.scrollWidth - rail.clientWidth - 2;
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max;
+  };
+  rail.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, {passive: true});
+  addEventListener('resize', update, {passive: true});
+  prev.addEventListener('click', () => page(-1));
+  next.addEventListener('click', () => page(1));
+  update();
+})();
+
 (function joinBar() {
   const bar = document.querySelector('.join-bar');
   if (!bar || !('IntersectionObserver' in window)) return;
