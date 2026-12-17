@@ -4,10 +4,22 @@ import assert from 'node:assert/strict';
 export async function membershipSmoke(page) {
   assert.equal(await page.getByRole('heading', {name: 'Go beyond the blueprint. Master every part of you.', exact: true}).count(), 1);
 
-  // One price only: $199, and no other tier anywhere on the page.
-  const text = await page.locator('body').innerText();
-  assert.deepEqual([...new Set(text.match(/\$[\d,]+/g))], ['$199']);
-  assert.doesNotMatch(text, /Platinum|Plus|\$399|\$1,499|\$99\b/);
+  // One price to buy: $199. Success Blueprint's $99 appears only in the comparison table, and
+  // Ultimate Mastery Plus ($399) only in its teaser, which has no checkout button. No Platinum.
+  const prices = text => [...new Set(text.match(/\$[\d,]+/g) ?? [])].sort();
+  const outside = await page.evaluate(() => {
+    const asides = [...document.querySelectorAll('.compare-table, .plus-teaser')];
+    asides.forEach(el => { el.dataset.prev = el.style.display; el.style.display = 'none'; });
+    const text = document.body.innerText;
+    asides.forEach(el => { el.style.display = el.dataset.prev; });
+    return text;
+  });
+  assert.deepEqual(prices(outside), ['$199']);
+  assert.doesNotMatch(outside, /\$399|\$99\b/);
+  assert.deepEqual(prices(await page.locator('.compare-table thead').innerText()), ['$199', '$99']);
+  assert.deepEqual(prices(await page.locator('.plus-teaser').innerText()), ['$399']);
+  assert.equal(await page.locator('.plus-teaser [data-join]').count(), 0);
+  assert.doesNotMatch(await page.locator('body').innerText(), /Platinum|\$1,499/);
 
   await page.locator('#pricing').getByRole('button', {name: 'Join Ultimate Mastery', exact: true}).click();
   assert.equal(await page.locator('.order-summary strong').innerText(), '$199');
@@ -25,5 +37,5 @@ export async function membershipSmoke(page) {
   assert.match(await page.locator('#complete').innerText(), /No payment was collected and no account was created/);
   await page.getByRole('button', {name: 'Back to the page', exact: true}).click();
   await page.locator('#enroll-dialog').waitFor({state: 'hidden'});
-  return {passed: true, checks: ['single $199 price, no other tiers', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes']};
+  return {passed: true, checks: ['one price to buy ($199); $99 only in the table, $399 only in the Plus teaser', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes']};
 }
