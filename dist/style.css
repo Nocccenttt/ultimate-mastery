@@ -118,7 +118,6 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .compare-table tbody tr+tr>*{border-top:1px solid var(--line)}
 .compare-table td{color:var(--muted);width:27%}
 .compare-table .um{background:#fff;color:var(--ink)}
-.compare-table thead th:not(.um) small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:3px}
 .compare-table thead .um{background:var(--blue);color:#fff;border-radius:18px 18px 0 0;font-size:15px}
 .compare-table tbody tr:last-child .um{border-radius:0 0 18px 18px}
 .compare-table tbody tr+tr>.um{border-top-color:#ececf0}
