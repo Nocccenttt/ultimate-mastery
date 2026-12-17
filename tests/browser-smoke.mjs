@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 // Pass a Playwright `page` already open on the served dist/ folder. No browser is launched here.
 export async function membershipSmoke(page) {
-  assert.equal(await page.getByRole('heading', {name: 'You built the foundation. Now master everything.', exact: true}).count(), 1);
+  assert.equal(await page.getByRole('heading', {name: 'Go beyond the blueprint. Master every part of you.', exact: true}).count(), 1);
 
   // One price only: $199, and no other tier anywhere on the page.
   const text = await page.locator('body').innerText();

@@ -32,7 +32,7 @@ courses.forEach((course, index) => {
   const card = document.createElement('article');
   card.className = 'course-card';
   const badge = index === 0 ? '<span class="badge">From Success Blueprint</span>' : '';
-  card.innerHTML = `<img src="assets/${course.image}" alt="" loading="lazy" width="700" height="930"><span class="course-num">${String(index + 1).padStart(2, '0')} / ${String(courses.length).padStart(2, '0')}</span>${badge}<div class="course-copy"><p class="eyebrow">${course.tag}</p><h3>${course.name}</h3><p>${course.line}</p><button class="button" data-course="${index}" aria-label="Explore ${course.name}">Explore course</button></div>`;
+  card.innerHTML = `<img src="assets/${course.image}" alt="" loading="lazy" width="700" height="930"><span class="course-num">${String(index + 1).padStart(2, '0')} / ${String(courses.length).padStart(2, '0')}</span>${badge}<div class="course-copy"><p class="overline">${course.tag}</p><h3>${course.name}</h3><p>${course.line}</p><button class="button" data-course="${index}" aria-label="Explore ${course.name}">Explore course</button></div>`;
   track.append(card);
 });
 
@@ -113,7 +113,7 @@ document.addEventListener('click', event => {
   const courseButton = event.target.closest('[data-course]');
   if (courseButton) {
     const course = courses[Number(courseButton.dataset.course)];
-    document.querySelector('#course-detail').innerHTML = `<img class="course-detail-image" src="assets/${course.image}" alt="" width="1000" height="500"><div class="course-detail-copy"><p class="eyebrow">INCLUDED IN ULTIMATE MASTERY</p><h2 id="course-title">${course.name}</h2><p>${course.description}</p><p>Online course + downloadable workbook.</p><button class="button" id="course-to-pricing">See membership details</button></div>`;
+    document.querySelector('#course-detail').innerHTML = `<img class="course-detail-image" src="assets/${course.image}" alt="" width="1000" height="500"><div class="course-detail-copy"><p class="overline">INCLUDED IN ULTIMATE MASTERY</p><h2 id="course-title">${course.name}</h2><p>${course.description}</p><p>Online course + downloadable workbook.</p><button class="button" id="course-to-pricing">See membership details</button></div>`;
     showDialog(courseDialog, courseButton);
   }
   const joinButton = event.target.closest('[data-join]');
