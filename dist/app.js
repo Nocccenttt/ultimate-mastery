@@ -46,7 +46,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 const tiles = courses.map((course, index) => {
   const li = document.createElement('li');
-  li.innerHTML = `<button class="unlock" type="button" data-course="${index}"><span class="unlock-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span></span><span class="unlock-name">${course.name}</span><span class="unlock-state"></span></button>`;
+  li.innerHTML = `<button class="unlock" type="button" data-course="${index}"><img class="unlock-photo" src="assets/${course.image}" alt="" loading="lazy" width="600" height="800"><span class="unlock-desat"></span><span class="unlock-shade"></span><span class="unlock-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span></span><span class="unlock-text"><span class="unlock-name">${course.name}</span><span class="unlock-state"></span></span></button>`;
   collection.append(li);
   return li.firstElementChild;
 });
@@ -75,8 +75,22 @@ function setTier(tier, instant) {
   unlockCount.innerHTML = `<strong>${count}</strong> of ${tiles.length} unlocked`;
   meter.style.setProperty('--progress', String(count / tiles.length));
 }
-tierButtons.forEach(button => button.addEventListener('click', event => setTier(button.dataset.tier, event.detail === 0)));
+let touched = false;
+tierButtons.forEach(button => button.addEventListener('click', event => {
+  touched = true;
+  setTier(button.dataset.tier, event.detail === 0);
+}));
 setTier('sb', true);
+
+// Play the unlock once, the first time the collection is mostly in view (skipped for reduced motion).
+if ('IntersectionObserver' in window && !reduce.matches) {
+  const autoplay = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    autoplay.disconnect();
+    setTimeout(() => { if (!touched) setTier('um', false); }, 900);
+  }, {threshold: 0.6});
+  autoplay.observe(collection);
+}
 
 document.querySelector('#inclusions').replaceChildren(...listItems(inclusions));
 document.querySelector('#review-benefits').replaceChildren(...listItems(inclusions));
