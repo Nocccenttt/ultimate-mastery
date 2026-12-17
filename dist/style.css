@@ -353,20 +353,27 @@ mark.todo{padding:1px 4px;border-radius:5px;background:#ffe9a8;color:#3d3000}
 dialog{position:fixed;border:0;border-radius:28px;padding:0;background:#fff;color:var(--ink);max-height:calc(100dvh - 48px);max-width:calc(100vw - 32px);width:860px;overflow:auto;overscroll-behavior:contain;box-shadow:0 30px 120px rgba(0,0,0,.2)}
 dialog::backdrop{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 dialog[open]{animation:dialog-in 220ms var(--ease-out)}
-dialog.closing{animation:dialog-out 160ms var(--ease-out) forwards}
-dialog.closing::backdrop{animation:fade-out 160ms var(--ease-out) forwards}
+dialog.is-closing{animation:dialog-out 160ms var(--ease-out) forwards}
+dialog.is-closing::backdrop{animation:fade-out 160ms var(--ease-out) forwards}
 dialog .close{position:absolute;right:16px;top:16px;z-index:3;width:44px;height:44px}
 dialog .close svg{width:18px;height:18px;stroke-width:2}
 /* Course detail: a white sheet behind a photo that grows out of its tile. */
 .piece{fill:currentColor;stroke:none}
 #course-dialog{width:auto;max-width:min(1000px,calc(100vw - 48px));background:transparent;box-shadow:none;isolation:isolate}
 #course-dialog[open]::backdrop{animation:fade-in 300ms ease}
+dialog[data-still]{animation:none!important}
 #course-dialog.morph{overflow:visible}
-#course-dialog.morph.closing{animation:none}
-.cd-sheet{position:absolute;inset:0;z-index:-1;border-radius:28px;background:#fff;box-shadow:0 30px 120px rgba(0,0,0,.28)}
+#course-dialog.morph.is-closing{animation:none}
+.cd-sheet{position:absolute;inset:0;z-index:-1;border-radius:28px;background:#fff;transform-origin:0 0}
+.cd-glow{position:absolute;inset:0;z-index:-2;border-radius:28px;box-shadow:0 30px 120px rgba(0,0,0,.28)}
+.unlock.lifted{opacity:0}
+.cd-media .cd-photo{position:absolute;inset:0}
+#course-dialog.is-closing::backdrop{animation-duration:300ms}
+#course-dialog.dismissing::backdrop{animation:fade-out 240ms ease forwards}
+.cd-grabber{display:none}
 #course-detail{display:grid;grid-template-columns:auto minmax(0,440px);gap:48px;align-items:center;padding:16px 56px 16px 16px}
 .cd-media{position:relative;height:min(540px,calc(100dvh - 112px));aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#101114;transform-origin:0 0}
-.cd-photo{width:100%;height:100%;object-fit:cover}
+.cd-photo{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
 .cd-media:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0))}
 .cd-piece{position:absolute;left:22px;bottom:22px;z-index:1;display:grid;place-items:center;width:68px;height:68px;border-radius:20px;background:linear-gradient(160deg,#2b8cff,#0066d6);color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .cd-piece>svg{width:36px;height:36px}
@@ -383,7 +390,6 @@ dialog .close svg{width:18px;height:18px;stroke-width:2}
 .cd-count{min-width:52px;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .cd-step svg{width:18px;height:18px;stroke-width:2}
 .cd-in{animation:cd-in 460ms var(--ease-out) both;animation-delay:calc(var(--base,140ms) + var(--i,0) * 45ms)}
-#course-detail.stepped .cd-photo{animation:fade-in 280ms ease both}
 #course-detail.instant *{animation:none!important}
 @keyframes cd-in{from{opacity:0;transform:translate(var(--dx,0),10px)}}.checkout-shell{display:grid;grid-template-columns:.9fr 1.1fr}
 .checkout-intro{padding:50px 36px;background:var(--surface)}
@@ -497,7 +503,10 @@ body:has(dialog[open]){overflow:hidden}
   .lock svg{width:12px;height:12px}
   .unlock-name{font-size:12px}
   #course-dialog{max-width:100%;background:#fff}
-  .cd-sheet{display:none}
+  .cd-sheet,.cd-glow{display:none}
+  #course-dialog{box-shadow:0 160px 0 0 #fff}
+  .cd-media{touch-action:none}
+  .cd-grabber{position:absolute;top:8px;left:50%;z-index:2;display:block;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.25)}
   #course-detail{grid-template-columns:1fr;gap:0;padding:0}
   .cd-media{width:100%;height:auto;aspect-ratio:16/11;border-radius:0}
   .cd-piece{left:20px;bottom:18px;width:56px;height:56px;border-radius:17px}
@@ -524,7 +533,7 @@ body:has(dialog[open]){overflow:hidden}
   .footer-top p{order:3;width:100%}
   dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 12px);border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
   dialog[open]{animation:sheet-in 400ms var(--ease-drawer)}
-  dialog.closing{animation:sheet-out 220ms var(--ease-drawer) forwards}
+  dialog.is-closing{animation:sheet-out 220ms var(--ease-drawer) forwards}
   dialog .close{right:10px;top:10px}
   .checkout-shell{display:block}
   .checkout-intro{padding:30px 24px 20px}
@@ -588,7 +597,7 @@ body:has(dialog[open]){overflow:hidden}
   *,*:before,*:after{transition-property:opacity,background-color,color,border-color!important;transition-duration:150ms!important}
   .js .reveal{transform:none}
   dialog[open]{animation:fade-in 150ms ease!important}
-  dialog.closing{animation:fade-out 150ms ease forwards!important}
+  dialog.is-closing{animation:fade-out 150ms ease forwards!important}
   .checkout-panel .enter-step{animation:none!important}
   .unlock.unlocking .unlock-icon{animation:none!important}
   .cd-in{animation:none}

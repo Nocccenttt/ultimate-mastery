@@ -45,12 +45,24 @@ export async function membershipSmoke(page) {
   await dialog.waitFor({state: 'visible'});
   assert.equal(await dialog.getByRole('heading', {level: 2}).innerText(), 'Self Mastery');
   assert.equal(await dialog.locator('.cd-count').innerText(), '3 of 7');
+  // The copy changes after a short exit animation, so wait for it rather than reading at once.
+  const showing = text => page.waitForFunction(t => document.querySelector('#course-dialog .cd-count')?.textContent === t, text);
   await dialog.getByRole('button', {name: 'Next course', exact: true}).click();
+  await showing('4 of 7');
   assert.equal(await dialog.getByRole('heading', {level: 2}).innerText(), 'Sales Mastery');
   for (let i = 0; i < 4; i++) await dialog.getByRole('button', {name: 'Previous course', exact: true}).click();
-  assert.equal(await dialog.locator('.cd-count').innerText(), '7 of 7');
+  await showing('7 of 7');
   await page.keyboard.press('Escape');
   await dialog.waitFor({state: 'hidden'});
   assert.equal(await page.evaluate(() => document.activeElement?.dataset.course), '6');
-  return {passed: true, checks: ['one price to buy ($199); $99 only in the table, $399 only in the table and Plus teaser', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes', 'course detail steps and returns focus']};
+
+  // Escape hands focus back to the tile; clicking that tile again (and Enter on it) must still open and fully close.
+  for (const open of [() => page.locator('#collection .unlock').nth(6).click(), () => page.keyboard.press('Enter')]) {
+    await open();
+    await dialog.waitFor({state: 'visible'});
+    await page.waitForTimeout(1200); // let the copy finish arriving, so no child animation is still running
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state: 'hidden', timeout: 3000});
+  }
+  return {passed: true, checks: ['one price to buy ($199); $99 only in the table, $399 only in the table and Plus teaser', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes', 'course detail steps and returns focus', 'keyboard then pointer opens both close']};
 }

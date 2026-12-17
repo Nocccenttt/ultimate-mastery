@@ -319,43 +319,51 @@ const courseDialog = document.querySelector('#course-dialog');
 const enrollDialog = document.querySelector('#enroll-dialog');
 let opener = null;
 
-function showDialog(dialog, trigger) {
+// Keyboard users get dialogs without motion. Whether a dialog moves is recorded as a flag
+// when it opens (never read back from style, which the browser re-serializes).
+function showDialog(dialog, trigger, keyboard) {
   opener = trigger;
-  dialog.classList.remove('closing');
-  // Keyboard users get the dialog without motion.
-  dialog.style.animation = trigger?.matches(':focus-visible') ? 'none' : '';
+  dialog.classList.remove('is-closing');
+  dialog.toggleAttribute('data-still', keyboard);
   dialog.showModal();
 }
 function closeDialog(dialog) {
-  if (!dialog.open || dialog.classList.contains('closing')) return;
-  const animated = !reduce.matches && dialog.style.animation !== 'none';
+  if (!dialog.open || dialog.classList.contains('is-closing')) return;
+  const animated = !reduce.matches && !dialog.hasAttribute('data-still');
   if (!animated) {
     dialog.close();
     return;
   }
-  dialog.classList.add('closing');
-  dialog.addEventListener('animationend', () => {
-    dialog.classList.remove('closing');
+  dialog.classList.add('is-closing');
+  // Only the dialog's own exit counts; its children's animations bubble the same event.
+  const done = event => {
+    if (event.target !== dialog) return;
+    dialog.removeEventListener('animationend', done);
+    dialog.classList.remove('is-closing');
     dialog.close();
-  }, {once: true});
+  };
+  dialog.addEventListener('animationend', done);
 }
 
-// Course detail: the tile's photo grows into the dialog (desktop, pointer, motion allowed),
-// the copy follows in a short stagger, and closing sends the photo back to its tile.
+// Course detail. On desktop the tile lifts out of the grid: its photo and the white sheet both
+// start on the tile's rectangle and grow into place (one container transform), the copy follows,
+// and closing reverses the same path and crossfades back into the tile. Every motion starts from
+// where things are on screen now, so a close during the open never jumps.
 const courseDetail = document.querySelector('#course-detail');
 const wide = matchMedia('(min-width: 761px)');
+const drawer = 'cubic-bezier(.32,.72,0,1)';
+const easeOut = 'cubic-bezier(.23,1,.32,1)';
 let current = 0;
+let lifted = null;
+let pending = null;
 
-function renderCourse(index, dir = 0) {
-  current = index;
+const pieceHTML = index => `<svg class="piece" viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span>`;
+
+function copyHTML(index) {
   const course = courses[index];
   const locked = tiles[index].classList.contains('locked');
   const where = index === 0 ? 'In Success Blueprint and Ultimate Mastery' : 'Unlocks with Ultimate Mastery';
-  courseDetail.style.setProperty('--dx', `${dir * 16}px`);
-  courseDetail.style.setProperty('--base', dir ? '0ms' : '140ms');
-  courseDetail.classList.toggle('stepped', dir !== 0);
-  courseDetail.innerHTML = `<div class="cd-media"><img class="cd-photo" src="assets/${course.image}" alt="" width="960" height="1200"><span class="cd-piece${locked ? ' is-locked' : ''}"><svg class="piece" viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span class="lock">${lockIcon}</span></span></div>
-<div class="cd-copy">
+  return `<div class="cd-copy">
   <p class="overline cd-in" style="--i:0">${course.tag}</p>
   <h2 id="course-title" class="cd-in" style="--i:1">${course.name}</h2>
   <p class="cd-line cd-in" style="--i:2">${course.line}</p>
@@ -368,82 +376,199 @@ function renderCourse(index, dir = 0) {
 </div>`;
 }
 
-// Where the tile's photo sits relative to the dialog's photo, as a transform.
-function tileTransform(index) {
-  const from = tiles[index].getBoundingClientRect();
-  const media = courseDialog.querySelector('.cd-media');
-  const to = media.getBoundingClientRect();
-  const visible = from.bottom > 0 && from.top < innerHeight;
-  if (!visible) return null;
-  return `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+function renderCourse(index) {
+  current = index;
+  const locked = tiles[index].classList.contains('locked');
+  courseDetail.style.setProperty('--dx', '0px');
+  courseDetail.style.setProperty('--base', '220ms');
+  courseDetail.innerHTML = `<div class="cd-media"><span class="cd-grabber" aria-hidden="true"></span><img class="cd-photo" draggable="false" decoding="async" src="assets/${courses[index].image}" alt="" width="960" height="1200"><span class="cd-piece${locked ? ' is-locked' : ''}">${pieceHTML(index)}</span></div>${copyHTML(index)}`;
 }
 
-function canMorph(trigger) {
-  return wide.matches && !reduce.matches && !(trigger?.matches(':focus-visible'));
+// The transform that puts `el` (in its laid-out place) onto `rect`, and the matching corner radius.
+function onto(el, rect, radius) {
+  const to = el.getBoundingClientRect();
+  const sx = rect.width / to.width;
+  const sy = rect.height / to.height;
+  return {transform: `translate(${rect.left - to.left}px, ${rect.top - to.top}px) scale(${sx}, ${sy})`, clipPath: `inset(0 round ${radius / sx}px / ${radius / sy}px)`};
 }
 
-function openCourse(index, trigger) {
-  courseDetail.classList.toggle('instant', Boolean(trigger?.matches(':focus-visible')));
+// Where the tile is, if any of it is on screen.
+function tileRect(index) {
+  const rect = tiles[index].getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < innerHeight ? rect : null;
+}
+
+const canMorph = keyboard => wide.matches && !reduce.matches && !keyboard;
+
+function openCourse(index, trigger, keyboard) {
+  courseDetail.classList.toggle('instant', keyboard);
   renderCourse(index);
-  const morph = canMorph(trigger);
+  const morph = canMorph(keyboard);
   courseDialog.classList.toggle('morph', morph);
-  showDialog(courseDialog, trigger);
+  showDialog(courseDialog, trigger, keyboard || morph);
   if (!morph) return;
-  courseDialog.style.animation = 'none';
   const media = courseDialog.querySelector('.cd-media');
-  const start = tileTransform(index);
   const sheet = courseDialog.querySelector('.cd-sheet');
-  const appear = {duration: 320, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards', delay: 40};
-  sheet.animate([{opacity: 0, transform: 'scale(.96)'}, {opacity: 1, transform: 'none'}], appear);
-  courseDialog.querySelector('.close').animate([{opacity: 0}, {opacity: 1}], {...appear, delay: 160});
-  start
-    ? media.animate([{transform: start, borderRadius: '28px'}, {transform: 'none', borderRadius: '20px'}], {duration: 520, easing: 'cubic-bezier(.32,.72,0,1)'})
-    : media.animate([{opacity: 0, transform: 'scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 320, easing: 'cubic-bezier(.23,1,.32,1)'});
+  const from = tileRect(index);
+  const grow = {duration: 560, easing: drawer};
+  if (from) {
+    lifted = tiles[index];
+    lifted.classList.add('lifted');
+    media.animate([onto(media, from, 28), {transform: 'none', clipPath: 'inset(0 round 20px)'}], grow);
+    sheet.animate([onto(sheet, from, 28), {transform: 'none', clipPath: 'inset(0 round 28px)'}], grow);
+    // A hovered tile shows its photo at 105%; start there so the lift has no jump.
+    if (lifted.matches(':hover')) media.querySelector('.cd-photo').animate([{transform: 'scale(1.05)'}, {transform: 'none'}], grow);
+  } else {
+    sheet.animate([{opacity: 0, transform: 'scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 320, easing: easeOut});
+  }
+  courseDialog.querySelector('.cd-glow').animate([{opacity: 0}, {opacity: 1}], {duration: 300, delay: 260, easing: 'ease', fill: 'backwards'});
+  courseDialog.querySelector('.close').animate([{opacity: 0}, {opacity: 1}], {duration: 240, delay: 300, easing: 'ease', fill: 'backwards'});
 }
 
 function closeCourse() {
   if (!courseDialog.classList.contains('morph') || reduce.matches) return closeDialog(courseDialog);
-  if (courseDialog.classList.contains('closing')) return;
-  courseDialog.classList.add('closing');
+  if (courseDialog.classList.contains('is-closing')) return;
+  courseDialog.classList.add('is-closing');
   const media = courseDialog.querySelector('.cd-media');
-  const end = tileTransform(current);
-  const fast = {duration: 260, easing: 'cubic-bezier(.32,.72,0,1)', fill: 'forwards'};
-  courseDialog.querySelectorAll('.cd-copy, .close').forEach(el => el.animate([{opacity: 1}, {opacity: 0}], {duration: 120, fill: 'forwards'}));
-  courseDialog.querySelector('.cd-sheet').animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...fast, duration: 200});
-  const back = end
-    ? media.animate([{transform: 'none', borderRadius: '20px'}, {transform: end, borderRadius: '28px'}], fast)
-    : media.animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...fast, duration: 180});
+  const sheet = courseDialog.querySelector('.cd-sheet');
+  // Start from the on-screen (presentation) position, then let go of any running animation.
+  const mediaNow = media.getBoundingClientRect();
+  const sheetNow = sheet.getBoundingClientRect();
+  [media, sheet, ...media.querySelectorAll('.cd-photo')].forEach(el => el.getAnimations().forEach(animation => animation.cancel()));
+  const to = tileRect(current);
+  // The copy leaves first (from whatever opacity it has reached), then the photo and sheet travel.
+  const back = {duration: 360, delay: 50, easing: drawer, fill: 'both'};
+  courseDialog.querySelectorAll('.cd-copy, .close, .cd-glow').forEach(el => el.animate([{opacity: 0}], {duration: 90, easing: 'ease', fill: 'forwards'}));
+  let done;
+  if (to) {
+    const tile = tiles[current];
+    if (lifted && lifted !== tile) lifted.classList.remove('lifted');
+    lifted = tile;
+    tile.classList.add('lifted');
+    sheet.animate([{...onto(sheet, sheetNow, 28), opacity: 1}, {opacity: 1, offset: .45}, {...onto(sheet, to, 28), opacity: 0}], back);
+    done = media.animate([{...onto(media, mediaNow, 20), opacity: 1}, {opacity: 1, offset: .7}, {...onto(media, to, 28), opacity: 0}], back).finished;
+    // The tile fades up underneath as the photo lands, so its title and icon arrive softly.
+    tile.animate([{opacity: 0}, {opacity: 1}], {duration: 160, delay: 270, easing: 'ease', fill: 'backwards'});
+    tile.classList.remove('lifted');
+  } else {
+    sheet.animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...back, duration: 200});
+    done = media.animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...back, duration: 200}).finished;
+  }
   opener = tiles[current];
-  back.finished.then(() => {
-    courseDialog.classList.remove('closing');
+  done.then(() => {
+    courseDialog.classList.remove('is-closing');
     courseDialog.close();
     courseDialog.getAnimations({subtree: true}).forEach(animation => animation.cancel());
   });
 }
 
+// Next/previous: the new photo crossfades over the old one, the piece swaps with a small settle,
+// and the copy slides out the way you came and the new copy in from the other side.
+function finishStep() {
+  if (!pending) return;
+  const {exit, index, dir} = pending;
+  pending = null;
+  exit.cancel();
+  courseDetail.style.setProperty('--dx', `${dir * 16}px`);
+  courseDetail.style.setProperty('--base', '0ms');
+  courseDetail.querySelector('.cd-copy').outerHTML = copyHTML(index);
+}
+
 function stepCourse(dir, animated) {
-  const next = (current + dir + courses.length) % courses.length;
-  courseDetail.classList.toggle('instant', !animated || reduce.matches);
-  renderCourse(next, dir);
-  opener = tiles[next];
+  finishStep();
+  const index = (current + dir + courses.length) % courses.length;
+  opener = tiles[index];
+  if (!animated || reduce.matches) {
+    courseDetail.classList.add('instant');
+    renderCourse(index);
+    return;
+  }
+  courseDetail.classList.remove('instant');
+  current = index;
+  const media = courseDetail.querySelector('.cd-media');
+  const old = [...media.querySelectorAll('.cd-photo')];
+  const photo = Object.assign(document.createElement('img'), {className: 'cd-photo is-next', draggable: false, decoding: 'async', src: `assets/${courses[index].image}`, alt: '', width: 960, height: 1200});
+  media.querySelector('.cd-piece').before(photo);
+  photo.animate([{opacity: 0, transform: 'scale(1.04)'}, {opacity: 1, transform: 'none'}], {duration: 440, easing: easeOut}).finished
+    .then(() => old.forEach(img => img.remove()), () => {});
+  const piece = media.querySelector('.cd-piece');
+  piece.classList.toggle('is-locked', tiles[index].classList.contains('locked'));
+  piece.innerHTML = pieceHTML(index);
+  piece.firstElementChild.animate([{opacity: 0, transform: 'scale(.8)'}, {opacity: 1, transform: 'none'}], {duration: 300, easing: easeOut});
+  const exit = courseDetail.querySelector('.cd-copy').animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: `translateX(${-dir * 12}px)`}], {duration: 120, easing: easeOut, fill: 'forwards'});
+  const step = {exit, index, dir};
+  pending = step;
+  exit.finished.then(() => { if (pending === step) finishStep(); }, () => {});
 }
 
 courseDialog.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') stepCourse(event.key === 'ArrowRight' ? 1 : -1, false);
 });
+// Phone sheet: drag the photo down to dismiss. It tracks the finger 1:1, resists upward drags,
+// and a quick flick dismisses even when it is short.
+(function sheetDrag() {
+  let id = null;
+  let startY = 0;
+  let y = 0;
+  let last = [];
+  const offset = () => (y >= 0 ? y : -Math.sqrt(-y) * 3);
+  courseDialog.addEventListener('pointerdown', event => {
+    if (wide.matches || event.button !== 0 || !event.target.closest('.cd-media') || courseDialog.scrollTop > 0) return;
+    id = event.pointerId;
+    startY = event.clientY;
+    y = 0;
+    last = [{y: 0, t: event.timeStamp}];
+    courseDialog.getAnimations().forEach(animation => animation.cancel());
+    courseDialog.setPointerCapture(id);
+  });
+  courseDialog.addEventListener('pointermove', event => {
+    if (event.pointerId !== id) return;
+    y = event.clientY - startY;
+    last = [...last.slice(-4), {y, t: event.timeStamp}];
+    courseDialog.style.transform = `translateY(${offset()}px)`;
+  });
+  const release = event => {
+    if (event.pointerId !== id) return;
+    id = null;
+    const first = last[0];
+    const velocity = (y - first.y) / Math.max(1, event.timeStamp - first.t); // px per ms, recent moves only
+    const from = {transform: `translateY(${offset()}px)`};
+    courseDialog.style.transform = '';
+    if (y > 120 || (y > 10 && velocity > 0.5)) {
+      courseDialog.classList.add('dismissing');
+      courseDialog.animate([from, {transform: 'translateY(100%)'}], {duration: 240, easing: drawer, fill: 'forwards'}).finished.then(() => {
+        courseDialog.close();
+        courseDialog.classList.remove('dismissing');
+        courseDialog.getAnimations().forEach(animation => animation.cancel());
+      });
+    } else if (y !== 0) {
+      courseDialog.animate([from, {transform: 'none'}], {duration: 320, easing: drawer});
+    }
+  };
+  courseDialog.addEventListener('pointerup', release);
+  courseDialog.addEventListener('pointercancel', release);
+})();
 
-function openEnroll(trigger) {
+courseDialog.addEventListener('close', () => {
+  finishStep();
+  lifted?.classList.remove('lifted');
+  lifted = null;
+});
+
+function openEnroll(trigger, keyboard) {
   showStep('enroll-form');
-  showDialog(enrollDialog, trigger);
+  showDialog(enrollDialog, trigger, keyboard);
 }
 
 document.addEventListener('click', event => {
   const courseButton = event.target.closest('[data-course]');
-  if (courseButton) openCourse(Number(courseButton.dataset.course), courseButton);
+  // A click with detail 0 came from Enter or Space, not a pointer.
+  const keyboard = event.detail === 0;
+  if (courseButton) openCourse(Number(courseButton.dataset.course), courseButton, keyboard);
   const stepButton = event.target.closest('.cd-step');
   if (stepButton) stepCourse(Number(stepButton.dataset.step), event.detail !== 0);
   const joinButton = event.target.closest('[data-join]');
-  if (joinButton) openEnroll(joinButton);
+  if (joinButton) openEnroll(joinButton, keyboard);
   const closeButton = event.target.closest('[data-close]');
   if (closeButton) closeButton.closest('dialog') === courseDialog ? closeCourse() : closeDialog(closeButton.closest('dialog'));
   if (event.target.closest('#course-to-pricing')) {
