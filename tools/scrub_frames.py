@@ -15,7 +15,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-SIZES = {'d': 900, 'm': 560}
+SIZES = {'d': 900, 'm': 900}  # phones show the frame ~2x, so they need the same height as desktop
 PHONE_ASPECT = 0.8  # width / height of the phone window that tracks him
 
 

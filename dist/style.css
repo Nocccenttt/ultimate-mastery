@@ -64,12 +64,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin-top:26px;font-size:12px;color:var(--gray)}
 .hero-meta span+span:before{content:"·";margin-inline:10px}
 /* Stage: scroll-scrubbed frame sequence (Apple "Design" pattern). Static by default; pinned once JS runs. */
-.scrub{position:relative;background:linear-gradient(#fff,var(--surface));--c:1}
+.scrub{position:relative;background:linear-gradient(#fff,var(--surface))}
 .scrub-pin{position:relative;height:min(82svh,760px);min-height:460px;overflow:hidden}
 .scrub-figure{position:absolute;left:50%;bottom:0;height:90%;aspect-ratio:1070/900;transform:translateX(-36%)}
 .scrub-figure>*{position:absolute;inset:0;width:100%;height:100%}
 .scrub-poster img{width:100%;height:100%}
-.scrub-canvas{filter:grayscale(calc(1 - var(--c))) brightness(calc(.6 + .4 * var(--c)))}
 .scrub-lines{position:absolute;inset:0;display:grid;align-items:center;pointer-events:none}
 .scrub-line{grid-area:1/1;max-width:430px;font-size:clamp(40px,5vw,72px);font-weight:650;line-height:1.02;letter-spacing:-.05em;color:var(--ink)}
 .scrub-line span{display:block;color:var(--gray)}
@@ -79,8 +78,13 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .stage-caption{position:absolute;inset:auto 0 26px;display:flex;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:.13em;color:var(--muted)}
 .stage-caption span:last-child{letter-spacing:0;font-size:13px}
 .scrub-line:not(:last-child){opacity:0}
-.js .scrub.live{height:560svh}
-.js .scrub.live .scrub-pin{position:sticky;top:0;height:100svh;max-height:none}
+/* Full scroll length is reserved before any frame loads, so links to later sections land in the right place. */
+@media(prefers-reduced-motion:no-preference){
+  .js .scrub{height:560svh}
+  .js .scrub .scrub-pin{position:sticky;top:0;height:100svh;max-height:none}
+  .js .scrub:not(.live) .scrub-end{visibility:hidden}
+}
+@media(max-width:1180px){.stage-caption span:last-child{display:none}}
 .js .scrub.live .scrub-poster{opacity:0}
 .js .scrub.live .scrub-line{opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 14px))}
 .js .scrub.live .scrub-end{opacity:var(--e,0);transform:translateY(calc((1 - var(--e,0)) * 10px));visibility:var(--ev,hidden)}
@@ -331,7 +335,7 @@ body:has(dialog[open]){overflow:hidden}
   .lead{font-size:17px;margin-top:22px}
   .actions{margin-top:28px}
   .hero-meta span:last-child{display:none}
-  .scrub-figure{height:68%;aspect-ratio:448/560;transform:translateX(-50%)}
+  .scrub-figure{height:min(68%,calc(100% - 240px));aspect-ratio:4/5;transform:translateX(-50%)}
   .scrub-lines{align-items:start;padding-top:92px}
   .scrub-line{font-size:min(44px,11vw);max-width:none}
   .scrub-end{left:20px;right:20px;bottom:56px;justify-items:stretch;text-align:center}
@@ -409,6 +413,22 @@ body:has(dialog[open]){overflow:hidden}
   .checkout-panel .enter-step{animation:none!important}
   .unlock.unlocking .unlock-icon{animation:none!important}
   .meter span{transition:none!important}
+  /* Stage: no scrubbing; every line as a short static list beside the final frame. */
+  .scrub-pin{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;max-width:1200px;margin-inline:auto;padding-top:72px}
+  .scrub-lines{position:static;display:grid;align-content:center;gap:18px;padding-bottom:72px}
+  .scrub-line,.scrub-line:not(:last-child){grid-area:auto;opacity:1;font-size:clamp(22px,2.4vw,32px)}
+  .scrub-line span{display:inline}
+  .scrub-figure{position:relative;left:auto;bottom:auto;width:100%;height:auto;transform:none}
+  .scrub-figure>*{position:static;height:auto}
+  .scrub-canvas{display:none}
+  .scrub-end{position:static;grid-column:1/-1;justify-items:start;text-align:left;padding:0 40px 72px}
+  .stage-caption{display:none}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:759px){
+  .scrub-pin{grid-template-columns:1fr;padding-top:56px}
+  .scrub-lines{padding-bottom:24px}
+  .scrub-figure{max-width:420px;margin-inline:auto}
+  .scrub-end{padding:24px 20px 56px}
 }
 @media(prefers-reduced-transparency:reduce){
   .header{background:#fafafa;-webkit-backdrop-filter:none;backdrop-filter:none}

@@ -110,80 +110,134 @@ if ('IntersectionObserver' in window) {
 // Stage scrub: MJ plays frame by frame with scroll, colouring in from a silhouette.
 (function stageScrub() {
   const section = document.querySelector('#stage');
-  if (!section || reduce.matches || !('IntersectionObserver' in window)) return; // static poster + final line
+  if (!section || reduce.matches || !('IntersectionObserver' in window)) return; // static poster + every line
   const canvas = section.querySelector('.scrub-canvas');
   const ctx = canvas.getContext('2d');
+  const end = section.querySelector('.scrub-end');
   const lines = [...section.querySelectorAll('.scrub-line')];
   const count = Number(section.dataset.count);
-  const set = innerWidth < 760 ? 'm' : 'd';
-  const frames = Array.from({length: count}, () => null);
-  let current = -1;
-  let queued = false;
+  const phone = matchMedia('(max-width: 759px)'); // must match the CSS breakpoint for .scrub-figure
+  const WINDOW = 12; // frames kept decoded either side of the current one; the rest stay compressed
+  let set, images, bitmaps, generation = 0;
+  let shown = -1, target = 0, smooth = 0, drawn = -1, ticking = false;
+  const last = new Map(); // style values already written, so unchanged ones are skipped
 
-  const load = index => new Promise(resolve => {
+  const write = (el, prop, value) => {
+    const key = el === section ? prop : el.dataset.k + prop;
+    if (last.get(key) === value) return;
+    last.set(key, value);
+    if (prop.startsWith('--')) el.style.setProperty(prop, value); else el.style[prop] = value;
+  };
+  lines.forEach((line, i) => { line.dataset.k = 'l' + i; });
+  end.dataset.k = 'e'; canvas.dataset.k = 'c';
+
+  const load = (index, gen) => new Promise(resolve => {
     const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => { frames[index] = img; resolve(); };
+    img.onload = () => { if (gen === generation) { images[index] = img; request(); } resolve(); };
     img.onerror = resolve;
     img.src = `${section.dataset.base}/${set}/${String(index).padStart(3, '0')}.webp`;
   });
-  // Nearest frame that has loaded, so scrubbing never shows a blank canvas while the rest stream in.
+  // Decode only the frames around the playhead; close the ones far away so memory stays flat.
+  const keepWindow = center => {
+    if (!('createImageBitmap' in window)) return;
+    for (let i = Math.max(0, center - WINDOW); i <= Math.min(count - 1, center + WINDOW); i++) {
+      if (!images[i] || bitmaps.has(i)) continue;
+      const gen = generation;
+      bitmaps.set(i, null); // pending
+      createImageBitmap(images[i]).then(bm => {
+        if (gen !== generation || !bitmaps.has(i)) { bm.close(); return; }
+        bitmaps.set(i, bm);
+        request();
+      }, () => bitmaps.delete(i));
+    }
+    bitmaps.forEach((bm, i) => {
+      if (Math.abs(i - center) <= WINDOW + 4) return;
+      if (bm) bm.close();
+      bitmaps.delete(i);
+    });
+  };
+  const source = i => bitmaps.get(i) || images[i];
   const nearest = index => {
     for (let d = 0; d < count; d++) {
-      if (frames[index - d]) return frames[index - d];
-      if (frames[index + d]) return frames[index + d];
+      if (source(index - d)) return [index - d, source(index - d)];
+      if (source(index + d)) return [index + d, source(index + d)];
     }
-    return null;
+    return [-1, null];
   };
   const size = () => {
     const r = canvas.getBoundingClientRect();
     const ratio = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(r.width * ratio);
     canvas.height = Math.round(r.height * ratio);
-    current = -1;
+    drawn = -1;
   };
   const ramp = (p, from, to, edge = 0.025) => Math.max(0, Math.min(1, (p - from) / edge, (to - p) / edge));
-
-  function render() {
-    queued = false;
-    const rect = section.getBoundingClientRect();
+  const progress = () => {
     const travel = section.offsetHeight - innerHeight;
-    const p = Math.max(0, Math.min(1, -rect.top / travel));
+    return Math.max(0, Math.min(1, -section.getBoundingClientRect().top / travel));
+  };
+
+  function frame() {
+    ticking = false;
+    target = progress();
+    // Glide toward the scroll position: a mouse-wheel notch jumps ~5 frames, so ease instead of snapping.
+    smooth += (target - smooth) * 0.22;
+    if (Math.abs(target - smooth) < 0.0004) smooth = target;
+    const p = smooth;
     const index = Math.round(p * (count - 1));
-    const img = nearest(index);
-    if (img && index !== current) {
+    if (index !== shown) { shown = index; keepWindow(index); }
+    const [at, img] = nearest(index);
+    if (img && at !== drawn) {
+      // Fit without distortion, standing on the floor, whatever shape the box is.
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      const scale = Math.min(canvas.width / iw, canvas.height / ih);
+      const w = iw * scale, h = ih * scale;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      current = frames[index] ? index : -1;
+      ctx.drawImage(img, (canvas.width - w) / 2, canvas.height - h, w, h);
+      drawn = at;
     }
-    // Colour in across the middle of the scroll: silhouette, then full colour.
-    section.style.setProperty('--c', Math.max(0, Math.min(1, p / 0.2)).toFixed(3));
-    lines.forEach(line => line.style.setProperty('--o', ramp(p, Number(line.dataset.from), Number(line.dataset.to)).toFixed(3)));
-    const end = Math.max(0, Math.min(1, (p - 0.92) / 0.05));
-    section.style.setProperty('--e', end.toFixed(3));
-    section.style.setProperty('--ev', end > 0 ? 'visible' : 'hidden');
+    // Colour in over the first two lines; the filter is removed once he is in full colour.
+    const c = Math.min(1, p / 0.2);
+    write(canvas, 'filter', c < 1 ? `grayscale(${(1 - c).toFixed(3)}) brightness(${(0.6 + 0.4 * c).toFixed(3)})` : 'none');
+    lines.forEach(line => write(line, '--o', ramp(p, Number(line.dataset.from), Number(line.dataset.to)).toFixed(3)));
+    const e = Math.max(0, Math.min(1, (p - 0.92) / 0.05));
+    write(end, '--e', e.toFixed(3));
+    write(end, '--ev', e > 0 ? 'visible' : 'hidden');
+    if (smooth !== target) request();
   }
-  const request = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+
+  // Phone and desktop frames are cropped differently; switch sets when the layout switches (e.g. rotation).
+  const begin = () => {
+    generation++;
+    if (bitmaps) bitmaps.forEach(bm => bm && bm.close());
+    set = phone.matches ? 'm' : 'd';
+    images = Array.from({length: count}, () => null);
+    bitmaps = new Map();
+    shown = drawn = -1;
+    const gen = generation;
+    load(0, gen).then(() => {
+      if (gen !== generation) return;
+      section.classList.add('live');
+      size();
+      smooth = target = progress();
+      request();
+      let next = 1;
+      const worker = () => gen === generation && next < count ? load(next++, gen).then(worker) : null;
+      for (let i = 0; i < 4; i++) worker();
+    });
+  };
 
   // Start downloading only when the visitor is near the section, not on page open.
   const near = new IntersectionObserver(entries => {
     if (!entries[0].isIntersecting) return;
     near.disconnect();
-    start();
-  }, {rootMargin: '150% 0px'});
-  near.observe(section);
-
-  const start = () => load(0).then(() => {
-    section.classList.add('live');
-    size();
-    render();
+    begin();
     addEventListener('scroll', request, {passive: true});
     addEventListener('resize', () => { size(); request(); });
-    // Stream the rest in order, a few at a time, redrawing as they land.
-    let next = 1;
-    const worker = () => next < count ? load(next++).then(() => { request(); return worker(); }) : null;
-    for (let i = 0; i < 4; i++) worker();
-  });
+    phone.addEventListener('change', () => { section.classList.remove('live'); begin(); });
+  }, {rootMargin: '150% 0px'});
+  near.observe(section);
 })();
 
 // Dialogs: open with the CSS entrance, close by playing the exit (same path back) before closing.
