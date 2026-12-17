@@ -240,6 +240,53 @@ if ('IntersectionObserver' in window) {
   near.observe(section);
 })();
 
+// Next live mastermind. Set the date here when it is confirmed, e.g. {date: '2027-01-24T14:00', place: 'Makati'}.
+// Leave date as null and the card says "Date announced soon".
+const nextMastermind = {date: null, place: null};
+(function renderNextMastermind() {
+  const card = document.querySelector('.next-mm');
+  if (!card || !nextMastermind.date) return;
+  const when = new Date(nextMastermind.date);
+  if (Number.isNaN(when.getTime())) return; // a typo in the date keeps the safe default
+  const month = new Intl.DateTimeFormat('en', {month: 'short'}).format(when).toUpperCase();
+  card.querySelector('.next-mm-month').textContent = month;
+  card.querySelector('.next-mm-day').textContent = when.getDate();
+  card.querySelector('h3').textContent = new Intl.DateTimeFormat('en', {weekday: 'long', month: 'long', day: 'numeric'}).format(when) + '.';
+  const time = new Intl.DateTimeFormat('en', {hour: 'numeric', minute: '2-digit'}).format(when);
+  card.querySelector('.next-mm-meta').textContent = [time, nextMastermind.place, 'In person or by live stream'].filter(Boolean).join(' · ');
+})();
+
+// Comparison table: on phones, the six rows that are new in Ultimate Mastery show first.
+(function compareToggle() {
+  const table = document.querySelector('#compare-table');
+  const more = document.querySelector('.compare-more');
+  if (!table || !more) return;
+  more.addEventListener('click', () => {
+    const open = table.classList.toggle('collapsed') === false;
+    more.setAttribute('aria-expanded', String(open));
+    more.innerHTML = open ? 'Show fewer rows <span aria-hidden="true">↑</span>' : 'Show all 9 rows <span aria-hidden="true">↓</span>';
+  });
+})();
+
+// Phones: join bar appears once the hero and the stage are behind you, and steps aside wherever
+// the page already shows a join button (pricing, closing band, footer).
+(function joinBar() {
+  const bar = document.querySelector('.join-bar');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  const zones = ['.hero', '#stage', '#pricing', '.closing', 'footer'].map(s => document.querySelector(s)).filter(Boolean);
+  const visible = new Set();
+  const update = () => {
+    const show = visible.size === 0;
+    bar.classList.toggle('show', show);
+    bar.inert = !show;
+  };
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+    update();
+  });
+  zones.forEach(z => io.observe(z));
+})();
+
 // Dialogs: open with the CSS entrance, close by playing the exit (same path back) before closing.
 const courseDialog = document.querySelector('#course-dialog');
 const enrollDialog = document.querySelector('#enroll-dialog');

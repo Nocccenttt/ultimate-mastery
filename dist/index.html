@@ -66,12 +66,25 @@
   </div>
 </section>
 
-<section class="stats" aria-label="At a glance">
-  <div class="wrap stats-grid">
-    <div><strong>7</strong><span>Online courses</span></div>
-    <div><strong>7</strong><span>Workbooks</span></div>
-    <div><strong>2</strong><span>Live masterminds</span></div>
-    <div><strong>All</strong><span>Mastermind recordings</span></div>
+<section class="reach" aria-labelledby="reach-title">
+  <div class="wrap reach-inner">
+    <h2 class="reach-label" id="reach-title">MJ Lopez, <span>by the numbers.</span></h2>
+    <dl class="reach-grid">
+      <div><dt>Video views</dt><dd>2B+</dd></div>
+      <div><dt>Facebook followers</dt><dd>2M</dd></div>
+      <div><dt>TikTok followers</dt><dd>1.8M</dd></div>
+      <div><dt>YouTube subscribers</dt><dd>121K</dd></div>
+    </dl>
+    <div class="press">
+      <p class="press-label">As seen on</p>
+      <ul class="press-logos">
+        <li><img src="assets/press/smni.webp" alt="SMNI" width="95" height="113" loading="lazy"></li>
+        <li><img src="assets/press/net25.webp" alt="NET25" width="142" height="94" loading="lazy"></li>
+        <li><img src="assets/press/tv5.webp" alt="TV5" width="113" height="114" loading="lazy"></li>
+        <li><img src="assets/press/philmag.webp" alt="PHILMAG Online" width="111" height="114" loading="lazy"></li>
+      </ul>
+    </div>
+    <p class="reach-source">Rounded published figures, checked 14 Nov 2026.</p>
   </div>
 </section>
 
@@ -82,7 +95,7 @@
       <p>Success Blueprint gives you the foundation. Ultimate Mastery keeps all of it, then adds the rest of MJ’s library and a closer room.</p>
     </div>
     <div class="table-wrap reveal">
-      <table class="compare-table">
+      <table class="compare-table collapsed" id="compare-table">
         <caption class="sr-only">What Success Blueprint and Ultimate Mastery include</caption>
         <thead>
           <tr><th scope="col"><span class="sr-only">Included</span></th><th scope="col">Success Blueprint</th><th scope="col" class="um">Ultimate Mastery<small>$199/mo.</small></th></tr>
@@ -99,6 +112,7 @@
           <tr class="new"><th scope="row">Access</th><td>90 days</td><td class="um">For as long as you’re a member</td></tr>
         </tbody>
       </table>
+      <button class="text-link compare-more" type="button" aria-controls="compare-table" aria-expanded="false">Show all 9 rows <span aria-hidden="true">↓</span></button>
     </div>
     <div class="compare-foot reveal"><p>Rows marked <span class="dot" aria-hidden="true"></span> are new in Ultimate Mastery.</p><button class="button" type="button" data-join>Join Ultimate Mastery <span aria-hidden="true">→</span></button></div>
   </div>
@@ -142,6 +156,17 @@
       <p class="tile-cap">The Ultimate Mastery community, online and in person.</p>
     </article>
   </div>
+  <div class="wrap">
+    <article class="next-mm reveal" aria-labelledby="next-mm-title">
+      <div class="next-mm-date" aria-hidden="true"><span class="next-mm-month">NEXT</span><span class="next-mm-day"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></div>
+      <div class="next-mm-copy">
+        <p class="overline">NEXT LIVE MASTERMIND</p>
+        <h3 id="next-mm-title">Date announced soon.</h3>
+        <p class="next-mm-meta">Ultimate Mastery mastermind · In person or by live stream</p>
+      </div>
+      <button class="button" type="button" data-join>Save your seat <span aria-hidden="true">→</span></button>
+    </article>
+  </div>
 </section>
 
 <section class="section mentor-section" aria-labelledby="mentor-title">
@@ -164,6 +189,13 @@
       <h2 id="pricing-title">Make room for everything.</h2>
       <p>You built the foundation in Success Blueprint. Ultimate Mastery is where you keep building, with every course, both masterminds and a closer circle.</p>
       <p>One membership. One price. Nothing else to choose.</p>
+      <aside class="upgrade" aria-labelledby="upgrade-title">
+        <span class="upgrade-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+        <div>
+          <h3 id="upgrade-title">Already in Success Blueprint?</h3>
+          <p>Nothing you have now goes away. Ultimate Mastery includes the Success Blueprint course, workbook and live mastermind, then adds everything else on top.</p>
+        </div>
+      </aside>
     </div>
     <div class="price-card reveal">
       <p class="overline">YOUR ULTIMATE MASTERY</p>
@@ -205,6 +237,10 @@
   <div class="wrap footer-top"><a class="wordmark" href="#main" aria-label="MJ Lopez, back to top">MJ<span>LOPEZ</span><i aria-hidden="true"></i></a><p>Ultimate Mastery. Learning, guidance and community with MJ Lopez.</p><a class="footer-link" href="https://mjlopez.ph/" target="_blank" rel="noopener">mjlopez.ph <span aria-hidden="true">↗</span></a></div>
 </footer>
 
+<aside class="join-bar" aria-label="Join Ultimate Mastery" inert>
+  <p><strong>Ultimate Mastery</strong><span>$199/mo · Billed monthly</span></p>
+  <button class="button small" type="button" data-join>Join <span aria-hidden="true">↗</span></button>
+</aside>
 <dialog id="course-dialog" aria-labelledby="course-title"><button class="close round" type="button" data-close aria-label="Close course details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><div id="course-detail"></div></dialog>
 <dialog id="enroll-dialog" aria-labelledby="enroll-title"><button class="close round" type="button" data-close aria-label="Close membership preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><div class="checkout-shell"><div class="checkout-intro"><p class="overline">YOUR NEXT CHAPTER</p><h2 id="enroll-title">Make room <br>for everything.</h2><p>Membership checkout preview</p><div class="order-summary"><span>Ultimate Mastery</span><strong>$199</strong><span>USD per month</span></div><p class="fineprint">Design preview only. No payment or membership will be created.</p></div><div class="checkout-panel"><form id="enroll-form"><p class="step-label">STEP 1 OF 2 · YOUR DETAILS</p><h3>A little about you.</h3><label>Full name<input name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></label><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label><button class="button wide" type="submit">Review membership</button><p class="fineprint">Your details stay in this browser preview and are not submitted.</p></form><section id="review" hidden><p class="step-label">STEP 2 OF 2 · REVIEW</p><h3>Everything in view.</h3><p class="review-person"><strong id="review-name"></strong><span id="review-email"></span></p><ul class="checklist" id="review-benefits"></ul><p class="fineprint">Payment options, renewal and cancellation terms will appear here when live enrollment is connected.</p><button class="button wide" type="button" id="finish-preview">Finish preview</button><button class="text-link edit-details" type="button" id="edit-details">Edit your details</button></section><section id="complete" hidden aria-live="polite"><span class="success-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><p class="overline">PREVIEW COMPLETE</p><h3>Your next chapter<br>looks good on you.</h3><p>You’ve reached the end of the membership preview. No payment was collected and no account was created.</p><button class="button wide" type="button" data-close>Back to the page</button></section></div></div></dialog>
 </body>
