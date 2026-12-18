@@ -414,17 +414,17 @@ function openCourse(index, trigger, keyboard) {
   if (from) {
     lifted = tiles[index];
     lifted.classList.add('lifted');
-    // Only the photo travels. It starts at the tile's shading and brightens as it lands; the white card
-    // forms around its landing spot, and the piece (which sits elsewhere on the tile) appears on arrival.
-    media.animate([{...onto(media, from, 28), filter: 'brightness(.78)'}, {transform: 'none', clipPath: 'inset(0 round 20px)', filter: 'none'}], grow);
+    // Only the photo travels; the white card forms around its landing spot, and the piece (which sits
+    // elsewhere on the tile) appears on arrival.
+    media.animate([onto(media, from, 28), {transform: 'none', clipPath: 'inset(0 round 20px)'}], grow);
     media.querySelector('.cd-piece').animate([{opacity: 0, transform: 'scale(.9)'}, {opacity: 1, transform: 'none'}], {duration: 200, delay: grow.duration - 100, easing: easeOut, fill: 'backwards'});
     // A hovered tile shows its photo at 105%; start there so the lift has no jump.
     if (lifted.matches(':hover')) media.querySelector('.cd-photo').animate([{transform: 'scale(1.05)'}, {transform: 'none'}], grow);
   }
   sheet.animate([{opacity: 0, transform: 'scale(.97)', transformOrigin: '50% 50%'}, {opacity: 1, transform: 'none', transformOrigin: '50% 50%'}], {duration: 260, delay: from ? 60 : 0, easing: easeOut, fill: 'backwards'});
-  courseDialog.querySelector('.cd-glow').animate([{opacity: 0}, {opacity: 1}], {duration: 200, delay: 100, easing: 'ease', fill: 'backwards'});
   courseDialog.querySelector('.close').animate([{opacity: 0}, {opacity: 1}], {duration: 140, delay: 120, easing: 'ease', fill: 'backwards'});
 }
+
 
 function closeCourse() {
   if (!courseDialog.classList.contains('morph') || reduce.matches) return closeDialog(courseDialog);
@@ -439,7 +439,7 @@ function closeCourse() {
   const to = tileRect(current);
   // The copy leaves first (from whatever opacity it has reached), then the photo and sheet travel.
   const back = {duration: 240, easing: drawer, fill: 'both'};
-  courseDialog.querySelectorAll('.cd-copy, .close, .cd-glow').forEach(el => el.animate([{opacity: 0}], {duration: 60, easing: 'ease', fill: 'forwards'}));
+  courseDialog.querySelectorAll('.cd-copy, .close').forEach(el => el.animate([{opacity: 0}], {duration: 60, easing: 'ease', fill: 'forwards'}));
   let done;
   if (to) {
     const tile = tiles[current];
@@ -448,7 +448,7 @@ function closeCourse() {
     tile.classList.add('lifted');
     sheet.animate([{opacity: sheetOpacity, transformOrigin: '50% 50%'}, {opacity: 0, transform: 'scale(.97)', transformOrigin: '50% 50%'}], {duration: 140, easing: 'ease', fill: 'forwards'});
     media.querySelector('.cd-piece').animate([{opacity: 0}], {duration: 80, easing: 'ease', fill: 'forwards'});
-    done = media.animate([{...onto(media, mediaNow, 20), opacity: 1}, {filter: 'brightness(.78)', opacity: 1, offset: .7}, {...onto(media, to, 28), filter: 'brightness(.78)', opacity: 0}], back).finished;
+    done = media.animate([{...onto(media, mediaNow, 20), opacity: 1}, {opacity: 1, offset: .7}, {...onto(media, to, 28), opacity: 0}], back).finished;
     // The tile fades up underneath as the photo lands, so its title and icon arrive softly.
     tile.animate([{opacity: 0}, {opacity: 1}], {duration: 100, delay: 150, easing: 'ease', fill: 'backwards'});
     tile.classList.remove('lifted');
