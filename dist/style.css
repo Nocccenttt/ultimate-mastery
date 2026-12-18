@@ -804,7 +804,7 @@ body:has(dialog[open]) .chapters{-webkit-backdrop-filter:none;backdrop-filter:no
 .phone-tabs svg{width:24px;height:24px;stroke-width:1.7;transition:transform 140ms var(--ease-out)}
 .phone-tabs button:active svg{transform:scale(.88)}
 .phone-tabs button[aria-pressed="true"]{color:var(--blue)}
-.phone-tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:10px}
+.phone-tabs button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px;border-radius:10px}
 .home-bar{flex:none;display:block;height:30px;background:rgba(250,250,250,.94);position:relative}
 .home-bar:after{content:"";position:absolute;left:50%;bottom:9px;width:134px;height:5px;margin-left:-67px;border-radius:99px;background:#1d1d1f}
 .pd-next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:12px}
@@ -1039,3 +1039,5 @@ body:has(dialog[open]) .chapters{-webkit-backdrop-filter:none;backdrop-filter:no
 }
 @media(prefers-reduced-motion:reduce){.screen{transform:none}}
 @media(max-width:760px){#growth-app .stat-chart{max-width:196px;margin-top:-12px}#growth-app .pillar-card{padding:8px 10px}#learn-app .stat-chart{max-width:200px}.learn-list li{padding:6px 10px}}
+/* Small phone charts drop the A–E scale so it never sits under the rating's dots; the badges carry the grade. */
+.stat-chart.light .sc-scale{display:none}

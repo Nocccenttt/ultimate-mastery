@@ -1059,11 +1059,17 @@ function growChart(chart, target, focus, done) {
     result.querySelector('#result-seven').hidden = !seven;
     let sevenLine = '';
     if (seven) {
-      const ks = Object.keys(seven);
-      const strong = ks.reduce((a, k) => (seven[k] > seven[a] ? k : a));
-      const low = ks.reduce((a, k) => (seven[k] < seven[a] ? k : a));
-      sevenLine = `Strongest: ${sevenS[strong]}. To build next: ${sevenS[low]}.`;
-      resultSeven.draw(seven, low);
+      const ks = Object.keys(seven), scores = ks.map(k => seven[k]);
+      const top = ks.filter(k => seven[k] === Math.max(...scores));
+      const bottom = ks.filter(k => seven[k] === Math.min(...scores));
+      // Ties are named honestly: "State and Story", or "State and 4 others", never just the first in the list.
+      const names = list => list.length === 1 ? sevenS[list[0]]
+        : list.length === 2 ? `${sevenS[list[0]]} and ${sevenS[list[1]]}`
+        : `${sevenS[list[0]]} and ${list.length - 1} others`;
+      sevenLine = top.length === ks.length
+        ? 'All seven feel about the same today. Pick the one that matters most to build next.'
+        : `Strongest: ${names(top)}. To build next: ${names(bottom)}.`;
+      resultSeven.draw(seven, bottom.length === 1 ? bottom[0] : null);
       result.querySelector('#result-seven-text').textContent = sevenLine;
     }
     card = {values, priority, sevenLine};
@@ -1112,7 +1118,7 @@ async function saveStatCard({values, priority, sevenLine}, button) {
     <text x="150" y="300" font-size="92" font-weight="800" fill="#fff">My starting point.</text>
     <text x="150" y="372" font-size="42" fill="#a1a1a6">Priority: ${esc(pillars[priority].name)}</text>
     ${chart}${rows}
-    ${sevenLine ? `<text x="150" y="1750" font-size="34" fill="#a1a1a6">7S · ${esc(sevenLine)}</text>` : ''}
+    ${sevenLine ? `<text x="150" y="1712" font-size="34" fill="#a1a1a6">${sevenLine.split(/(?<=\.) /).map((s, i) => `<tspan x="150" dy="${i ? 48 : 0}">${i ? '' : '7S · '}${esc(s)}</tspan>`).join('')}</text>` : ''}
     <text x="150" y="1830" font-size="28" fill="#6e6e73">Self-rated, not a diagnosis · ${new Date().toLocaleDateString(undefined, {month: 'long', day: 'numeric', year: 'numeric'})}</text>
   </svg>`;
   button.disabled = true;

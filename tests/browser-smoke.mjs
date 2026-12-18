@@ -187,6 +187,15 @@ async function howItWorks(page) {
   await page.getByRole('button', {name: 'See your starting point'}).click();
   assert.equal(await page.locator('#result-seven-text').innerText(), 'Strongest: Strategy. To build next: Systems.');
 
+  // Tied scores are named together, not settled by list order.
+  await page.getByRole('button', {name: 'Change my answers'}).click();
+  for (const id of ['state', 'story', 'strategy', 'structure', 'selfImage', 'selfMastery', 'systems']) await page.locator(`#ci7-${id}`).fill('6');
+  await page.locator('#ci7-story').fill('9');
+  await page.locator('#ci7-state').fill('9');
+  await page.locator('#ci7-systems').fill('2');
+  await page.getByRole('button', {name: 'See your starting point'}).click();
+  assert.equal(await page.locator('#result-seven-text').innerText(), 'Strongest: State and Story. To build next: Systems.');
+
   // The stat card saves as a 1080 x 1920 image, made in the browser.
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', {name: 'Save stat card'}).click()]);
   assert.equal(download.suggestedFilename(), 'my-stat-card.png');
