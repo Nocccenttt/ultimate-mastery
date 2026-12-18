@@ -118,7 +118,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .compare-table tbody tr+tr>*{border-top:1px solid var(--line)}
 .compare-table td{color:var(--muted);width:21%}
 .compare-table .plus{color:var(--ink)}
-.compare-table tbody th small{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--muted)}
+.compare-table tbody th small{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--muted);text-wrap:balance}
 .compare-table .um{background:#fff;color:var(--ink)}
 .compare-table thead th:not(.um) small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:3px}
 .compare-table thead .um{background:var(--blue);color:#fff;border-radius:18px 18px 0 0;font-size:15px}
@@ -903,8 +903,8 @@ body:has(dialog[open]) .chapters{-webkit-backdrop-filter:none;backdrop-filter:no
 .stat-chart.light .focus .sc-grade{fill:#fff}
 .stat-chart.light .focus .sc-name{fill:#1d1d1f}
 .stat-chart.light figcaption{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:-2px;font-size:10.5px;color:var(--muted)}
-.key{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--blue)}
-.key.ghost{height:0;margin-left:8px;border-top:2px dashed #86868b;background:none}
+.stat-chart .key{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--blue)}
+.stat-chart .key.ghost{height:0;margin-left:8px;border-top:2px dashed #86868b;background:none}
 .slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;font-size:15px;font-weight:600}
 .slider output{display:inline-block;font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;color:#fff;min-width:2ch;text-align:right;transform-origin:right center}
 .slider input{touch-action:pan-y}

@@ -17,6 +17,14 @@ export async function membershipSmoke(page) {
   // Demo samples are allowed only where they are visibly marked as samples.
   const promises = await page.locator('#compare-table tbody tr:not([data-sample]), #inclusions, .steps, #enroll-dialog').allTextContents();
   assert.ok(!/MJ AI|Growth Quest|Success Partner/i.test(promises.join(' ')), 'an entitlement is promised before it is confirmed');
+  // Every comparison row is drawn as a full row, with its cells centred on the same line
+  // (a shared class name once squashed the live-event row to a 3px line).
+  const rows = await page.locator('#compare-table tbody tr').evaluateAll(trs => trs.map(tr => {
+    const mids = [...tr.children].map(c => { const b = c.getBoundingClientRect(); return b.top + b.height / 2; });
+    return {h: tr.getBoundingClientRect().height, display: getComputedStyle(tr).display, off: Math.max(...mids) - Math.min(...mids)};
+  }));
+  const bad = rows.filter(r => r.display !== 'none' && (r.h < 40 || r.off > 1));
+  assert.equal(bad.length, 0, JSON.stringify(bad));
   const unmarked = await page.locator('[data-sample]').evaluateAll(els => els.filter(el => !el.querySelector('.sample-tag')).length);
   assert.equal(unmarked, 0, 'a sample block has no visible Sample tag');
 
