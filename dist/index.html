@@ -88,17 +88,26 @@
   </div>
 </section>
 
+<nav class="chapters" id="chapters" aria-label="How Ultimate Mastery works">
+  <div class="chapters-track">
+    <a href="#pillars">4 Pillars</a><a href="#method">The 7S</a><a href="#coaching">MJ AI</a><a href="#partner">Success Partner</a><a href="#quests">Growth Quests</a><a href="#progress">Progress</a><a href="#week">Your week</a><a href="#checkin">Check in</a>
+  </div>
+</nav>
+
 <section class="section journey" id="journey" aria-labelledby="journey-title">
   <div class="wrap">
     <div class="split-head reveal">
       <div><p class="overline">HOW ULTIMATE MASTERY WORKS</p><h2 id="journey-title">One journey. <span class="muted">Three systems, working together.</span></h2></div>
       <p>Not another course library. A personal growth journey that keeps going: you see where you stand, build the skills underneath, and act on them, week after week.</p>
     </div>
-    <ol class="systems reveal">
-      <li><span class="system-no">01</span><h3>The 4 Pillars</h3><p>Where you grow. Wealth, career and business, health, and fulfillment.</p><a class="text-link" href="#pillars">Grow in what matters <span aria-hidden="true">↓</span></a></li>
-      <li><span class="system-no">02</span><h3>The 7S to Success</h3><p>What you develop. MJ Lopez’s framework for self-mastery, in seven foundations.</p><a class="text-link" href="#method">See the seven <span aria-hidden="true">↓</span></a></li>
-      <li><span class="system-no">03</span><h3>MJ AI &amp; Growth Quests</h3><p>How you act. Personal coaching, then practical commitments you can see through.</p><a class="text-link" href="#coaching">Meet MJ AI <span aria-hidden="true">↓</span></a></li>
-    </ol>
+    <div class="journey-grid">
+      <figure class="journey-photo reveal"><img src="assets/self.webp" alt="MJ Lopez listening to a member across the table" loading="lazy" width="1165" height="1600"></figure>
+      <ol class="systems reveal">
+        <li><span class="system-no">01</span><h3>The 4 Pillars</h3><p>Where you grow. Wealth, career and business, health, and fulfillment.</p><a class="text-link" href="#pillars">Grow in what matters <span aria-hidden="true">↓</span></a></li>
+        <li><span class="system-no">02</span><h3>The 7S to Success</h3><p>What you develop. MJ Lopez’s framework for self-mastery, in seven foundations.</p><a class="text-link" href="#method">See the seven <span aria-hidden="true">↓</span></a></li>
+        <li><span class="system-no">03</span><h3>MJ AI &amp; Growth Quests</h3><p>How you act. Personal coaching, then practical commitments you can see through.</p><a class="text-link" href="#coaching">Meet MJ AI <span aria-hidden="true">↓</span></a></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -117,16 +126,20 @@
       <p class="feature-note">Your scores are yours. Finishing a Growth Quest never moves them; only your next self-assessment does.</p>
     </div>
     <figure class="app-figure reveal">
-      <div class="app-screen" role="img" aria-label="Preview of the My Growth screen: four pillar cards, each with a self-assessment out of 10, last month's score, a goal and active Growth Quests. Sample data.">
+      <div class="app-screen device" id="growth-app">
         <div class="app-bar"><strong>My Growth</strong><span>December</span></div>
-        <div class="pillar-grid">
-          <div class="pillar-card"><p class="pc-name">Wealth</p><p class="pc-score">5<small>/10</small></p><span class="pc-bar" style="--v:.5"></span><p class="pc-meta">Last month 5</p><p class="pc-goal">Build a three-month emergency fund</p><p class="pc-quests">1 active quest</p></div>
-          <div class="pillar-card is-priority"><p class="pc-name">Career &amp; Business <em>Priority</em></p><p class="pc-score">6<small>/10</small></p><span class="pc-bar" style="--v:.6"></span><p class="pc-meta">Last month 5</p><p class="pc-goal">Communicate with clients more confidently</p><p class="pc-quests">2 active quests</p></div>
-          <div class="pillar-card"><p class="pc-name">Health</p><p class="pc-score">4<small>/10</small></p><span class="pc-bar" style="--v:.4"></span><p class="pc-meta">Last month 4</p><p class="pc-goal">Walk three times a week</p><p class="pc-quests">1 active quest</p></div>
-          <div class="pillar-card"><p class="pc-name">Fulfillment</p><p class="pc-score">7<small>/10</small></p><span class="pc-bar" style="--v:.7"></span><p class="pc-meta">Last month 7</p><p class="pc-goal">One evening a week with family</p><p class="pc-quests">No active quests</p></div>
+        <div class="pillar-grid" role="group" aria-label="Pillars. Choose one to see its goal and quests.">
+          <button type="button" class="pillar-card" data-pillar="wealth" aria-pressed="false"><span class="pc-name">Wealth</span><span class="pc-score">5<small>/10</small></span><span class="pc-bar" style="--v:.5"></span><span class="pc-meta">Last month 5</span></button>
+          <button type="button" class="pillar-card is-priority" data-pillar="career" aria-pressed="true"><span class="pc-name">Career &amp; Business <em>Priority</em></span><span class="pc-score">6<small>/10</small></span><span class="pc-bar" style="--v:.6"></span><span class="pc-meta">Last month 5</span></button>
+          <button type="button" class="pillar-card" data-pillar="health" aria-pressed="false"><span class="pc-name">Health</span><span class="pc-score">4<small>/10</small></span><span class="pc-bar" style="--v:.4"></span><span class="pc-meta">Last month 4</span></button>
+          <button type="button" class="pillar-card" data-pillar="fulfillment" aria-pressed="false"><span class="pc-name">Fulfillment</span><span class="pc-score">7<small>/10</small></span><span class="pc-bar" style="--v:.7"></span><span class="pc-meta">Last month 7</span></button>
+        </div>
+        <div class="pillar-detail" id="pillar-detail" aria-live="polite">
+          <p class="pd-label">Goal</p><p class="pd-goal">Communicate with clients more confidently</p>
+          <p class="pd-label">Active Growth Quests</p><ul class="pd-quests"><li>Prepare for and start one meaningful client conversation</li><li>Ask two clients for honest feedback</li></ul>
         </div>
       </div>
-      <figcaption>Preview · sample data</figcaption>
+      <figcaption>Preview · sample data · tap a pillar</figcaption>
     </figure>
   </div>
 </section>
@@ -139,22 +152,31 @@
       <h2 id="method-title">Master the foundations. <span>Expand your possibilities.</span></h2>
       <p>MJ Lopez’s framework for self-mastery. Explore any foundation whenever you need it, with lessons, reflection prompts and exercises for each. Not seven stages to get through: seven foundations to keep coming back to.</p>
     </div>
-    <ol class="seven reveal" aria-label="The seven foundations, in order">
-      <li><span>1</span><h3>State</h3><p>Notice and manage your mental, emotional and physical state.</p></li>
-      <li><span>2</span><h3>Story</h3><p>Recognize the narratives, beliefs and patterns you repeat.</p></li>
-      <li><span>3</span><h3>Strategy</h3><p>Set meaningful goals and a clear way to reach them.</p></li>
-      <li><span>4</span><h3>Structure</h3><p>Build routines and surroundings that support progress.</p></li>
-      <li><span>5</span><h3>Self-Image</h3><p>Grow an identity that matches your goals and values.</p></li>
-      <li><span>6</span><h3>Self-Mastery</h3><p>Strengthen discipline, self-leadership and decisions.</p></li>
-      <li><span>7</span><h3>Systems</h3><p>Make what works repeatable, so growth lasts.</p></li>
-    </ol>
+    <div class="seven reveal" role="tablist" aria-label="The seven foundations">
+      <button type="button" role="tab" id="s-tab-0" aria-controls="seven-panel" aria-selected="true"><span>1</span><b>State</b><i>Notice and manage your mental, emotional and physical state.</i></button>
+      <button type="button" role="tab" id="s-tab-1" aria-controls="seven-panel" aria-selected="false" tabindex="-1"><span>2</span><b>Story</b><i>Recognize the narratives, beliefs and patterns you repeat.</i></button>
+      <button type="button" role="tab" id="s-tab-2" aria-controls="seven-panel" aria-selected="false" tabindex="-1"><span>3</span><b>Strategy</b><i>Set meaningful goals and a clear way to reach them.</i></button>
+      <button type="button" role="tab" id="s-tab-3" aria-controls="seven-panel" aria-selected="false" tabindex="-1"><span>4</span><b>Structure</b><i>Build routines and surroundings that support progress.</i></button>
+      <button type="button" role="tab" id="s-tab-4" aria-controls="seven-panel" aria-selected="false" tabindex="-1"><span>5</span><b>Self-Image</b><i>Grow an identity that matches your goals and values.</i></button>
+      <button type="button" role="tab" id="s-tab-5" aria-controls="seven-panel" aria-selected="false" tabindex="-1"><span>6</span><b>Self-Mastery</b><i>Strengthen discipline, self-leadership and decisions.</i></button>
+      <button type="button" role="tab" id="s-tab-6" aria-controls="seven-panel" aria-selected="false" tabindex="-1"><span>7</span><b>Systems</b><i>Make what works repeatable, so growth lasts.</i></button>
+    </div>
+    <div class="seven-panel reveal" id="seven-panel" role="tabpanel" aria-labelledby="s-tab-0">
+      <p class="sp-head"><span class="sp-name">Inside State</span><span class="sample-tag dark">Sample content</span></p>
+      <div class="sp-grid">
+        <div><p class="sp-label">Lesson</p><p class="sp-text" data-k="lesson">Noticing your state</p></div>
+        <div><p class="sp-label">Reflection prompt</p><p class="sp-text" data-k="prompt">What state were you in before your last important conversation?</p></div>
+        <div><p class="sp-label">Exercise</p><p class="sp-text" data-k="exercise">Three times today, pause and name your state in one word.</p></div>
+      </div>
+      <p class="sp-note">Working examples. MJ Lopez’s own lessons and wording replace these.</p>
+    </div>
   </div>
 </section>
 
 <section class="section coaching" id="coaching" aria-labelledby="coaching-title">
   <div class="wrap feature reverse">
     <figure class="app-figure reveal">
-      <div class="app-screen chat" role="img" aria-label="Preview of an MJ AI conversation. A member says they keep putting off a hard conversation with a client. MJ AI connects it to their Career and Business priority, asks what story they tell themselves, then suggests a small Growth Quest: prepare three talking points and start the conversation this week. Sample conversation.">
+      <div class="app-screen device chat" id="chat" role="img" aria-label="Preview of an MJ AI conversation. A member says they keep putting off a hard conversation with a client. MJ AI connects it to their Career and Business priority, asks what story they tell themselves, then suggests a small Growth Quest: prepare three talking points and start the conversation this week. Sample conversation.">
         <div class="app-bar"><strong>MJ AI</strong><span>Career &amp; Business</span></div>
         <p class="msg me">I keep putting off a hard conversation with a client.</p>
         <p class="msg ai">Career &amp; Business is your priority this month. When you picture starting that conversation, what do you tell yourself will happen?</p>
@@ -162,7 +184,7 @@
         <p class="msg ai">That sounds like a story worth looking at. Would a small step help? Prepare three talking points and start the conversation this week.<span class="msg-tag">Story · The 7S</span></p>
         <p class="msg-action"><span>Create a Growth Quest</span></p>
       </div>
-      <figcaption>Preview · sample conversation</figcaption>
+      <figcaption>Preview · sample conversation <button class="replay" type="button" id="chat-replay" hidden>Play again</button></figcaption>
     </figure>
     <div class="feature-copy reveal">
       <p class="overline">MJ AI</p>
@@ -176,6 +198,31 @@
       </ul>
       <p class="feature-note">MJ AI works alongside human coaching. It doesn’t replace it.</p>
     </div>
+  </div>
+</section>
+
+<section class="section partner" id="partner" aria-labelledby="partner-title" data-sample>
+  <div class="wrap feature">
+    <div class="feature-copy reveal">
+      <p class="overline">SUCCESS PARTNER <span class="sample-tag">Sample</span></p>
+      <h2 id="partner-title">A person in your corner. <span class="muted">Not just an app.</span></h2>
+      <p class="lead-sm">A Success Partner reviews your journey with you, so the plan stays honest and the next step stays clear.</p>
+      <ul class="points">
+        <li><strong>Regular check-ins.</strong> A short call to look at your priority, your quests and what got in the way.</li>
+        <li><strong>Sees what you share.</strong> You choose whether your Success Partner can see your progress and reflections.</li>
+        <li><strong>Works with MJ AI.</strong> Day to day with MJ AI, and a person when it matters.</li>
+      </ul>
+      <p class="feature-note">Sample section. Which plans include a Success Partner, and how often, is still to be confirmed.</p>
+    </div>
+    <figure class="app-figure reveal">
+      <div class="app-screen" role="img" aria-label="Preview of an upcoming Success Partner check-in: a 30-minute video call, with an agenda to review your Career and Business priority, look at two active Growth Quests and plan next month. Sample data.">
+        <div class="app-bar"><strong>Next check-in</strong><span>Success Partner</span></div>
+        <div class="partner-card"><span class="partner-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="8"/><path d="M8 42c2-9 8.5-13 16-13s14 4 16 13"/></svg></span><p><b>Your Success Partner</b><span>Video call · 30 min</span></p><p class="partner-when"><b>Thu</b><span>4:00 PM</span></p></div>
+        <p class="pd-label">Agenda</p>
+        <ol class="agenda"><li>Your priority: Career &amp; Business</li><li>Two active Growth Quests</li><li>What got in the way this month</li><li>Plan for next month</li></ol>
+      </div>
+      <figcaption>Preview · sample data</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -193,7 +240,7 @@
       <p class="feature-note">A few meaningful commitments at a time. Not another to-do list.</p>
     </div>
     <figure class="app-figure reveal">
-      <div class="app-screen quest" role="img" aria-label="Preview of a Growth Quest. Pillar: Career and Business. Goal: communicate with clients more confidently. Foundation: State. Quest: prepare for and start one meaningful client conversation. Action: choose the conversation, prepare three talking points and have it. Due this week. Current stage: Act, after Create and Commit, before Review and Complete. Sample data.">
+      <div class="app-screen device quest" id="quest-app">
         <div class="app-bar"><strong>Growth Quest</strong><span>Active</span></div>
         <ul class="quest-tags"><li>Career &amp; Business</li><li>State</li></ul>
         <p class="quest-title">Prepare for and start one meaningful client conversation.</p>
@@ -202,10 +249,13 @@
           <div><dt>Action</dt><dd>Choose the conversation, prepare three talking points, have it.</dd></div>
           <div><dt>When</dt><dd>This week</dd></div>
         </dl>
-        <ol class="lifecycle" aria-hidden="true"><li class="done">Create</li><li class="done">Commit</li><li class="now">Act</li><li>Review</li><li>Complete</li></ol>
+        <div class="lifecycle" role="group" aria-label="Quest stages. Choose one to see what happens.">
+          <button type="button" data-stage="0" class="done">Create</button><button type="button" data-stage="1" class="done">Commit</button><button type="button" data-stage="2" class="now" aria-pressed="true">Act</button><button type="button" data-stage="3">Review</button><button type="button" data-stage="4">Complete</button>
+        </div>
+        <p class="stage-note" id="stage-note" aria-live="polite">Do it this week. MJ AI can check in, if you’d like.</p>
         <div class="reflect"><p>After it’s done</p><span>What happened?</span><span>What did you learn?</span><span>What would you improve?</span></div>
       </div>
-      <figcaption>Preview · sample data</figcaption>
+      <figcaption>Preview · sample data · tap a stage</figcaption>
     </figure>
   </div>
 </section>
@@ -218,15 +268,18 @@
     </div>
     <div class="progress-grid">
       <figure class="app-figure reveal">
-        <div class="app-screen" role="img" aria-label="Preview of assessment history for Career and Business: monthly self-assessments of 5 in September, 5 in October, 6 in November and 6 in December. Sample data.">
-          <div class="app-bar"><strong>Assessment history</strong><span>Career &amp; Business</span></div>
-          <ol class="history"><li style="--v:.5"><b>5</b><span>Sep</span></li><li style="--v:.5"><b>5</b><span>Oct</span></li><li style="--v:.6"><b>6</b><span>Nov</span></li><li style="--v:.6" class="now"><b>6</b><span>Dec</span></li></ol>
+        <div class="app-screen" id="history-app">
+          <div class="app-bar"><strong>Assessment history</strong><span id="history-name">Career &amp; Business</span></div>
+          <div class="history-switch" role="group" aria-label="Show history for">
+            <button type="button" data-h="wealth" aria-pressed="false">Wealth</button><button type="button" data-h="career" aria-pressed="true">Career</button><button type="button" data-h="health" aria-pressed="false">Health</button><button type="button" data-h="fulfillment" aria-pressed="false">Fulfillment</button>
+          </div>
+          <ol class="history" id="history" aria-live="polite"><li style="--v:.5"><i></i><b>5</b><span>Sep</span></li><li style="--v:.5"><i></i><b>5</b><span>Oct</span></li><li style="--v:.6"><i></i><b>6</b><span>Nov</span></li><li style="--v:.6" class="now"><i></i><b>6</b><span>Dec</span></li></ol>
           <p class="app-note">Your own monthly self-assessment, out of 10. Earlier results are kept, never overwritten.</p>
         </div>
         <figcaption>Preview · sample data</figcaption>
       </figure>
       <figure class="app-figure reveal">
-        <div class="app-screen" role="img" aria-label="Preview of a weekly reflection with prompts for wins, challenges, Growth Quest progress, lessons learned and next week's priorities. Sample data.">
+        <div class="app-screen" role="img" aria-label="Preview of a weekly reflection with prompts for wins, challenges, lessons learned and next week's priorities. Sample data.">
           <div class="app-bar"><strong>Weekly reflection</strong><span>Week 51</span></div>
           <dl class="reflection">
             <div><dt>Wins</dt><dd>Had the client conversation I’d been avoiding.</dd></div>
@@ -252,6 +305,67 @@
   </div>
 </section>
 
+<section class="section week" id="week" aria-labelledby="week-title">
+  <div class="wrap split-head reveal">
+    <div><p class="overline">A WEEK IN ULTIMATE MASTERY</p><h2 id="week-title">Small steps. <span class="muted">Every week.</span></h2></div>
+    <p>How the three systems fit into an ordinary week. One example member, one priority, one conversation they’d been putting off.</p>
+  </div>
+  <div class="week-rail" id="week-rail" tabindex="0" role="region" aria-label="An example week, scroll sideways for more">
+    <ol class="week-track">
+      <li class="day reveal"><p class="day-name">Monday</p><p class="day-sys">4 Pillars</p><h3>Choose this week’s priority.</h3><div class="day-ui"><span class="chip on">Career &amp; Business</span><span class="chip">Health</span></div></li>
+      <li class="day reveal"><p class="day-name">Tuesday</p><p class="day-sys">MJ AI</p><h3>Talk it through.</h3><div class="day-ui"><p class="msg me">I keep putting off a hard conversation.</p><p class="msg ai">What do you tell yourself will happen?</p></div></li>
+      <li class="day reveal"><p class="day-name">Wednesday</p><p class="day-sys">Growth Quest</p><h3>Commit to one step.</h3><div class="day-ui"><p class="day-card">Prepare three talking points. Have the conversation by Friday.</p></div></li>
+      <li class="day reveal"><p class="day-name">Friday</p><p class="day-sys">Act</p><h3>Do the thing.</h3><div class="day-ui"><p class="day-card done"><span class="tick" aria-hidden="true"></span>Conversation held</p></div></li>
+      <li class="day reveal"><p class="day-name">Sunday</p><p class="day-sys">Reflection</p><h3>Notice what you learned.</h3><div class="day-ui"><p class="day-card">“Preparing made it easier to start.”</p></div></li>
+    </ol>
+  </div>
+  <div class="wrap week-foot"><p>An illustration, not a promise of results.</p></div>
+</section>
+
+<section class="section checkin" id="checkin" aria-labelledby="checkin-title">
+  <div class="checkin-photo" aria-hidden="true"><img src="assets/mentor.webp" alt="" loading="lazy" width="1600" height="900"></div>
+  <div class="wrap checkin-inner">
+    <div class="checkin-head reveal">
+      <p class="overline">CHECK IN</p>
+      <h2 id="checkin-title">Where do you stand <span>today?</span></h2>
+      <p>Thirty seconds. Rate each pillar from 1 to 10, the way it feels right now. Nothing you enter here is saved or sent.</p>
+    </div>
+    <form class="checkin-form reveal" id="checkin-form">
+      <div class="sliders">
+        <label class="slider"><span>Wealth</span><output for="ci-wealth">5</output><input type="range" id="ci-wealth" name="wealth" min="1" max="10" value="5"></label>
+        <label class="slider"><span>Career &amp; Business</span><output for="ci-career">5</output><input type="range" id="ci-career" name="career" min="1" max="10" value="5"></label>
+        <label class="slider"><span>Health</span><output for="ci-health">5</output><input type="range" id="ci-health" name="health" min="1" max="10" value="5"></label>
+        <label class="slider"><span>Fulfillment</span><output for="ci-fulfillment">5</output><input type="range" id="ci-fulfillment" name="fulfillment" min="1" max="10" value="5"></label>
+      </div>
+      <fieldset class="priority"><legend>What matters most right now?</legend>
+        <label><input type="radio" name="priority" value="wealth"><span>Wealth</span></label><label><input type="radio" name="priority" value="career"><span>Career &amp; Business</span></label><label><input type="radio" name="priority" value="health"><span>Health</span></label><label><input type="radio" name="priority" value="fulfillment"><span>Fulfillment</span></label>
+      </fieldset>
+      <button class="button" type="submit">See your starting point</button>
+    </form>
+    <div class="checkin-result" id="checkin-result" hidden tabindex="-1" aria-labelledby="result-title">
+      <p class="overline">YOUR STARTING POINT</p>
+      <h3 id="result-title">Your priority: <span id="result-priority">Health</span>.</h3>
+      <ul class="result-bars" id="result-bars"></ul>
+      <p class="result-quest"><span>A first Growth Quest could be</span><b id="result-quest"></b></p>
+      <p class="result-note">This is your own rating, not a diagnosis or a prediction. In Ultimate Mastery, it would be your first self-assessment, and you’d compare yourself only with yourself.</p>
+      <div class="result-actions"><button class="button" type="button" data-join>Start your journey <span aria-hidden="true">→</span></button><button class="text-link" type="button" id="checkin-again">Change my answers</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" aria-labelledby="privacy-title" data-sample>
+  <div class="wrap privacy-inner reveal">
+    <div><p class="overline">YOUR DATA <span class="sample-tag">Draft</span></p><h2 id="privacy-title">Your data. <span class="muted">Your growth.</span></h2></div>
+    <ul class="privacy-list">
+      <li><b>Reflections are yours.</b><span>Private to you unless you choose to share them.</span></li>
+      <li><b>Context, only to coach you.</b><span>MJ AI uses your goals and quests to make coaching useful, nothing else.</span></li>
+      <li><b>Delete any time.</b><span>Remove a reflection, a conversation or your whole history.</span></li>
+      <li><b>You decide who sees progress.</b><span>Including whether a Success Partner can.</span></li>
+    </ul>
+    <p class="privacy-note">Draft commitments for the demo. The final privacy terms will be confirmed before launch.</p>
+  </div>
+</section>
+
 <section class="section compare" id="compare" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="split-head reveal">
@@ -273,12 +387,15 @@
           <tr><th scope="row">All Power Talks replays</th><td><span class="yes" role="img" aria-label="Included"></span></td><td class="um"><span class="yes" role="img" aria-label="Included"></span></td><td class="plus"><span class="yes" role="img" aria-label="Included"></span></td></tr>
           <tr><th scope="row">Guided meditation and priming</th><td><span class="yes" role="img" aria-label="Included"></span></td><td class="um"><span class="yes" role="img" aria-label="Included"></span></td><td class="plus"><span class="yes" role="img" aria-label="Included"></span></td></tr>
           <tr class="new"><th scope="row">Community</th><td>Success Blueprint community</td><td class="um">The inner circle: Ultimate Mastery community</td><td class="plus">The inner circle</td></tr>
+          <tr class="sample" data-sample><th scope="row">MJ AI coaching <span class="sample-tag">Sample</span></th><td><span class="no" role="img" aria-label="Not included"></span></td><td class="um"><span class="yes" role="img" aria-label="Included"></span></td><td class="plus"><span class="yes" role="img" aria-label="Included"></span></td></tr>
+          <tr class="sample" data-sample><th scope="row">Growth Quests and progress tracking <span class="sample-tag">Sample</span></th><td><span class="no" role="img" aria-label="Not included"></span></td><td class="um"><span class="yes" role="img" aria-label="Included"></span></td><td class="plus"><span class="yes" role="img" aria-label="Included"></span></td></tr>
+          <tr class="sample" data-sample><th scope="row">Success Partner check-ins <span class="sample-tag">Sample</span></th><td><span class="no" role="img" aria-label="Not included"></span></td><td class="um">Monthly</td><td class="plus">Every two weeks</td></tr>
           <tr class="key"><th scope="row">Every MJ Lopez live event<small>Power Talks, Self Mastery, Sales Mastery and Business Mastery</small></th><td>Sold separately</td><td class="um">Sold separately</td><td class="plus"><span class="yes" role="img" aria-label="Included"></span></td></tr>
         </tbody>
       </table>
-      <button class="text-link compare-more" type="button" aria-controls="compare-table" aria-expanded="false">Show all 9 rows <span aria-hidden="true">↓</span></button>
+      <button class="text-link compare-more" type="button" aria-controls="compare-table" aria-expanded="false">Show all 12 rows <span aria-hidden="true">↓</span></button>
     </div>
-    <div class="compare-foot reveal"><p>Rows marked <span class="dot" aria-hidden="true"></span> are new in Ultimate Mastery. Plus adds every live event.</p><button class="button" type="button" data-join>Join Ultimate Mastery <span aria-hidden="true">→</span></button></div>
+    <div class="compare-foot reveal"><p>Rows marked <span class="dot" aria-hidden="true"></span> are new in Ultimate Mastery. Plus adds every live event. Rows marked <span class="sample-tag">Sample</span> show how app features would appear; which plans include them is not yet confirmed.</p><button class="button" type="button" data-join>Join Ultimate Mastery <span aria-hidden="true">→</span></button></div>
   </div>
 </section>
 
@@ -450,6 +567,10 @@
       <details><summary>How much does it cost?</summary><p>$199 USD a month, billed monthly. Renewal and cancellation terms will be confirmed before enrollment opens.</p></details>
       <details><summary>What is MJ AI?</summary><p>MJ AI is the personal coaching part of Ultimate Mastery. It draws on MJ Lopez’s approved teachings and your context in the app, such as your pillar priorities, goals and Growth Quests, to help you reflect, choose next steps and follow through. It works alongside human coaching rather than replacing it, and it never invents MJ’s words.</p></details>
       <details><summary>Do Growth Quests change my pillar scores?</summary><p>No. Your pillar scores change only when you assess yourself again. Quests show what you committed to and did; they don’t claim your life has changed. Every assessment is kept, so you can compare over time.</p></details>
+      <details><summary>Is MJ AI a real person?</summary><p>No. MJ AI is an AI coach built on MJ Lopez’s approved teachings. It says so, it never pretends to be MJ, and it never invents his words. It works alongside human coaching, not instead of it.</p></details>
+      <details><summary>Who sees my reflections?</summary><p>Only you, unless you choose to share them. You can delete a reflection, a conversation or your whole history at any time. Final privacy terms will be confirmed before launch.</p></details>
+      <details><summary>What if I miss a week?</summary><p>Nothing is lost and nothing is held against you. Pick up where you left off, adjust a Growth Quest, or choose a new priority. Progress is about you compared with you, never a streak to protect.</p></details>
+      <details><summary>Do I have to use all three systems?</summary><p>No. Use the courses on their own, or add the 4 Pillars, the 7S, MJ AI and Growth Quests when they help. They work best together, but the pace is yours.</p></details>
       <details><summary>Can I attend masterminds online?</summary><p>Yes. You can join the masterminds in person or by live stream, and the recordings are there to revisit.</p></details>
       <details><summary>Are live events included?</summary><p>Power Talks replays are included. Tickets to live events are sold separately, or all come with Ultimate Mastery Plus.</p></details>
       <details><summary>Can I enroll through this preview?</summary><p>You can try the membership checkout design. This preview does not process payments or create a membership.</p></details>

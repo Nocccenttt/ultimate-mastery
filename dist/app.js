@@ -1,13 +1,13 @@
 'use strict';
 
 const courses = [
-  {name: 'The Success Blueprint', tag: 'YOUR FOUNDATION', line: 'Start with your patterns.', image: 'workbook.webp', description: 'Explore the Success Blueprint course alongside its downloadable workbook. Build a practice of noticing your patterns and applying what you learn.'},
-  {name: '10 Powerful Skills', tag: 'EXPAND YOUR TOOLKIT', line: 'Make room for new capabilities.', image: 'teaching.webp', description: 'Explore 10 Powerful Skills as part of your course library, with its own downloadable workbook.'},
-  {name: 'Self Mastery', tag: 'START WITH YOU', line: 'A deeper look inward.', image: 'c-self.webp', description: 'Continue your personal learning with Self Mastery. Work through the online course and its accompanying downloadable workbook.'},
-  {name: 'Sales Mastery', tag: 'GROW YOUR PRACTICE', line: 'Build your sales toolkit.', image: 'c-sales.webp', description: 'Access the Sales Mastery online course and its downloadable workbook, and put each lesson into practice.'},
-  {name: 'Art of Persuasion', tag: 'CONNECT WITH PURPOSE', line: 'Explore the way you communicate.', image: 'c-persuasion.webp', description: 'Discover Art of Persuasion in your course library and use its downloadable workbook to put your learning into practice.'},
-  {name: 'Straightline System', tag: 'BUILD YOUR APPROACH', line: 'Bring structure to your learning.', image: 'room.webp', description: 'Study the Straightline System online course with its own downloadable workbook.'},
-  {name: 'Time of Your Life', tag: 'MAKE SPACE FOR MORE', line: 'Your next chapter starts here.', image: 'c-time.webp', description: 'Explore Time of Your Life as part of your membership, with an accompanying downloadable workbook.'}
+  {name: 'The Success Blueprint', builds: 'All four pillars · State, Story', tag: 'YOUR FOUNDATION', line: 'Start with your patterns.', image: 'workbook.webp', description: 'Explore the Success Blueprint course alongside its downloadable workbook. Build a practice of noticing your patterns and applying what you learn.'},
+  {name: '10 Powerful Skills', builds: 'Career & Business · Structure', tag: 'EXPAND YOUR TOOLKIT', line: 'Make room for new capabilities.', image: 'teaching.webp', description: 'Explore 10 Powerful Skills as part of your course library, with its own downloadable workbook.'},
+  {name: 'Self Mastery', builds: 'Fulfillment · Self-Image, Self-Mastery', tag: 'START WITH YOU', line: 'A deeper look inward.', image: 'c-self.webp', description: 'Continue your personal learning with Self Mastery. Work through the online course and its accompanying downloadable workbook.'},
+  {name: 'Sales Mastery', builds: 'Career & Business, Wealth · Strategy', tag: 'GROW YOUR PRACTICE', line: 'Build your sales toolkit.', image: 'c-sales.webp', description: 'Access the Sales Mastery online course and its downloadable workbook, and put each lesson into practice.'},
+  {name: 'Art of Persuasion', builds: 'Career & Business · Story', tag: 'CONNECT WITH PURPOSE', line: 'Explore the way you communicate.', image: 'c-persuasion.webp', description: 'Discover Art of Persuasion in your course library and use its downloadable workbook to put your learning into practice.'},
+  {name: 'Straightline System', builds: 'Career & Business · Systems', tag: 'BUILD YOUR APPROACH', line: 'Bring structure to your learning.', image: 'room.webp', description: 'Study the Straightline System online course with its own downloadable workbook.'},
+  {name: 'Time of Your Life', builds: 'Health, Fulfillment · Structure', tag: 'MAKE SPACE FOR MORE', line: 'Your next chapter starts here.', image: 'c-time.webp', description: 'Explore Time of Your Life as part of your membership, with an accompanying downloadable workbook.'}
 ];
 
 // The single source for what the $199 membership includes: the pricing list and the checkout review both read it.
@@ -265,7 +265,7 @@ const nextMastermind = {date: null, place: null};
   more.addEventListener('click', () => {
     const open = table.classList.toggle('collapsed') === false;
     more.setAttribute('aria-expanded', String(open));
-    more.innerHTML = open ? 'Show fewer rows <span aria-hidden="true">↑</span>' : 'Show all 9 rows <span aria-hidden="true">↓</span>';
+    more.innerHTML = open ? 'Show fewer rows <span aria-hidden="true">↑</span>' : `Show all ${table.tBodies[0].rows.length} rows <span aria-hidden="true">↓</span>`;
   });
 })();
 
@@ -369,6 +369,7 @@ function copyHTML(index) {
   <p class="cd-line cd-in" style="--i:2">${course.line}</p>
   <p class="cd-desc cd-in" style="--i:3">${course.description}</p>
   <ul class="cd-meta cd-in" style="--i:4"><li>Online course</li><li>Downloadable workbook</li><li>${where}</li></ul>
+  <p class="cd-map cd-in" style="--i:4"><span class="sample-tag">Sample</span> Builds ${course.builds.replace('&', '&amp;')}</p>
   <div class="cd-actions cd-in" style="--i:5">
     <button class="button" type="button" id="course-to-pricing">${locked ? 'Unlock with Ultimate Mastery' : 'See membership details'} <span aria-hidden="true">→</span></button>
     <div class="cd-nav"><button class="round cd-step" type="button" data-step="-1" aria-label="Previous course"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span class="cd-count" aria-live="polite">${index + 1} of ${courses.length}</span><button class="round cd-step" type="button" data-step="1" aria-label="Next course"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
@@ -631,3 +632,195 @@ document.querySelector('#finish-preview').addEventListener('click', () => {
   showStep('complete');
   document.querySelector('#complete button').focus({preventScroll: true});
 });
+
+// ── How Ultimate Mastery works: sample app previews you can touch. All data here is illustrative. ──
+const pillars = {
+  wealth: {name: 'Wealth', goal: 'Build a three-month emergency fund', quests: ['Track every expense for two weeks'], history: [4, 5, 5, 5]},
+  career: {name: 'Career & Business', goal: 'Communicate with clients more confidently', quests: ['Prepare for and start one meaningful client conversation', 'Ask two clients for honest feedback'], history: [5, 5, 6, 6]},
+  health: {name: 'Health', goal: 'Walk three times a week', quests: ['Walk Monday, Wednesday and Saturday mornings'], history: [5, 4, 4, 4]},
+  fulfillment: {name: 'Fulfillment', goal: 'One evening a week with family', quests: [], history: [7, 7, 6, 7]}
+};
+const firstQuest = {
+  wealth: 'Track every expense for one week, then review it on Sunday.',
+  career: 'Prepare for and start one conversation you’ve been putting off.',
+  health: 'Walk for twenty minutes on three mornings this week.',
+  fulfillment: 'Plan one evening this week with someone who matters to you.'
+};
+const textEl = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
+const settle = el => { if (!reduce.matches) el.animate([{opacity: .35}, {opacity: 1}], {duration: 180, easing: easeOut}); };
+
+(function growthApp() {
+  const cards = document.querySelectorAll('#growth-app .pillar-card');
+  const detail = document.querySelector('#pillar-detail');
+  if (!detail) return;
+  cards.forEach(card => card.addEventListener('click', () => {
+    const p = pillars[card.dataset.pillar];
+    cards.forEach(c => c.setAttribute('aria-pressed', String(c === card)));
+    detail.querySelector('.pd-goal').textContent = p.goal;
+    const list = detail.querySelector('.pd-quests');
+    list.replaceChildren(...(p.quests.length ? p.quests.map(q => textEl('li', q)) : [textEl('li', 'No active quests. Create one when you’re ready.')]));
+    list.classList.toggle('empty', !p.quests.length);
+    settle(detail);
+  }));
+})();
+
+(function sevenTabs() {
+  const tabs = [...document.querySelectorAll('.seven [role="tab"]')];
+  const panel = document.querySelector('#seven-panel');
+  if (!panel) return;
+  const inside = [
+    ['Noticing your state', 'What state were you in before your last important conversation?', 'Three times today, pause and name your state in one word.'],
+    ['The stories you repeat', 'What do you tell yourself when something goes wrong?', 'Write one story you repeat, then write a more useful version.'],
+    ['From wish to plan', 'Which goal matters most this month, and why?', 'Turn one goal into three concrete next steps.'],
+    ['Designing your day', 'Which part of your day works against you?', 'Change one thing in your space that makes the next step easier.'],
+    ['Who you’re becoming', 'How would the person who has reached your goal act tomorrow?', 'Do one thing today the way that person would.'],
+    ['Keeping promises to yourself', 'Where did you choose comfort over commitment this week?', 'Pick one small promise and keep it for seven days.'],
+    ['Making it repeatable', 'What worked this week that you want to keep?', 'Turn one habit into a weekly routine with a set time.']
+  ];
+  const select = (i, focus) => {
+    tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', tabs[i].id);
+    panel.querySelector('.sp-name').textContent = `Inside ${tabs[i].querySelector('b').textContent}`;
+    panel.querySelectorAll('.sp-text').forEach((el, k) => { el.textContent = inside[i][k]; });
+    settle(panel.querySelector('.sp-grid'));
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', e => {
+      const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key];
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); select(e.key === 'Home' ? 0 : tabs.length - 1, true); }
+      else if (step) { e.preventDefault(); select((i + step + tabs.length) % tabs.length, true); }
+    });
+  });
+})();
+
+// The sample conversation plays once at reading pace when it comes into view. Bubbles keep their
+// space while hidden, so nothing below moves. Reduced motion: the whole conversation is simply there.
+(function chatPlay() {
+  const chat = document.querySelector('#chat');
+  const replay = document.querySelector('#chat-replay');
+  if (!chat || reduce.matches || !('IntersectionObserver' in window)) return;
+  const parts = [...chat.querySelectorAll('.msg, .msg-action')];
+  const gaps = [0, 900, 1000, 1000, 800];
+  let timers = [];
+  const play = () => {
+    timers.forEach(clearTimeout);
+    parts.forEach(m => m.classList.add('pending'));
+    replay.hidden = true;
+    let at = 250;
+    timers = parts.map((m, i) => setTimeout(() => {
+      m.classList.remove('pending');
+      if (i === parts.length - 1) replay.hidden = false;
+    }, at += gaps[i]));
+  };
+  parts.forEach(m => m.classList.add('pending'));
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    play();
+  }, {threshold: .45});
+  io.observe(chat);
+  replay.addEventListener('click', play);
+})();
+
+(function questStages() {
+  const stages = [...document.querySelectorAll('#quest-app .lifecycle button')];
+  const note = document.querySelector('#stage-note');
+  if (!note) return;
+  const notes = [
+    'Choose a pillar and a goal, then describe one specific action.',
+    'Set when you’ll do it and how you’ll know it’s done.',
+    'Do it this week. MJ AI can check in, if you’d like.',
+    'Reflect: what happened, what you learned, what you’d improve.',
+    'Complete it, adjust it, or keep going. Your pillar score only changes at your next self-assessment.'
+  ];
+  stages.forEach((b, i) => b.addEventListener('click', () => {
+    stages.forEach((s, n) => {
+      s.classList.toggle('done', n < i);
+      s.classList.toggle('now', n === i);
+      s.setAttribute('aria-pressed', String(n === i));
+    });
+    note.textContent = notes[i];
+    settle(note);
+  }));
+})();
+
+(function historySwitch() {
+  const chips = document.querySelectorAll('#history-app .history-switch button');
+  const bars = document.querySelectorAll('#history li');
+  const name = document.querySelector('#history-name');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    const p = pillars[chip.dataset.h];
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    name.textContent = p.name;
+    bars.forEach((li, i) => { li.style.setProperty('--v', p.history[i] / 10); li.querySelector('b').textContent = p.history[i]; });
+  }));
+})();
+
+(function checkIn() {
+  const form = document.querySelector('#checkin-form');
+  const result = document.querySelector('#checkin-result');
+  if (!form) return;
+  form.querySelectorAll('input[type="range"]').forEach(input => {
+    const out = form.querySelector(`output[for="${input.id}"]`);
+    const sync = () => { out.value = input.value; input.style.setProperty('--fill', `${(input.value - 1) / 9 * 100}%`); };
+    input.addEventListener('input', sync);
+    sync();
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const scores = Object.keys(pillars).map(key => ({key, value: Number(data.get(key))}));
+    const chosen = data.get('priority');
+    const priority = chosen || scores.reduce((low, s) => (s.value < low.value ? s : low)).key;
+    result.querySelector('#result-priority').textContent = pillars[priority].name + (chosen ? '' : ' (your lowest today)');
+    result.querySelector('#result-quest').textContent = firstQuest[priority];
+    result.querySelector('#result-bars').replaceChildren(...scores.map(s => {
+      const li = document.createElement('li');
+      li.classList.toggle('is-priority', s.key === priority);
+      li.append(textEl('span', pillars[s.key].name), textEl('b', `${s.value}/10`));
+      const bar = document.createElement('i');
+      bar.style.setProperty('--v', s.value / 10);
+      li.append(bar);
+      return li;
+    }));
+    form.hidden = true;
+    result.hidden = false;
+    result.focus({preventScroll: true});
+    result.scrollIntoView({block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth'});
+  });
+  document.querySelector('#checkin-again').addEventListener('click', () => {
+    result.hidden = true;
+    form.hidden = false;
+    form.querySelector('input').focus();
+  });
+})();
+
+// Section menu: appears while you're inside "How it works" and marks the part you're reading.
+(function chapters() {
+  const bar = document.querySelector('#chapters');
+  const header = document.querySelector('.header');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  const track = bar.querySelector('.chapters-track');
+  const links = [...bar.querySelectorAll('a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+  const setHeader = () => document.documentElement.style.setProperty('--hh', `${header.offsetHeight}px`);
+  setHeader();
+  addEventListener('resize', setHeader);
+  const inView = new Set();
+  // Shown from the first chapter to the last, hidden everywhere else on the page.
+  const span = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target));
+    bar.classList.toggle('show', inView.size > 0);
+    bar.inert = inView.size === 0;
+  }, {rootMargin: '-120px 0px 0px 0px'});
+  sections.forEach(s => span.observe(s));
+  const mark = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const link = links[sections.indexOf(e.target)];
+    links.forEach(l => (l === link ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    track.scrollTo({left: link.offsetLeft - (track.clientWidth - link.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth'});
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  sections.forEach(s => mark.observe(s));
+})();

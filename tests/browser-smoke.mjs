@@ -14,8 +14,11 @@ export async function membershipSmoke(page) {
   // MJ AI, Growth Quests or a Success Partner until the entitlements per tier are confirmed.
   const previews = await page.locator('.app-figure').evaluateAll(figs => figs.map(f => f.querySelector('figcaption')?.textContent ?? ''));
   assert.ok(previews.length >= 6 && previews.every(c => /sample/i.test(c)), `unlabelled preview: ${previews}`);
-  const promises = await page.locator('#compare-table, #inclusions, .steps, #enroll-dialog').allTextContents();
+  // Demo samples are allowed only where they are visibly marked as samples.
+  const promises = await page.locator('#compare-table tbody tr:not([data-sample]), #inclusions, .steps, #enroll-dialog').allTextContents();
   assert.ok(!/MJ AI|Growth Quest|Success Partner/i.test(promises.join(' ')), 'an entitlement is promised before it is confirmed');
+  const unmarked = await page.locator('[data-sample]').evaluateAll(els => els.filter(el => !el.querySelector('.sample-tag')).length);
+  assert.equal(unmarked, 0, 'a sample block has no visible Sample tag');
 
   // One price to buy: $199. Success Blueprint's $99 appears only in the comparison table, and
   // Ultimate Mastery Plus ($399) only in the table and its teaser, neither with a checkout button. No Platinum.
@@ -77,5 +80,51 @@ export async function membershipSmoke(page) {
     await page.keyboard.press('Escape');
     await dialog.waitFor({state: 'hidden', timeout: 3000});
   }
-  return {passed: true, checks: ['one price to buy ($199); $99 only in the table, $399 only in the table and Plus teaser', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes', 'course detail steps and returns focus', 'keyboard then pointer opens both close']};
+  await howItWorks(page);
+  return {passed: true, checks: ['how it works: pillars, 7S tabs, quest stages, history, check-in, section menu, chat', 'one price to buy ($199); $99 only in the table, $399 only in the table and Plus teaser', 'invalid email blocked', 'review and edit', 'explicit demo completion', 'dialog closes', 'course detail steps and returns focus', 'keyboard then pointer opens both close']};
+}
+
+async function howItWorks(page) {
+  await page.locator('#pillars').scrollIntoViewIfNeeded();
+  await page.locator('#growth-app .pillar-card[data-pillar="health"]').click();
+  assert.equal(await page.locator('#pillar-detail .pd-goal').innerText(), 'Walk three times a week');
+  assert.equal(await page.locator('#growth-app [aria-pressed="true"]').getAttribute('data-pillar'), 'health');
+
+  await page.getByRole('tab', {name: /Story/}).click();
+  assert.equal(await page.locator('#seven-panel .sp-name').innerText(), 'Inside Story');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#seven-panel .sp-name').innerText(), 'Inside Strategy');
+  assert.equal(await page.evaluate(() => document.activeElement.querySelector('b')?.textContent), 'Strategy');
+
+  await page.locator('#quest-app .lifecycle button', {hasText: 'Review'}).click();
+  assert.match(await page.locator('#stage-note').innerText(), /^Reflect/);
+  assert.equal(await page.locator('#quest-app .lifecycle .done').count(), 3);
+
+  await page.locator('#history-app .history-switch button', {hasText: 'Health'}).click();
+  assert.deepEqual(await page.locator('#history b').allInnerTexts(), ['5', '4', '4', '4']);
+  assert.equal(await page.locator('#history-name').innerText(), 'Health');
+
+  // The section menu shows only inside "How it works" and marks where you are.
+  await page.locator('#quests').evaluate(el => el.scrollIntoView({block: 'start', behavior: 'instant'}));
+  await page.waitForFunction(() => document.querySelector('#chapters a[aria-current]')?.getAttribute('href') === '#quests');
+  assert.ok(await page.locator('#chapters').evaluate(el => el.classList.contains('show')));
+  await page.evaluate(() => scrollTo({top: 0, behavior: 'instant'}));
+  await page.waitForFunction(() => !document.querySelector('#chapters').classList.contains('show'));
+
+  // The sample conversation plays through and can be replayed.
+  await page.locator('#chat').evaluate(el => el.scrollIntoView({block: 'center', behavior: 'instant'}));
+  await page.waitForFunction(() => !document.querySelector('#chat .pending'), null, {timeout: 8000});
+
+  // Check in: without a chosen priority, the lowest rating is suggested; nothing leaves the page.
+  await page.locator('#checkin').scrollIntoViewIfNeeded();
+  for (const [id, v] of [['wealth', '6'], ['career', '7'], ['health', '3'], ['fulfillment', '6']]) await page.locator(`#ci-${id}`).fill(v);
+  assert.equal(await page.locator('output[for="ci-health"]').innerText(), '3');
+  await page.getByRole('button', {name: 'See your starting point'}).click();
+  assert.equal(await page.locator('#result-priority').innerText(), 'Health (your lowest today)');
+  assert.match(await page.locator('#result-quest').innerText(), /Walk/);
+  assert.ok(await page.locator('#checkin-form').isHidden());
+  await page.getByRole('button', {name: 'Change my answers'}).click();
+  await page.locator('#checkin .priority label', {hasText: 'Wealth'}).click();
+  await page.getByRole('button', {name: 'See your starting point'}).click();
+  assert.equal(await page.locator('#result-priority').innerText(), 'Wealth');
 }
