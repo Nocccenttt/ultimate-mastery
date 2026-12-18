@@ -294,7 +294,8 @@ const nextMastermind = {date: null, place: null};
   addEventListener('resize', update, {passive: true});
   prev.addEventListener('click', () => page(-1));
   next.addEventListener('click', () => page(1));
-  update();
+  // First measure after the page's first layout, not during script start-up.
+  requestAnimationFrame(update);
 })();
 
 (function joinBar() {
@@ -758,31 +759,156 @@ const settle = el => { if (!reduce.matches) el.animate([{opacity: .35}, {opacity
   }));
 })();
 
+// Phone frames keep true iPhone proportions; in a column narrower than the phone, the whole
+// phone scales down (text included) instead of cropping its screen.
+(function fitPhones() {
+  const phones = [...document.querySelectorAll('.device')];
+  if (!phones.length || !('ResizeObserver' in window)) return;
+  const fit = phone => {
+    phone.style.zoom = '';
+    const room = phone.parentElement.clientWidth - 24;
+    const scale = Math.min(1, room / phone.offsetWidth);
+    if (scale < 1) phone.style.zoom = scale.toFixed(3);
+  };
+  const ro = new ResizeObserver(entries => entries.forEach(e => fit(e.target.querySelector('.device'))));
+  phones.forEach(phone => ro.observe(phone.parentElement));
+})();
+
+// Stat chart: four pillars on a radar with A–E grade rings. Pure SVG, redrawn per frame while rating.
+const gradeOf = v => (v >= 9 ? 'A' : v >= 7 ? 'B' : v >= 5 ? 'C' : v >= 3 ? 'D' : 'E');
+const SVGNS = 'http://www.w3.org/2000/svg';
+function statChart(svg) {
+  const keys = Object.keys(pillars);
+  const C = 160, CY = 172, R = 104;
+  const at = (i, r) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / keys.length;
+    return [C + Math.cos(a) * r, CY + Math.sin(a) * r];
+  };
+  const el = (tag, attrs, parent = svg) => {
+    const n = document.createElementNS(SVGNS, tag);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    parent.append(n);
+    return n;
+  };
+  const shape = r => keys.map((_, i) => at(i, r).join(',')).join(' ');
+  [1, .8, .6, .4, .2].forEach((f, i) => el('polygon', {class: 'sc-ring' + (i % 2 ? ' alt' : ''), points: shape(R * f)}));
+  keys.forEach((_, i) => el('line', {class: 'sc-axis', x1: C, y1: CY, x2: at(i, R)[0], y2: at(i, R)[1]}));
+  ['A', 'B', 'C', 'D', 'E'].forEach((g, i) => {
+    const t = el('text', {class: 'sc-scale', x: C + 6, y: CY - R * (1 - i * .2) + 12});
+    t.textContent = g;
+  });
+  const area = el('polygon', {class: 'sc-area'});
+  const dots = keys.map(() => el('circle', {class: 'sc-dot', r: 4.5}));
+  const labels = keys.map((k, i) => {
+    const [x, y] = at(i, R + (i % 2 ? 30 : 32));
+    const g = el('g', {class: 'sc-label', transform: `translate(${x} ${y})`});
+    const name = el('text', {class: 'sc-name', y: i === 2 ? 36 : -24}, g);
+    name.textContent = pillars[k].name.replace(' & Business', '');
+    el('circle', {class: 'sc-badge', r: 15}, g);
+    const grade = el('text', {class: 'sc-grade', y: 6}, g);
+    return {g, grade};
+  });
+  return function draw(values, focus) {
+    area.setAttribute('points', keys.map((k, i) => at(i, R * values[k] / 10).join(',')).join(' '));
+    keys.forEach((k, i) => {
+      const [x, y] = at(i, R * values[k] / 10);
+      dots[i].setAttribute('cx', x);
+      dots[i].setAttribute('cy', y);
+      labels[i].grade.textContent = gradeOf(Math.round(values[k]));
+      labels[i].g.classList.toggle('focus', k === focus);
+    });
+    svg.setAttribute('aria-label', 'Stat chart: ' + keys.map(k => `${pillars[k].name} ${Math.round(values[k])}, grade ${gradeOf(Math.round(values[k]))}`).join('; '));
+  };
+}
+
 (function checkIn() {
   const form = document.querySelector('#checkin-form');
   const result = document.querySelector('#checkin-result');
   if (!form) return;
-  form.querySelectorAll('input[type="range"]').forEach(input => {
+  const inputs = [...form.querySelectorAll('input[type="range"]')];
+  const live = statChart(form.querySelector('#stat-live svg'));
+  const values = () => Object.fromEntries(inputs.map(i => [i.name, Number(i.value)]));
+  let focus = null, frame = 0;
+  const redraw = () => { frame = 0; live(values(), focus); };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(redraw); };
+
+  inputs.forEach(input => {
     const out = form.querySelector(`output[for="${input.id}"]`);
-    const sync = () => { out.value = input.value; input.style.setProperty('--fill', `${(input.value - 1) / 9 * 100}%`); };
+    let shown = Math.round(input.value);
+    // The thumb glides with the finger; the number and grade move in whole steps.
+    const sync = () => {
+      const v = Number(input.value), whole = Math.round(v);
+      input.style.setProperty('--fill', `${(v - 1) / 9 * 100}%`);
+      input.setAttribute('aria-valuetext', `${whole} out of 10`);
+      if (whole !== shown) {
+        shown = whole;
+        out.value = whole;
+        if (!reduce.matches) out.animate([{transform: 'scale(1.18)'}, {transform: 'scale(1)'}], {duration: 180, easing: easeOut});
+      }
+      out.value = whole;
+      schedule();
+    };
+    // On release, settle onto the nearest whole number.
+    const settle = () => {
+      const from = Number(input.value), to = Math.round(from);
+      if (from === to) return;
+      if (reduce.matches) { input.value = to; sync(); return; }
+      const t0 = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - t0) / 160), k = 1 - Math.pow(1 - p, 3);
+        input.value = from + (to - from) * k;
+        sync();
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
     input.addEventListener('input', sync);
+    input.addEventListener('change', settle);
+    input.addEventListener('focus', () => { focus = input.name; schedule(); });
+    input.addEventListener('blur', () => { focus = null; schedule(); });
+    input.addEventListener('pointerdown', () => { focus = input.name; schedule(); });
+    // Arrow keys move one whole point, not a hundredth.
+    input.addEventListener('keydown', e => {
+      const d = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key];
+      if (!d) return;
+      e.preventDefault();
+      input.value = Math.min(10, Math.max(1, Math.round(input.value) + d));
+      sync();
+    });
     sync();
   });
+  redraw();
+
+  // First view: the chart opens out from a small shape to the current ratings.
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    const chart = form.querySelector('#stat-live');
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const target = values(), t0 = performance.now();
+      const grow = now => {
+        const p = Math.min(1, (now - t0) / 700), k = 1 - Math.pow(1 - p, 3);
+        live(Object.fromEntries(Object.entries(target).map(([key, v]) => [key, 2 + (v - 2) * k])), focus);
+        if (p < 1) requestAnimationFrame(grow); else redraw();
+      };
+      requestAnimationFrame(grow);
+    }, {threshold: .5});
+    io.observe(chart);
+  }
+
+  const resultChart = statChart(result.querySelector('#stat-result svg'));
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const data = new FormData(form);
-    const scores = Object.keys(pillars).map(key => ({key, value: Number(data.get(key))}));
-    const chosen = data.get('priority');
+    const scores = inputs.map(i => ({key: i.name, value: Math.round(i.value)}));
+    const chosen = new FormData(form).get('priority');
     const priority = chosen || scores.reduce((low, s) => (s.value < low.value ? s : low)).key;
     result.querySelector('#result-priority').textContent = pillars[priority].name + (chosen ? '' : ' (your lowest today)');
     result.querySelector('#result-quest').textContent = firstQuest[priority];
+    resultChart(Object.fromEntries(scores.map(s => [s.key, s.value])), priority);
     result.querySelector('#result-bars').replaceChildren(...scores.map(s => {
       const li = document.createElement('li');
       li.classList.toggle('is-priority', s.key === priority);
-      li.append(textEl('span', pillars[s.key].name), textEl('b', `${s.value}/10`));
-      const bar = document.createElement('i');
-      bar.style.setProperty('--v', s.value / 10);
-      li.append(bar);
+      li.append(textEl('span', pillars[s.key].name), textEl('em', gradeOf(s.value)), textEl('b', `${s.value}/10`));
       return li;
     }));
     form.hidden = true;
@@ -793,7 +919,7 @@ const settle = el => { if (!reduce.matches) el.animate([{opacity: .35}, {opacity
   document.querySelector('#checkin-again').addEventListener('click', () => {
     result.hidden = true;
     form.hidden = false;
-    form.querySelector('input').focus();
+    inputs[0].focus();
   });
 })();
 
@@ -806,7 +932,7 @@ const settle = el => { if (!reduce.matches) el.animate([{opacity: .35}, {opacity
   const links = [...bar.querySelectorAll('a')];
   const sections = links.map(a => document.querySelector(a.getAttribute('href')));
   const setHeader = () => document.documentElement.style.setProperty('--hh', `${header.offsetHeight}px`);
-  setHeader();
+  requestAnimationFrame(setHeader);
   addEventListener('resize', setHeader);
   const inView = new Set();
   // Shown from the first chapter to the last, hidden everywhere else on the page.

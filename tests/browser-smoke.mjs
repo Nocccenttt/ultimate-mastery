@@ -115,8 +115,21 @@ async function howItWorks(page) {
   await page.locator('#chat').evaluate(el => el.scrollIntoView({block: 'center', behavior: 'instant'}));
   await page.waitForFunction(() => !document.querySelector('#chat .pending'), null, {timeout: 8000});
 
+  // App previews are drawn at iPhone proportions (390 x 844) and nothing inside them is cut off.
+  const frames = await page.locator('.device').evaluateAll(ds => ds.map(d => {
+    const r = d.getBoundingClientRect(), body = d.querySelector('.app-body');
+    return {ratio: r.height / r.width, clipped: body.scrollHeight - body.clientHeight};
+  }));
+  assert.ok(frames.length === 3 && frames.every(f => Math.abs(f.ratio - 844 / 390) < .02 && f.clipped <= 0), JSON.stringify(frames));
+
   // Check in: without a chosen priority, the lowest rating is suggested; nothing leaves the page.
   await page.locator('#checkin').scrollIntoViewIfNeeded();
+  // Arrow keys move one whole point; the stat chart grades follow the ratings.
+  await page.locator('#ci-wealth').fill('5');
+  await page.locator('#ci-wealth').press('ArrowRight');
+  await page.locator('#ci-wealth').press('ArrowRight');
+  assert.equal(await page.locator('#ci-wealth').inputValue(), '7');
+  await page.waitForFunction(() => document.querySelector('#stat-live .sc-grade')?.textContent === 'B');
   for (const [id, v] of [['wealth', '6'], ['career', '7'], ['health', '3'], ['fulfillment', '6']]) await page.locator(`#ci-${id}`).fill(v);
   assert.equal(await page.locator('output[for="ci-health"]').innerText(), '3');
   await page.getByRole('button', {name: 'See your starting point'}).click();

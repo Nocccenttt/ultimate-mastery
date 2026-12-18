@@ -127,6 +127,8 @@
     </div>
     <figure class="app-figure reveal">
       <div class="app-screen device" id="growth-app">
+        <div class="phone-status" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="phone-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></span></div>
+        <div class="app-body">
         <div class="app-bar"><strong>My Growth</strong><span>December</span></div>
         <div class="pillar-grid" role="group" aria-label="Pillars. Choose one to see its goal and quests.">
           <button type="button" class="pillar-card" data-pillar="wealth" aria-pressed="false"><span class="pc-name">Wealth</span><span class="pc-score">5<small>/10</small></span><span class="pc-bar" style="--v:.5"></span><span class="pc-meta">Last month 5</span></button>
@@ -138,6 +140,9 @@
           <p class="pd-label">Goal</p><p class="pd-goal">Communicate with clients more confidently</p>
           <p class="pd-label">Active Growth Quests</p><ul class="pd-quests"><li>Prepare for and start one meaningful client conversation</li><li>Ask two clients for honest feedback</li></ul>
         </div>
+          <div class="pd-next"><p><b>Next self-assessment</b><span>Wednesday, Jan 1</span></p><p><b>Weekly reflection</b><span>Due Sunday</span></p></div>
+        </div>
+        <div class="phone-tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Growth</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Learn</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>MJ AI</span><span class=""><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Quests</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</span></div><i class="home-bar" aria-hidden="true"></i>
       </div>
       <figcaption>Preview · sample data · tap a pillar</figcaption>
     </figure>
@@ -177,12 +182,17 @@
   <div class="wrap feature reverse">
     <figure class="app-figure reveal">
       <div class="app-screen device chat" id="chat" role="img" aria-label="Preview of an MJ AI conversation. A member says they keep putting off a hard conversation with a client. MJ AI connects it to their Career and Business priority, asks what story they tell themselves, then suggests a small Growth Quest: prepare three talking points and start the conversation this week. Sample conversation.">
+        <div class="phone-status" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="phone-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></span></div>
+        <div class="app-body">
         <div class="app-bar"><strong>MJ AI</strong><span>Career &amp; Business</span></div>
         <p class="msg me">I keep putting off a hard conversation with a client.</p>
         <p class="msg ai">Career &amp; Business is your priority this month. When you picture starting that conversation, what do you tell yourself will happen?</p>
         <p class="msg me">That they’ll push back and I’ll lose the account.</p>
         <p class="msg ai">That sounds like a story worth looking at. Would a small step help? Prepare three talking points and start the conversation this week.<span class="msg-tag">Story · The 7S</span></p>
         <p class="msg-action"><span>Create a Growth Quest</span></p>
+        <p class="chat-input"><span>Message MJ AI</span><i></i></p>
+        </div>
+        <div class="phone-tabs" aria-hidden="true"><span class=""><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Growth</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Learn</span><span class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>MJ AI</span><span class=""><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Quests</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</span></div><i class="home-bar" aria-hidden="true"></i>
       </div>
       <figcaption>Preview · sample conversation <button class="replay" type="button" id="chat-replay" hidden>Play again</button></figcaption>
     </figure>
@@ -241,6 +251,8 @@
     </div>
     <figure class="app-figure reveal">
       <div class="app-screen device quest" id="quest-app">
+        <div class="phone-status" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="phone-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></span></div>
+        <div class="app-body">
         <div class="app-bar"><strong>Growth Quest</strong><span>Active</span></div>
         <ul class="quest-tags"><li>Career &amp; Business</li><li>State</li></ul>
         <p class="quest-title">Prepare for and start one meaningful client conversation.</p>
@@ -254,6 +266,8 @@
         </div>
         <p class="stage-note" id="stage-note" aria-live="polite">Do it this week. MJ AI can check in, if you’d like.</p>
         <div class="reflect"><p>After it’s done</p><span>What happened?</span><span>What did you learn?</span><span>What would you improve?</span></div>
+        </div>
+        <div class="phone-tabs" aria-hidden="true"><span class=""><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Growth</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Learn</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>MJ AI</span><span class="on"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Quests</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</span></div><i class="home-bar" aria-hidden="true"></i>
       </div>
       <figcaption>Preview · sample data · tap a stage</figcaption>
     </figure>
@@ -331,11 +345,15 @@
       <p>Thirty seconds. Rate each pillar from 1 to 10, the way it feels right now. Nothing you enter here is saved or sent.</p>
     </div>
     <form class="checkin-form reveal" id="checkin-form">
+      <figure class="stat-chart" id="stat-live">
+        <svg viewBox="-18 0 356 352" role="img" aria-label="Stat chart of your four ratings"></svg>
+        <figcaption>Your stat chart · moves as you rate</figcaption>
+      </figure>
       <div class="sliders">
-        <label class="slider"><span>Wealth</span><output for="ci-wealth">5</output><input type="range" id="ci-wealth" name="wealth" min="1" max="10" value="5"></label>
-        <label class="slider"><span>Career &amp; Business</span><output for="ci-career">5</output><input type="range" id="ci-career" name="career" min="1" max="10" value="5"></label>
-        <label class="slider"><span>Health</span><output for="ci-health">5</output><input type="range" id="ci-health" name="health" min="1" max="10" value="5"></label>
-        <label class="slider"><span>Fulfillment</span><output for="ci-fulfillment">5</output><input type="range" id="ci-fulfillment" name="fulfillment" min="1" max="10" value="5"></label>
+        <label class="slider"><span>Wealth</span><output for="ci-wealth">5</output><input type="range" id="ci-wealth" name="wealth" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+        <label class="slider"><span>Career &amp; Business</span><output for="ci-career">5</output><input type="range" id="ci-career" name="career" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+        <label class="slider"><span>Health</span><output for="ci-health">5</output><input type="range" id="ci-health" name="health" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+        <label class="slider"><span>Fulfillment</span><output for="ci-fulfillment">5</output><input type="range" id="ci-fulfillment" name="fulfillment" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
       </div>
       <fieldset class="priority"><legend>What matters most right now?</legend>
         <label><input type="radio" name="priority" value="wealth"><span>Wealth</span></label><label><input type="radio" name="priority" value="career"><span>Career &amp; Business</span></label><label><input type="radio" name="priority" value="health"><span>Health</span></label><label><input type="radio" name="priority" value="fulfillment"><span>Fulfillment</span></label>
@@ -345,7 +363,10 @@
     <div class="checkin-result" id="checkin-result" hidden tabindex="-1" aria-labelledby="result-title">
       <p class="overline">YOUR STARTING POINT</p>
       <h3 id="result-title">Your priority: <span id="result-priority">Health</span>.</h3>
-      <ul class="result-bars" id="result-bars"></ul>
+      <div class="result-stats">
+        <figure class="stat-chart" id="stat-result"><svg viewBox="-18 0 356 352" role="img" aria-label="Your stat chart"></svg></figure>
+        <ul class="result-bars" id="result-bars"></ul>
+      </div>
       <p class="result-quest"><span>A first Growth Quest could be</span><b id="result-quest"></b></p>
       <p class="result-note">This is your own rating, not a diagnosis or a prediction. In Ultimate Mastery, it would be your first self-assessment, and you’d compare yourself only with yourself.</p>
       <div class="result-actions"><button class="button" type="button" data-join>Start your journey <span aria-hidden="true">→</span></button><button class="text-link" type="button" id="checkin-again">Change my answers</button></div>
