@@ -637,7 +637,7 @@ document.querySelector('#finish-preview').addEventListener('click', () => {
 // ── How Ultimate Mastery works: sample app previews you can touch. All data here is illustrative. ──
 const pillars = {
   wealth: {name: 'Wealth', goal: 'Build a three-month emergency fund', quests: ['Track every expense for two weeks'], history: [4, 5, 5, 5]},
-  career: {name: 'Career & Business', goal: 'Communicate with clients more confidently', quests: ['Prepare for and start one meaningful client conversation', 'Ask two clients for honest feedback'], history: [5, 5, 6, 6]},
+  career: {name: 'Career & Business', goal: 'Communicate with clients more confidently', quests: ['Prepare for and start one meaningful client conversation', 'Ask two clients for honest feedback'], history: [5, 5, 5, 6]},
   health: {name: 'Health', goal: 'Walk three times a week', quests: ['Walk Monday, Wednesday and Saturday mornings'], history: [5, 4, 4, 4]},
   fulfillment: {name: 'Fulfillment', goal: 'One evening a week with family', quests: [], history: [7, 7, 6, 7]}
 };
@@ -650,20 +650,211 @@ const firstQuest = {
 const textEl = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
 const settle = el => { if (!reduce.matches) el.animate([{opacity: .35}, {opacity: 1}], {duration: 180, easing: easeOut}); };
 
+// ── Stat charts: a radar with A–E grade rings, for the 4 Pillars (4 points) or the 7S (7 points). ──
+const sevenS = {state: 'State', story: 'Story', strategy: 'Strategy', structure: 'Structure', selfImage: 'Self-Image', selfMastery: 'Self-Mastery', systems: 'Systems'};
+const sevenNumbers = Object.fromEntries(Object.keys(sevenS).map((k, i) => [k, String(i + 1)]));
+const pillarNames = Object.fromEntries(Object.entries(pillars).map(([k, p]) => [k, p.name]));
+const pillarShort = Object.fromEntries(Object.entries(pillars).map(([k, p]) => [k, p.name.replace(' & Business', '')]));
+const learnSample = {state: 6, story: 4, strategy: 7, structure: 5, selfImage: 5, selfMastery: 6, systems: 3};
+const gradeOf = v => (v >= 9 ? 'A' : v >= 7 ? 'B' : v >= 5 ? 'C' : v >= 3 ? 'D' : 'E');
+const SVGNS = 'http://www.w3.org/2000/svg';
+let chartCount = 0;
+function statChart(svg, labels, names = labels) {
+  const keys = Object.keys(labels);
+  const n = keys.length, C = 160, CY = 172, R = 104, uid = `sc${++chartCount}`;
+  const at = (i, r) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    return [C + Math.cos(a) * r, CY + Math.sin(a) * r];
+  };
+  const el = (tag, attrs, parent = svg) => {
+    const node = document.createElementNS(SVGNS, tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    parent.append(node);
+    return node;
+  };
+  const shape = (r, i0 = 0) => keys.map((_, i) => at(i, typeof r === 'function' ? r(keys[i]) : r).join(',')).join(' ');
+  const grad = el('radialGradient', {id: `${uid}-fill`, cx: C, cy: CY, r: R, gradientUnits: 'userSpaceOnUse'}, el('defs', {}));
+  el('stop', {offset: '0', class: 'sc-stop-in'}, grad);
+  el('stop', {offset: '1', class: 'sc-stop-out'}, grad);
+  [1, .8, .6, .4, .2].forEach((f, i) => el('polygon', {class: 'sc-ring' + (i % 2 ? ' alt' : ''), points: shape(R * f)}));
+  keys.forEach((_, i) => el('line', {class: 'sc-axis', x1: C, y1: CY, x2: at(i, R)[0], y2: at(i, R)[1]}));
+  ['A', 'B', 'C', 'D', 'E'].forEach((g, i) => { el('text', {class: 'sc-scale', x: C + 6, y: CY - R * (1 - i * .2) + 12}).textContent = g; });
+  const ghost = el('polygon', {class: 'sc-ghost'});
+  const area = el('polygon', {class: 'sc-area', fill: `url(#${uid}-fill)`});
+  const dots = keys.map(() => el('circle', {class: 'sc-dot', r: 4.5}));
+  const tags = keys.map((k, i) => {
+    const [x, y] = at(i, R + 30);
+    const g = el('g', {class: 'sc-label', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`});
+    const below = Math.sin(-Math.PI / 2 + i * 2 * Math.PI / n) > .3;
+    el('text', {class: 'sc-name', y: below ? 36 : -24}, g).textContent = labels[k];
+    el('circle', {class: 'sc-badge', r: 15}, g);
+    return {g, grade: el('text', {class: 'sc-grade', y: 6}, g)};
+  });
+  return {
+    draw(values, focus) {
+      area.setAttribute('points', shape(k => R * values[k] / 10));
+      keys.forEach((k, i) => {
+        const [x, y] = at(i, R * values[k] / 10);
+        dots[i].setAttribute('cx', x.toFixed(1));
+        dots[i].setAttribute('cy', y.toFixed(1));
+        tags[i].grade.textContent = gradeOf(Math.round(values[k]));
+        tags[i].g.classList.toggle('focus', k === focus);
+      });
+      svg.setAttribute('aria-label', 'Stat chart: ' + keys.map(k => `${names[k]} ${Math.round(values[k])} out of 10, grade ${gradeOf(Math.round(values[k]))}`).join('; '));
+    },
+    ghost(values) { ghost.setAttribute('points', shape(k => R * values[k] / 10)); }
+  };
+}
+// Opens a chart out from a small shape to its values, once (skipped for reduced motion).
+function growChart(chart, target, focus, done) {
+  if (reduce.matches) { chart.draw(target, focus); done?.(); return; }
+  const t0 = performance.now();
+  const step = now => {
+    const p = Math.min(1, (now - t0) / 700), k = 1 - Math.pow(1 - p, 3);
+    chart.draw(Object.fromEntries(Object.entries(target).map(([key, v]) => [key, 2 + (v - 2) * k])), focus);
+    if (p < 1) requestAnimationFrame(step); else done?.();
+  };
+  requestAnimationFrame(step);
+}
+
 (function growthApp() {
   const cards = document.querySelectorAll('#growth-app .pillar-card');
   const detail = document.querySelector('#pillar-detail');
-  if (!detail) return;
+  const svg = document.querySelector('#growth-chart svg');
+  if (!detail || !svg) return;
+  const chart = statChart(svg, pillarShort, pillarNames);
+  const now = Object.fromEntries(Object.entries(pillars).map(([k, p]) => [k, p.history.at(-1)]));
+  chart.ghost(Object.fromEntries(Object.entries(pillars).map(([k, p]) => [k, p.history.at(-2)])));
+  let focus = 'career';
+  chart.draw(now, focus);
   cards.forEach(card => card.addEventListener('click', () => {
     const p = pillars[card.dataset.pillar];
+    focus = card.dataset.pillar;
     cards.forEach(c => c.setAttribute('aria-pressed', String(c === card)));
+    chart.draw(now, focus);
     detail.querySelector('.pd-goal').textContent = p.goal;
     const list = detail.querySelector('.pd-quests');
     list.replaceChildren(...(p.quests.length ? p.quests.map(q => textEl('li', q)) : [textEl('li', 'No active quests. Create one when you’re ready.')]));
     list.classList.toggle('empty', !p.quests.length);
     settle(detail);
   }));
+  // The Learn tab's 7S chart opens out the first time the tab is shown.
+  const learn = document.querySelector('#learn-chart svg');
+  const seven = statChart(learn, sevenNumbers, sevenS);
+  seven.draw(learnSample, null);
+  let grown = false;
+  document.querySelector('#app-phone').addEventListener('screen', e => {
+    if (e.detail === 'learn' && !grown) { grown = true; growChart(seven, learnSample, null); }
+  });
 })();
+
+// The sample conversation plays once at reading pace the first time the MJ AI tab is shown.
+// Bubbles keep their space while hidden. Reduced motion: the whole conversation is simply there.
+(function chatPlay() {
+  const chat = document.querySelector('#chat');
+  const replay = document.querySelector('#chat-replay');
+  const phone = document.querySelector('#app-phone');
+  if (!chat || reduce.matches) return;
+  const parts = [...chat.querySelectorAll('.msg, .msg-action')];
+  const gaps = [0, 900, 1000, 1000, 800];
+  let timers = [], played = false, finished = false, onAI = false;
+  const play = () => {
+    timers.forEach(clearTimeout);
+    parts.forEach(m => m.classList.add('pending'));
+    finished = false;
+    replay.hidden = true;
+    let at = 250;
+    timers = parts.map((m, i) => setTimeout(() => {
+      m.classList.remove('pending');
+      if (i === parts.length - 1) { finished = true; replay.hidden = !onAI; }
+    }, at += gaps[i]));
+  };
+  parts.forEach(m => m.classList.add('pending'));
+  phone.addEventListener('screen', e => {
+    onAI = e.detail === 'ai';
+    replay.hidden = !(onAI && finished);
+    if (onAI && !played) { played = true; play(); }
+  });
+  replay.addEventListener('click', play);
+})();
+// ── The app tour: one phone, five working tabs. On wide screens the phone stays put while the
+// three stories scroll past and its screen follows what you're reading; on narrow screens the
+// stories become tabs above the phone. ──
+(function tour() {
+  const phone = document.querySelector('#app-phone');
+  if (!phone) return;
+  const screens = [...phone.querySelectorAll('.screen')];
+  const tabButtons = [...phone.querySelectorAll('.phone-tabs button')];
+  const steps = [...document.querySelectorAll('.tour-step')];
+  const switches = [...document.querySelectorAll('.tour-switch [role="tab"]')];
+  const hint = document.querySelector('#tour-hint');
+  const hints = {growth: 'tap a pillar', learn: '7S progress', ai: 'a conversation', quests: 'tap a stage', you: 'your profile'};
+  const sticky = matchMedia('(min-width: 901px)');
+  let current = null, lockUntil = 0;
+  const show = name => {
+    if (name === current) return;
+    current = name;
+    screens.forEach(s => {
+      const on = s.dataset.screen === name;
+      s.classList.toggle('is-active', on);
+      s.inert = !on;
+      s.setAttribute('aria-hidden', String(!on));
+    });
+    tabButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.screen === name)));
+    hint.textContent = hints[name];
+    phone.dispatchEvent(new CustomEvent('screen', {detail: name}));
+  };
+  const activate = (step, focus) => {
+    steps.forEach(s => s.classList.toggle('is-active', s === step));
+    switches.forEach(t => {
+      const on = t.dataset.step === step.id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    show(step.dataset.screen);
+  };
+  // Wide: bring the matching story to the middle; the scroll keeps them in step.
+  const goTo = step => {
+    activate(step);
+    if (!sticky.matches) return;
+    lockUntil = performance.now() + 1200;
+    step.scrollIntoView({block: 'center', behavior: reduce.matches ? 'auto' : 'smooth'});
+  };
+  tabButtons.forEach(b => b.addEventListener('click', () => {
+    const step = steps.find(s => s.dataset.screen === b.dataset.screen);
+    if (step) goTo(step); else show(b.dataset.screen);
+  }));
+  switches.forEach((t, i) => {
+    t.addEventListener('click', () => activate(document.getElementById(t.dataset.step)));
+    t.addEventListener('keydown', e => {
+      const d = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+      if (!d) return;
+      e.preventDefault();
+      activate(document.getElementById(switches[(i + d + switches.length) % switches.length].dataset.step), true);
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      if (!sticky.matches || performance.now() < lockUntil) return;
+      const hit = entries.find(e => e.isIntersecting);
+      if (hit) activate(hit.target);
+    }, {rootMargin: '-45% 0px -50% 0px'});
+    steps.forEach(s => io.observe(s));
+    addEventListener('scrollend', () => { lockUntil = 0; });
+  }
+  // Narrow: links to a story (journey cards, section menu) open its tab first.
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    const step = link && steps.find(s => `#${s.id}` === link.getAttribute('href'));
+    if (!step || sticky.matches) return;
+    e.preventDefault();
+    activate(step);
+    document.querySelector('#tour').scrollIntoView({behavior: reduce.matches ? 'auto' : 'smooth'});
+  });
+  activate(steps.find(s => `#${s.id}` === location.hash) || steps[0]);
+})();
+
 
 (function sevenTabs() {
   const tabs = [...document.querySelectorAll('.seven [role="tab"]')];
@@ -694,35 +885,6 @@ const settle = el => { if (!reduce.matches) el.animate([{opacity: .35}, {opacity
       else if (step) { e.preventDefault(); select((i + step + tabs.length) % tabs.length, true); }
     });
   });
-})();
-
-// The sample conversation plays once at reading pace when it comes into view. Bubbles keep their
-// space while hidden, so nothing below moves. Reduced motion: the whole conversation is simply there.
-(function chatPlay() {
-  const chat = document.querySelector('#chat');
-  const replay = document.querySelector('#chat-replay');
-  if (!chat || reduce.matches || !('IntersectionObserver' in window)) return;
-  const parts = [...chat.querySelectorAll('.msg, .msg-action')];
-  const gaps = [0, 900, 1000, 1000, 800];
-  let timers = [];
-  const play = () => {
-    timers.forEach(clearTimeout);
-    parts.forEach(m => m.classList.add('pending'));
-    replay.hidden = true;
-    let at = 250;
-    timers = parts.map((m, i) => setTimeout(() => {
-      m.classList.remove('pending');
-      if (i === parts.length - 1) replay.hidden = false;
-    }, at += gaps[i]));
-  };
-  parts.forEach(m => m.classList.add('pending'));
-  const io = new IntersectionObserver(entries => {
-    if (!entries.some(e => e.isIntersecting)) return;
-    io.disconnect();
-    play();
-  }, {threshold: .45});
-  io.observe(chat);
-  replay.addEventListener('click', play);
 })();
 
 (function questStages() {
@@ -759,158 +921,150 @@ const settle = el => { if (!reduce.matches) el.animate([{opacity: .35}, {opacity
   }));
 })();
 
-// Phone frames keep true iPhone proportions; in a column narrower than the phone, the whole
-// phone scales down (text included) instead of cropping its screen.
+// The phone keeps true iPhone proportions and scales as a whole (text included) to fit its column,
+// and, where it stays on screen while you scroll, to fit the window's height.
 (function fitPhones() {
-  const phones = [...document.querySelectorAll('.device')];
-  if (!phones.length || !('ResizeObserver' in window)) return;
-  const fit = phone => {
+  const phone = document.querySelector('.device');
+  if (!phone || !('ResizeObserver' in window)) return;
+  const sticky = matchMedia('(min-width: 901px)');
+  const fit = () => {
     phone.style.zoom = '';
     const room = phone.parentElement.clientWidth - 24;
-    const scale = Math.min(1, room / phone.offsetWidth);
+    const tall = innerHeight - (parseFloat(getComputedStyle(phone.parentElement).top) || 0) - 56;
+    const scale = Math.min(1, room / phone.offsetWidth, sticky.matches ? tall / phone.offsetHeight : 1);
     if (scale < 1) phone.style.zoom = scale.toFixed(3);
   };
-  const ro = new ResizeObserver(entries => entries.forEach(e => fit(e.target.querySelector('.device'))));
-  phones.forEach(phone => ro.observe(phone.parentElement));
+  new ResizeObserver(fit).observe(phone.parentElement);
+  addEventListener('resize', fit, {passive: true});
 })();
-
-// Stat chart: four pillars on a radar with A–E grade rings. Pure SVG, redrawn per frame while rating.
-const gradeOf = v => (v >= 9 ? 'A' : v >= 7 ? 'B' : v >= 5 ? 'C' : v >= 3 ? 'D' : 'E');
-const SVGNS = 'http://www.w3.org/2000/svg';
-function statChart(svg) {
-  const keys = Object.keys(pillars);
-  const C = 160, CY = 172, R = 104;
-  const at = (i, r) => {
-    const a = -Math.PI / 2 + i * 2 * Math.PI / keys.length;
-    return [C + Math.cos(a) * r, CY + Math.sin(a) * r];
-  };
-  const el = (tag, attrs, parent = svg) => {
-    const n = document.createElementNS(SVGNS, tag);
-    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
-    parent.append(n);
-    return n;
-  };
-  const shape = r => keys.map((_, i) => at(i, r).join(',')).join(' ');
-  [1, .8, .6, .4, .2].forEach((f, i) => el('polygon', {class: 'sc-ring' + (i % 2 ? ' alt' : ''), points: shape(R * f)}));
-  keys.forEach((_, i) => el('line', {class: 'sc-axis', x1: C, y1: CY, x2: at(i, R)[0], y2: at(i, R)[1]}));
-  ['A', 'B', 'C', 'D', 'E'].forEach((g, i) => {
-    const t = el('text', {class: 'sc-scale', x: C + 6, y: CY - R * (1 - i * .2) + 12});
-    t.textContent = g;
-  });
-  const area = el('polygon', {class: 'sc-area'});
-  const dots = keys.map(() => el('circle', {class: 'sc-dot', r: 4.5}));
-  const labels = keys.map((k, i) => {
-    const [x, y] = at(i, R + (i % 2 ? 30 : 32));
-    const g = el('g', {class: 'sc-label', transform: `translate(${x} ${y})`});
-    const name = el('text', {class: 'sc-name', y: i === 2 ? 36 : -24}, g);
-    name.textContent = pillars[k].name.replace(' & Business', '');
-    el('circle', {class: 'sc-badge', r: 15}, g);
-    const grade = el('text', {class: 'sc-grade', y: 6}, g);
-    return {g, grade};
-  });
-  return function draw(values, focus) {
-    area.setAttribute('points', keys.map((k, i) => at(i, R * values[k] / 10).join(',')).join(' '));
-    keys.forEach((k, i) => {
-      const [x, y] = at(i, R * values[k] / 10);
-      dots[i].setAttribute('cx', x);
-      dots[i].setAttribute('cy', y);
-      labels[i].grade.textContent = gradeOf(Math.round(values[k]));
-      labels[i].g.classList.toggle('focus', k === focus);
-    });
-    svg.setAttribute('aria-label', 'Stat chart: ' + keys.map(k => `${pillars[k].name} ${Math.round(values[k])}, grade ${gradeOf(Math.round(values[k]))}`).join('; '));
-  };
-}
 
 (function checkIn() {
   const form = document.querySelector('#checkin-form');
   const result = document.querySelector('#checkin-result');
   if (!form) return;
-  const inputs = [...form.querySelectorAll('input[type="range"]')];
-  const live = statChart(form.querySelector('#stat-live svg'));
-  const values = () => Object.fromEntries(inputs.map(i => [i.name, Number(i.value)]));
-  let focus = null, frame = 0;
-  const redraw = () => { frame = 0; live(values(), focus); };
-  const schedule = () => { if (!frame) frame = requestAnimationFrame(redraw); };
-
-  inputs.forEach(input => {
-    const out = form.querySelector(`output[for="${input.id}"]`);
-    let shown = Math.round(input.value);
-    // The thumb glides with the finger; the number and grade move in whole steps.
-    const sync = () => {
-      const v = Number(input.value), whole = Math.round(v);
-      input.style.setProperty('--fill', `${(v - 1) / 9 * 100}%`);
-      input.setAttribute('aria-valuetext', `${whole} out of 10`);
-      if (whole !== shown) {
-        shown = whole;
+  let sevenTouched = false;
+  const groups = {
+    pillars: {pane: form.querySelector('#ci-pane-pillars'), chart: statChart(form.querySelector('#stat-live svg'), pillarShort, pillarNames)},
+    seven: {pane: form.querySelector('#ci-pane-7s'), chart: statChart(form.querySelector('#stat-live-7s svg'), sevenNumbers, sevenS)}
+  };
+  Object.entries(groups).forEach(([name, g]) => {
+    g.inputs = [...g.pane.querySelectorAll('input[type="range"]')];
+    g.values = () => Object.fromEntries(g.inputs.map(i => [i.name, Number(i.value)]));
+    g.rounded = () => Object.fromEntries(g.inputs.map(i => [i.name, Math.round(i.value)]));
+    let focus = null, frame = 0;
+    const redraw = () => { frame = 0; g.chart.draw(g.values(), focus); };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(redraw); };
+    g.redraw = redraw;
+    g.inputs.forEach(input => {
+      const out = form.querySelector(`output[for="${input.id}"]`);
+      let shown = Math.round(input.value);
+      // The thumb glides with the finger; the number and grade move in whole steps.
+      const sync = () => {
+        const v = Number(input.value), whole = Math.round(v);
+        input.style.setProperty('--fill', `${(v - 1) / 9 * 100}%`);
+        input.setAttribute('aria-valuetext', `${whole} out of 10`);
+        if (whole !== shown) {
+          shown = whole;
+          if (!reduce.matches) out.animate([{transform: 'scale(1.18)'}, {transform: 'scale(1)'}], {duration: 180, easing: easeOut});
+        }
         out.value = whole;
-        if (!reduce.matches) out.animate([{transform: 'scale(1.18)'}, {transform: 'scale(1)'}], {duration: 180, easing: easeOut});
-      }
-      out.value = whole;
-      schedule();
-    };
-    // On release, settle onto the nearest whole number.
-    const settle = () => {
-      const from = Number(input.value), to = Math.round(from);
-      if (from === to) return;
-      if (reduce.matches) { input.value = to; sync(); return; }
-      const t0 = performance.now();
-      const step = now => {
-        const p = Math.min(1, (now - t0) / 160), k = 1 - Math.pow(1 - p, 3);
-        input.value = from + (to - from) * k;
-        sync();
-        if (p < 1) requestAnimationFrame(step);
+        schedule();
       };
-      requestAnimationFrame(step);
-    };
-    input.addEventListener('input', sync);
-    input.addEventListener('change', settle);
-    input.addEventListener('focus', () => { focus = input.name; schedule(); });
-    input.addEventListener('blur', () => { focus = null; schedule(); });
-    input.addEventListener('pointerdown', () => { focus = input.name; schedule(); });
-    // Arrow keys move one whole point, not a hundredth.
-    input.addEventListener('keydown', e => {
-      const d = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key];
-      if (!d) return;
-      e.preventDefault();
-      input.value = Math.min(10, Math.max(1, Math.round(input.value) + d));
+      // On release, settle onto the nearest whole number.
+      const settleValue = () => {
+        const from = Number(input.value), to = Math.round(from);
+        if (from === to) return;
+        if (reduce.matches) { input.value = to; sync(); return; }
+        const t0 = performance.now();
+        const step = now => {
+          const p = Math.min(1, (now - t0) / 160), k = 1 - Math.pow(1 - p, 3);
+          input.value = from + (to - from) * k;
+          sync();
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      input.addEventListener('input', () => { if (name === 'seven') sevenTouched = true; sync(); });
+      input.addEventListener('change', settleValue);
+      const setFocus = f => () => { focus = f; schedule(); };
+      input.addEventListener('focus', setFocus(input.name));
+      input.addEventListener('pointerdown', setFocus(input.name));
+      input.addEventListener('blur', setFocus(null));
+      // Arrow keys move one whole point, not a hundredth.
+      input.addEventListener('keydown', e => {
+        const d = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key];
+        if (!d) return;
+        e.preventDefault();
+        input.value = Math.min(10, Math.max(1, Math.round(input.value) + d));
+        if (name === 'seven') sevenTouched = true;
+        sync();
+      });
       sync();
     });
-    sync();
+    redraw();
   });
-  redraw();
 
-  // First view: the chart opens out from a small shape to the current ratings.
-  if (!reduce.matches && 'IntersectionObserver' in window) {
-    const chart = form.querySelector('#stat-live');
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const target = values(), t0 = performance.now();
-      const grow = now => {
-        const p = Math.min(1, (now - t0) / 700), k = 1 - Math.pow(1 - p, 3);
-        live(Object.fromEntries(Object.entries(target).map(([key, v]) => [key, 2 + (v - 2) * k])), focus);
-        if (p < 1) requestAnimationFrame(grow); else redraw();
-      };
-      requestAnimationFrame(grow);
-    }, {threshold: .5});
-    io.observe(chart);
+  // First view of each chart: it opens out from a small shape to the current ratings.
+  const grown = new Set();
+  const grow = name => {
+    if (grown.has(name)) return;
+    grown.add(name);
+    growChart(groups[name].chart, groups[name].values(), null, groups[name].redraw);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); grow('pillars'); } }, {threshold: .5});
+    io.observe(form.querySelector('#stat-live'));
   }
 
-  const resultChart = statChart(result.querySelector('#stat-result svg'));
+  // 4 Pillars / 7S
+  const modes = [...form.querySelectorAll('.ci-mode [role="tab"]')];
+  const selectMode = (tab, focus) => {
+    modes.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    if (tab.id === 'ci-tab-7s') grow('seven');
+  };
+  modes.forEach((t, i) => {
+    t.addEventListener('click', () => selectMode(t));
+    t.addEventListener('keydown', e => {
+      const d = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+      if (d) { e.preventDefault(); selectMode(modes[(i + d + modes.length) % modes.length], true); }
+    });
+  });
+
+  const resultChart = statChart(result.querySelector('#stat-result svg'), pillarShort, pillarNames);
+  const resultSeven = statChart(result.querySelector('#stat-result-7s svg'), sevenNumbers, sevenS);
+  let card = null;
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const scores = inputs.map(i => ({key: i.name, value: Math.round(i.value)}));
+    const values = groups.pillars.rounded();
     const chosen = new FormData(form).get('priority');
-    const priority = chosen || scores.reduce((low, s) => (s.value < low.value ? s : low)).key;
+    const priority = chosen || Object.keys(values).reduce((low, k) => (values[k] < values[low] ? k : low));
     result.querySelector('#result-priority').textContent = pillars[priority].name + (chosen ? '' : ' (your lowest today)');
     result.querySelector('#result-quest').textContent = firstQuest[priority];
-    resultChart(Object.fromEntries(scores.map(s => [s.key, s.value])), priority);
-    result.querySelector('#result-bars').replaceChildren(...scores.map(s => {
+    resultChart.draw(values, priority);
+    result.querySelector('#result-bars').replaceChildren(...Object.entries(values).map(([k, v]) => {
       const li = document.createElement('li');
-      li.classList.toggle('is-priority', s.key === priority);
-      li.append(textEl('span', pillars[s.key].name), textEl('em', gradeOf(s.value)), textEl('b', `${s.value}/10`));
+      li.classList.toggle('is-priority', k === priority);
+      li.append(textEl('span', pillars[k].name), textEl('em', gradeOf(v)), textEl('b', `${v}/10`));
       return li;
     }));
+    const seven = sevenTouched ? groups.seven.rounded() : null;
+    result.querySelector('#result-seven').hidden = !seven;
+    let sevenLine = '';
+    if (seven) {
+      const ks = Object.keys(seven);
+      const strong = ks.reduce((a, k) => (seven[k] > seven[a] ? k : a));
+      const low = ks.reduce((a, k) => (seven[k] < seven[a] ? k : a));
+      sevenLine = `Strongest: ${sevenS[strong]}. To build next: ${sevenS[low]}.`;
+      resultSeven.draw(seven, low);
+      result.querySelector('#result-seven-text').textContent = sevenLine;
+    }
+    card = {values, priority, sevenLine};
     form.hidden = true;
     result.hidden = false;
     result.focus({preventScroll: true});
@@ -919,9 +1073,70 @@ function statChart(svg) {
   document.querySelector('#checkin-again').addEventListener('click', () => {
     result.hidden = true;
     form.hidden = false;
-    inputs[0].focus();
+    form.querySelector('[role="tab"][aria-selected="true"]').focus();
   });
+  document.querySelector('#stat-save').addEventListener('click', e => { if (card) saveStatCard(card, e.currentTarget); });
 })();
+
+// Stat card: a 1080 x 1920 story image of the result, drawn in the browser. Nothing is uploaded.
+// Phones share it straight to an app where they can; everywhere else it downloads.
+const STYLE_PROPS = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linejoin', 'opacity', 'font-size', 'font-weight', 'text-anchor', 'stop-color', 'stop-opacity'];
+function inlineChart(svg) {
+  const copy = svg.cloneNode(true);
+  const from = [svg, ...svg.querySelectorAll('*')], to = [copy, ...copy.querySelectorAll('*')];
+  from.forEach((node, i) => {
+    const cs = getComputedStyle(node);
+    to[i].setAttribute('style', STYLE_PROPS.map(p => `${p}:${cs.getPropertyValue(p)}`).join(';'));
+  });
+  copy.removeAttribute('role');
+  return new XMLSerializer().serializeToString(copy);
+}
+async function saveStatCard({values, priority, sevenLine}, button) {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const font = getComputedStyle(document.body).fontFamily.replace(/"/g, "'");
+  const chart = inlineChart(document.querySelector('#stat-result svg'))
+    .replace('<svg', '<svg x="110" y="420" width="860" height="850"');
+  const rows = Object.entries(values).map(([k, v], i) => {
+    const y = 1360 + i * 92, hot = k === priority;
+    return `<text x="150" y="${y}" font-size="40" fill="${hot ? '#fff' : '#a1a1a6'}" font-weight="${hot ? 700 : 500}">${esc(pillars[k].name)}</text>
+      <circle cx="740" cy="${y - 14}" r="32" fill="${hot ? '#0066d6' : '#2c2c2e'}"/>
+      <text x="740" y="${y}" font-size="38" font-weight="800" fill="#fff" text-anchor="middle">${gradeOf(v)}</text>
+      <text x="930" y="${y}" font-size="38" font-weight="700" fill="#fff" text-anchor="end">${v}/10</text>`;
+  }).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" font-family="${font}">
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0b1b33"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#bg)"/>
+    <text x="150" y="190" font-size="30" font-weight="700" letter-spacing="6" fill="#6e9fe0">ULTIMATE MASTERY · CHECK IN</text>
+    <text x="150" y="300" font-size="92" font-weight="800" fill="#fff">My starting point.</text>
+    <text x="150" y="372" font-size="42" fill="#a1a1a6">Priority: ${esc(pillars[priority].name)}</text>
+    ${chart}${rows}
+    ${sevenLine ? `<text x="150" y="1750" font-size="34" fill="#a1a1a6">7S · ${esc(sevenLine)}</text>` : ''}
+    <text x="150" y="1830" font-size="28" fill="#6e6e73">Self-rated, not a diagnosis · ${new Date().toLocaleDateString(undefined, {month: 'long', day: 'numeric', year: 'numeric'})}</text>
+  </svg>`;
+  button.disabled = true;
+  try {
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1920;
+    canvas.getContext('2d').drawImage(img, 0, 0);
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    const file = new File([blob], 'my-stat-card.png', {type: 'image/png'});
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({files: [file]})) {
+      await navigator.share({files: [file], title: 'My starting point'}).catch(() => {});
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+  } finally {
+    button.disabled = false;
+  }
+}
 
 // Section menu: appears while you're inside "How it works" and marks the part you're reading.
 (function chapters() {

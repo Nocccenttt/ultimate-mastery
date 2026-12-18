@@ -90,7 +90,7 @@
 
 <nav class="chapters" id="chapters" aria-label="How Ultimate Mastery works">
   <div class="chapters-track">
-    <a href="#pillars">4 Pillars</a><a href="#method">The 7S</a><a href="#coaching">MJ AI</a><a href="#partner">Success Partner</a><a href="#quests">Growth Quests</a><a href="#progress">Progress</a><a href="#week">Your week</a><a href="#checkin">Check in</a>
+    <a href="#pillars">4 Pillars</a><a href="#coaching">MJ AI</a><a href="#quests">Growth Quests</a><a href="#method">The 7S</a><a href="#partner">Success Partner</a><a href="#progress">Progress</a><a href="#week">Your week</a><a href="#checkin">Check in</a>
   </div>
 </nav>
 
@@ -104,16 +104,21 @@
       <figure class="journey-photo reveal"><img src="assets/self.webp" alt="MJ Lopez listening to a member across the table" loading="lazy" width="1165" height="1600"></figure>
       <ol class="systems reveal">
         <li><span class="system-no">01</span><h3>The 4 Pillars</h3><p>Where you grow. Wealth, career and business, health, and fulfillment.</p><a class="text-link" href="#pillars">Grow in what matters <span aria-hidden="true">↓</span></a></li>
-        <li><span class="system-no">02</span><h3>The 7S to Success</h3><p>What you develop. MJ Lopez’s framework for self-mastery, in seven foundations.</p><a class="text-link" href="#method">See the seven <span aria-hidden="true">↓</span></a></li>
-        <li><span class="system-no">03</span><h3>MJ AI &amp; Growth Quests</h3><p>How you act. Personal coaching, then practical commitments you can see through.</p><a class="text-link" href="#coaching">Meet MJ AI <span aria-hidden="true">↓</span></a></li>
+        <li><span class="system-no">02</span><h3>MJ AI &amp; Growth Quests</h3><p>How you act. Personal coaching, then practical commitments you can see through.</p><a class="text-link" href="#coaching">Meet MJ AI <span aria-hidden="true">↓</span></a></li>
+        <li><span class="system-no">03</span><h3>The 7S to Success</h3><p>What you develop. MJ Lopez’s framework for self-mastery, in seven foundations.</p><a class="text-link" href="#method">See the seven <span aria-hidden="true">↓</span></a></li>
       </ol>
     </div>
   </div>
 </section>
 
-<section class="section pillars" id="pillars" aria-labelledby="pillars-title">
-  <div class="wrap feature">
-    <div class="feature-copy reveal">
+<section class="section tour" id="tour" aria-label="Inside the Ultimate Mastery app">
+  <div class="wrap tour-grid">
+    <div class="tour-switch" role="tablist" aria-label="Choose what to see in the app">
+      <button type="button" role="tab" id="tt-pillars" aria-controls="pillars" data-step="pillars" aria-selected="true">4 Pillars</button><button type="button" role="tab" id="tt-coaching" aria-controls="coaching" data-step="coaching" aria-selected="false" tabindex="-1">MJ AI</button><button type="button" role="tab" id="tt-quests" aria-controls="quests" data-step="quests" aria-selected="false" tabindex="-1">Growth Quests</button>
+    </div>
+    <div class="tour-steps">
+      <article class="tour-step is-active" id="pillars" data-screen="growth" aria-labelledby="pillars-title">
+      <div class="feature-copy">
       <p class="overline">THE 4 PILLARS</p>
       <h2 id="pillars-title">Grow in what <span class="muted">matters most.</span></h2>
       <p class="lead-sm">Assess where you are in four areas of life, choose what matters now, and set goals you can act on.</p>
@@ -125,26 +130,88 @@
       </dl>
       <p class="feature-note">Your scores are yours. Finishing a Growth Quest never moves them; only your next self-assessment does.</p>
     </div>
-    <figure class="app-figure reveal">
-      <div class="app-screen device" id="growth-app">
+      </article>
+      <article class="tour-step" id="coaching" data-screen="ai" aria-labelledby="coaching-title">
+      <div class="feature-copy">
+      <p class="overline">MJ AI</p>
+      <h2 id="coaching-title">Your journey is personal. <span class="muted">Your coaching should be, too.</span></h2>
+      <p class="lead-sm">Coaching grounded in MJ Lopez’s approved teachings, shaped by your own goals.</p>
+      <ul class="points">
+        <li><strong>Knows your context.</strong> Your pillar priorities, goals, Growth Quests and past reflections make each conversation more useful.</li>
+        <li><strong>Built on the 7S.</strong> Where it helps, it connects what you’re facing to MJ’s framework. It never invents MJ’s words.</li>
+        <li><strong>Leads to action.</strong> When a practical step makes sense, it helps you define one.</li>
+        <li><strong>Keeps you accountable.</strong> It checks in on your commitments, supportively, and helps you adjust.</li>
+      </ul>
+      <p class="feature-note">MJ AI works alongside human coaching. It doesn’t replace it.</p>
+    </div>
+      </article>
+      <article class="tour-step" id="quests" data-screen="quests" aria-labelledby="quests-title">
+      <div class="feature-copy">
+      <p class="overline">GROWTH QUESTS</p>
+      <h2 id="quests-title">Turn what you learn <span class="muted">into how you live.</span></h2>
+      <p class="lead-sm">Learning creates understanding. Practice develops mastery.</p>
+      <ul class="points">
+        <li><strong>One clear commitment.</strong> A specific action, when you’ll do it, and how you’ll know it’s done.</li>
+        <li><strong>Tied to what matters.</strong> Each quest connects to a pillar, a goal and, when it fits, a foundation from the 7S.</li>
+        <li><strong>Reflect, then decide.</strong> Note what happened and what you learned, then continue, adjust or complete it.</li>
+      </ul>
+      <p class="feature-note">A few meaningful commitments at a time. Not another to-do list.</p>
+    </div>
+      </article>
+    </div>
+    <figure class="app-figure tour-phone">
+      <div class="app-screen device" id="app-phone">
         <div class="phone-status" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="phone-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></span></div>
-        <div class="app-body">
-        <div class="app-bar"><strong>My Growth</strong><span>December</span></div>
-        <div class="pillar-grid" role="group" aria-label="Pillars. Choose one to see its goal and quests.">
-          <button type="button" class="pillar-card" data-pillar="wealth" aria-pressed="false"><span class="pc-name">Wealth</span><span class="pc-score">5<small>/10</small></span><span class="pc-bar" style="--v:.5"></span><span class="pc-meta">Last month 5</span></button>
-          <button type="button" class="pillar-card is-priority" data-pillar="career" aria-pressed="true"><span class="pc-name">Career &amp; Business <em>Priority</em></span><span class="pc-score">6<small>/10</small></span><span class="pc-bar" style="--v:.6"></span><span class="pc-meta">Last month 5</span></button>
-          <button type="button" class="pillar-card" data-pillar="health" aria-pressed="false"><span class="pc-name">Health</span><span class="pc-score">4<small>/10</small></span><span class="pc-bar" style="--v:.4"></span><span class="pc-meta">Last month 4</span></button>
-          <button type="button" class="pillar-card" data-pillar="fulfillment" aria-pressed="false"><span class="pc-name">Fulfillment</span><span class="pc-score">7<small>/10</small></span><span class="pc-bar" style="--v:.7"></span><span class="pc-meta">Last month 7</span></button>
-        </div>
-        <div class="pillar-detail" id="pillar-detail" aria-live="polite">
+        <div class="screens">
+          <div class="screen is-active" data-screen="growth" id="growth-app">
+            <div class="app-bar"><strong>My Growth</strong><span>December</span></div>
+            <figure class="stat-chart light" id="growth-chart"><svg viewBox="-18 0 356 352" role="img" aria-label="Pillar chart"></svg><figcaption><i class="key now"></i>This month <i class="key ghost"></i>Last month</figcaption></figure>
+            <div class="pillar-grid" role="group" aria-label="Pillars. Choose one to see its goal and quests."><button type="button" class="pillar-card" data-pillar="wealth" aria-pressed="false"><span class="pc-name">Wealth</span><span class="pc-score">5<small>/10</small></span><span class="pc-delta">Same</span></button><button type="button" class="pillar-card is-priority" data-pillar="career" aria-pressed="true"><span class="pc-name">Career &amp; Business</span><span class="pc-score">6<small>/10</small></span><span class="pc-delta up">+1</span></button><button type="button" class="pillar-card" data-pillar="health" aria-pressed="false"><span class="pc-name">Health</span><span class="pc-score">4<small>/10</small></span><span class="pc-delta">Same</span></button><button type="button" class="pillar-card" data-pillar="fulfillment" aria-pressed="false"><span class="pc-name">Fulfillment</span><span class="pc-score">7<small>/10</small></span><span class="pc-delta up">+1</span></button></div>
+            <div class="pillar-detail" id="pillar-detail" aria-live="polite">
           <p class="pd-label">Goal</p><p class="pd-goal">Communicate with clients more confidently</p>
           <p class="pd-label">Active Growth Quests</p><ul class="pd-quests"><li>Prepare for and start one meaningful client conversation</li><li>Ask two clients for honest feedback</li></ul>
         </div>
-          <div class="pd-next"><p><b>Next self-assessment</b><span>Wednesday, Jan 1</span></p><p><b>Weekly reflection</b><span>Due Sunday</span></p></div>
+          </div>
+          <div class="screen" data-screen="learn" id="learn-app">
+            <div class="app-bar"><strong>The 7S</strong><span class="sample-tag">Sample</span></div>
+            <figure class="stat-chart light" id="learn-chart"><svg viewBox="-18 0 356 352" role="img" aria-label="7S chart"></svg></figure>
+            <ol class="learn-list"><li><span>1</span><b>State</b><i>3 of 4 lessons</i></li><li><span>2</span><b>Story</b><i>1 of 4 lessons</i></li><li><span>3</span><b>Strategy</b><i>4 of 4 lessons</i></li><li><span>4</span><b>Structure</b><i>2 of 4 lessons</i></li><li><span>5</span><b>Self-Image</b><i>2 of 4 lessons</i></li><li><span>6</span><b>Self-Mastery</b><i>3 of 4 lessons</i></li><li><span>7</span><b>Systems</b><i>0 of 4 lessons</i></li></ol>
+          </div>
+          <div class="screen chat" data-screen="ai" id="chat" role="img" aria-label="Preview of an MJ AI conversation. A member says they keep putting off a hard conversation with a client. MJ AI connects it to their Career and Business priority, asks what story they tell themselves, then suggests a small Growth Quest: prepare three talking points and start the conversation this week. Sample conversation.">
+            <div class="app-bar"><strong>MJ AI</strong><span>Career &amp; Business</span></div>
+        <p class="msg me">I keep putting off a hard conversation with a client.</p>
+        <p class="msg ai">Career &amp; Business is your priority this month. When you picture starting that conversation, what do you tell yourself will happen?</p>
+        <p class="msg me">That they’ll push back and I’ll lose the account.</p>
+        <p class="msg ai">That sounds like a story worth looking at. Would a small step help? Prepare three talking points and start the conversation this week.<span class="msg-tag">Story · The 7S</span></p>
+        <p class="msg-action"><span>Create a Growth Quest</span></p>
+        <p class="chat-input"><span>Message MJ AI</span><i></i></p>
+          </div>
+          <div class="screen quest" data-screen="quests" id="quest-app">
+            <div class="app-bar"><strong>Growth Quest</strong><span>Active</span></div>
+        <ul class="quest-tags"><li>Career &amp; Business</li><li>State</li></ul>
+        <p class="quest-title">Prepare for and start one meaningful client conversation.</p>
+        <dl class="quest-fields">
+          <div><dt>Goal</dt><dd>Communicate with clients more confidently</dd></div>
+          <div><dt>Action</dt><dd>Choose the conversation, prepare three talking points, have it.</dd></div>
+          <div><dt>When</dt><dd>This week</dd></div>
+        </dl>
+        <div class="lifecycle" role="group" aria-label="Quest stages. Choose one to see what happens.">
+          <button type="button" data-stage="0" class="done">Create</button><button type="button" data-stage="1" class="done">Commit</button><button type="button" data-stage="2" class="now" aria-pressed="true">Act</button><button type="button" data-stage="3">Review</button><button type="button" data-stage="4">Complete</button>
         </div>
-        <div class="phone-tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Growth</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Learn</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>MJ AI</span><span class=""><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Quests</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</span></div><i class="home-bar" aria-hidden="true"></i>
+        <p class="stage-note" id="stage-note" aria-live="polite">Do it this week. MJ AI can check in, if you’d like.</p>
+        <div class="reflect"><p>After it’s done</p><span>What happened?</span><span>What did you learn?</span><span>What would you improve?</span></div>
+          </div>
+          <div class="screen" data-screen="you" id="you-app">
+            <div class="app-bar"><strong>You</strong><span>Week 12</span></div>
+            <div class="you-head"><i class="you-avatar" aria-hidden="true"></i><p><b>Your journey</b><span>Member since September</span></p></div>
+            <ul class="you-stats"><li><b>3</b><span>Quests done</span></li><li><b>11</b><span>Reflections</span></li><li><b>4</b><span>Week streak</span></li></ul>
+            <div class="you-card"><p class="pd-label">Next check-in <span class="sample-tag">Sample</span></p><p><b>Your Success Partner</b><span>Thursday · 4:00 PM · 30 min</span></p></div>
+            <div class="you-card"><p class="pd-label">Privacy</p><p><b>Reflections are private</b><span>You choose what your Success Partner sees.</span></p></div>
+          </div>
+        </div>
+        <nav class="phone-tabs" aria-label="App screens"><button type="button" data-screen="growth" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Growth</button><button type="button" data-screen="learn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Learn</button><button type="button" data-screen="ai" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>MJ AI</button><button type="button" data-screen="quests" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Quests</button><button type="button" data-screen="you" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</button></nav><i class="home-bar" aria-hidden="true"></i>
       </div>
-      <figcaption>Preview · sample data · tap a pillar</figcaption>
+      <figcaption>Preview · sample data · <span id="tour-hint">tap a pillar</span> <button class="replay" type="button" id="chat-replay" hidden>Play again</button></figcaption>
     </figure>
   </div>
 </section>
@@ -178,39 +245,6 @@
   </div>
 </section>
 
-<section class="section coaching" id="coaching" aria-labelledby="coaching-title">
-  <div class="wrap feature reverse">
-    <figure class="app-figure reveal">
-      <div class="app-screen device chat" id="chat" role="img" aria-label="Preview of an MJ AI conversation. A member says they keep putting off a hard conversation with a client. MJ AI connects it to their Career and Business priority, asks what story they tell themselves, then suggests a small Growth Quest: prepare three talking points and start the conversation this week. Sample conversation.">
-        <div class="phone-status" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="phone-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></span></div>
-        <div class="app-body">
-        <div class="app-bar"><strong>MJ AI</strong><span>Career &amp; Business</span></div>
-        <p class="msg me">I keep putting off a hard conversation with a client.</p>
-        <p class="msg ai">Career &amp; Business is your priority this month. When you picture starting that conversation, what do you tell yourself will happen?</p>
-        <p class="msg me">That they’ll push back and I’ll lose the account.</p>
-        <p class="msg ai">That sounds like a story worth looking at. Would a small step help? Prepare three talking points and start the conversation this week.<span class="msg-tag">Story · The 7S</span></p>
-        <p class="msg-action"><span>Create a Growth Quest</span></p>
-        <p class="chat-input"><span>Message MJ AI</span><i></i></p>
-        </div>
-        <div class="phone-tabs" aria-hidden="true"><span class=""><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Growth</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Learn</span><span class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>MJ AI</span><span class=""><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Quests</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</span></div><i class="home-bar" aria-hidden="true"></i>
-      </div>
-      <figcaption>Preview · sample conversation <button class="replay" type="button" id="chat-replay" hidden>Play again</button></figcaption>
-    </figure>
-    <div class="feature-copy reveal">
-      <p class="overline">MJ AI</p>
-      <h2 id="coaching-title">Your journey is personal. <span class="muted">Your coaching should be, too.</span></h2>
-      <p class="lead-sm">Coaching grounded in MJ Lopez’s approved teachings, shaped by your own goals.</p>
-      <ul class="points">
-        <li><strong>Knows your context.</strong> Your pillar priorities, goals, Growth Quests and past reflections make each conversation more useful.</li>
-        <li><strong>Built on the 7S.</strong> Where it helps, it connects what you’re facing to MJ’s framework. It never invents MJ’s words.</li>
-        <li><strong>Leads to action.</strong> When a practical step makes sense, it helps you define one.</li>
-        <li><strong>Keeps you accountable.</strong> It checks in on your commitments, supportively, and helps you adjust.</li>
-      </ul>
-      <p class="feature-note">MJ AI works alongside human coaching. It doesn’t replace it.</p>
-    </div>
-  </div>
-</section>
-
 <section class="section partner" id="partner" aria-labelledby="partner-title" data-sample>
   <div class="wrap feature">
     <div class="feature-copy reveal">
@@ -236,44 +270,6 @@
   </div>
 </section>
 
-<section class="section quests" id="quests" aria-labelledby="quests-title">
-  <div class="wrap feature">
-    <div class="feature-copy reveal">
-      <p class="overline">GROWTH QUESTS</p>
-      <h2 id="quests-title">Turn what you learn <span class="muted">into how you live.</span></h2>
-      <p class="lead-sm">Learning creates understanding. Practice develops mastery.</p>
-      <ul class="points">
-        <li><strong>One clear commitment.</strong> A specific action, when you’ll do it, and how you’ll know it’s done.</li>
-        <li><strong>Tied to what matters.</strong> Each quest connects to a pillar, a goal and, when it fits, a foundation from the 7S.</li>
-        <li><strong>Reflect, then decide.</strong> Note what happened and what you learned, then continue, adjust or complete it.</li>
-      </ul>
-      <p class="feature-note">A few meaningful commitments at a time. Not another to-do list.</p>
-    </div>
-    <figure class="app-figure reveal">
-      <div class="app-screen device quest" id="quest-app">
-        <div class="phone-status" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="phone-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></span></div>
-        <div class="app-body">
-        <div class="app-bar"><strong>Growth Quest</strong><span>Active</span></div>
-        <ul class="quest-tags"><li>Career &amp; Business</li><li>State</li></ul>
-        <p class="quest-title">Prepare for and start one meaningful client conversation.</p>
-        <dl class="quest-fields">
-          <div><dt>Goal</dt><dd>Communicate with clients more confidently</dd></div>
-          <div><dt>Action</dt><dd>Choose the conversation, prepare three talking points, have it.</dd></div>
-          <div><dt>When</dt><dd>This week</dd></div>
-        </dl>
-        <div class="lifecycle" role="group" aria-label="Quest stages. Choose one to see what happens.">
-          <button type="button" data-stage="0" class="done">Create</button><button type="button" data-stage="1" class="done">Commit</button><button type="button" data-stage="2" class="now" aria-pressed="true">Act</button><button type="button" data-stage="3">Review</button><button type="button" data-stage="4">Complete</button>
-        </div>
-        <p class="stage-note" id="stage-note" aria-live="polite">Do it this week. MJ AI can check in, if you’d like.</p>
-        <div class="reflect"><p>After it’s done</p><span>What happened?</span><span>What did you learn?</span><span>What would you improve?</span></div>
-        </div>
-        <div class="phone-tabs" aria-hidden="true"><span class=""><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Growth</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Learn</span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>MJ AI</span><span class="on"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Quests</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</span></div><i class="home-bar" aria-hidden="true"></i>
-      </div>
-      <figcaption>Preview · sample data · tap a stage</figcaption>
-    </figure>
-  </div>
-</section>
-
 <section class="section progress" id="progress" aria-labelledby="progress-title">
   <div class="wrap">
     <div class="split-head reveal">
@@ -287,7 +283,7 @@
           <div class="history-switch" role="group" aria-label="Show history for">
             <button type="button" data-h="wealth" aria-pressed="false">Wealth</button><button type="button" data-h="career" aria-pressed="true">Career</button><button type="button" data-h="health" aria-pressed="false">Health</button><button type="button" data-h="fulfillment" aria-pressed="false">Fulfillment</button>
           </div>
-          <ol class="history" id="history" aria-live="polite"><li style="--v:.5"><i></i><b>5</b><span>Sep</span></li><li style="--v:.5"><i></i><b>5</b><span>Oct</span></li><li style="--v:.6"><i></i><b>6</b><span>Nov</span></li><li style="--v:.6" class="now"><i></i><b>6</b><span>Dec</span></li></ol>
+          <ol class="history" id="history" aria-live="polite"><li style="--v:.5"><i></i><b>5</b><span>Sep</span></li><li style="--v:.5"><i></i><b>5</b><span>Oct</span></li><li style="--v:.5"><i></i><b>5</b><span>Nov</span></li><li style="--v:.6" class="now"><i></i><b>6</b><span>Dec</span></li></ol>
           <p class="app-note">Your own monthly self-assessment, out of 10. Earlier results are kept, never overwritten.</p>
         </div>
         <figcaption>Preview · sample data</figcaption>
@@ -345,15 +341,35 @@
       <p>Thirty seconds. Rate each pillar from 1 to 10, the way it feels right now. Nothing you enter here is saved or sent.</p>
     </div>
     <form class="checkin-form reveal" id="checkin-form">
-      <figure class="stat-chart" id="stat-live">
-        <svg viewBox="-18 0 356 352" role="img" aria-label="Stat chart of your four ratings"></svg>
-        <figcaption>Your stat chart · moves as you rate</figcaption>
-      </figure>
-      <div class="sliders">
+      <div class="ci-mode" role="tablist" aria-label="What to rate">
+        <button type="button" role="tab" id="ci-tab-pillars" aria-controls="ci-pane-pillars" aria-selected="true">4 Pillars</button><button type="button" role="tab" id="ci-tab-7s" aria-controls="ci-pane-7s" aria-selected="false" tabindex="-1">The 7S <span class="sample-tag dark">Sample</span></button>
+      </div>
+      <div class="ci-pane" id="ci-pane-pillars" role="tabpanel" aria-labelledby="ci-tab-pillars" data-group="pillars">
+        <figure class="stat-chart" id="stat-live">
+          <svg viewBox="-18 0 356 352" role="img" aria-label="Stat chart of your four ratings"></svg>
+          <figcaption>Your stat chart · moves as you rate</figcaption>
+        </figure>
+        <div class="sliders">
         <label class="slider"><span>Wealth</span><output for="ci-wealth">5</output><input type="range" id="ci-wealth" name="wealth" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
         <label class="slider"><span>Career &amp; Business</span><output for="ci-career">5</output><input type="range" id="ci-career" name="career" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
         <label class="slider"><span>Health</span><output for="ci-health">5</output><input type="range" id="ci-health" name="health" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
         <label class="slider"><span>Fulfillment</span><output for="ci-fulfillment">5</output><input type="range" id="ci-fulfillment" name="fulfillment" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+      </div>
+      </div>
+      <div class="ci-pane" id="ci-pane-7s" role="tabpanel" aria-labelledby="ci-tab-7s" data-group="seven" hidden>
+        <figure class="stat-chart" id="stat-live-7s">
+          <svg viewBox="-18 0 356 352" role="img" aria-label="Stat chart of your 7S ratings"></svg>
+          <figcaption>Optional. How strong does each foundation feel?</figcaption>
+        </figure>
+        <div class="sliders seven-sliders">
+          <label class="slider"><span><i>1</i>State</span><output for="ci7-state">5</output><input type="range" id="ci7-state" name="state" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>2</i>Story</span><output for="ci7-story">5</output><input type="range" id="ci7-story" name="story" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>3</i>Strategy</span><output for="ci7-strategy">5</output><input type="range" id="ci7-strategy" name="strategy" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>4</i>Structure</span><output for="ci7-structure">5</output><input type="range" id="ci7-structure" name="structure" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>5</i>Self-Image</span><output for="ci7-selfImage">5</output><input type="range" id="ci7-selfImage" name="selfImage" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>6</i>Self-Mastery</span><output for="ci7-selfMastery">5</output><input type="range" id="ci7-selfMastery" name="selfMastery" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>7</i>Systems</span><output for="ci7-systems">5</output><input type="range" id="ci7-systems" name="systems" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+        </div>
       </div>
       <fieldset class="priority"><legend>What matters most right now?</legend>
         <label><input type="radio" name="priority" value="wealth"><span>Wealth</span></label><label><input type="radio" name="priority" value="career"><span>Career &amp; Business</span></label><label><input type="radio" name="priority" value="health"><span>Health</span></label><label><input type="radio" name="priority" value="fulfillment"><span>Fulfillment</span></label>
@@ -367,9 +383,13 @@
         <figure class="stat-chart" id="stat-result"><svg viewBox="-18 0 356 352" role="img" aria-label="Your stat chart"></svg></figure>
         <ul class="result-bars" id="result-bars"></ul>
       </div>
+      <div class="result-seven" id="result-seven" hidden>
+        <figure class="stat-chart" id="stat-result-7s"><svg viewBox="-18 0 356 352" role="img" aria-label="Your 7S chart"></svg></figure>
+        <p><span class="sample-tag dark">Sample</span><b id="result-seven-text"></b><span>The 7S ratings are a sample of how the app could show them.</span></p>
+      </div>
       <p class="result-quest"><span>A first Growth Quest could be</span><b id="result-quest"></b></p>
       <p class="result-note">This is your own rating, not a diagnosis or a prediction. In Ultimate Mastery, it would be your first self-assessment, and you’d compare yourself only with yourself.</p>
-      <div class="result-actions"><button class="button" type="button" data-join>Start your journey <span aria-hidden="true">→</span></button><button class="text-link" type="button" id="checkin-again">Change my answers</button></div>
+      <div class="result-actions"><button class="button" type="button" data-join>Start your journey <span aria-hidden="true">→</span></button><button class="button secondary" type="button" id="stat-save">Save stat card</button><button class="text-link" type="button" id="checkin-again">Change my answers</button></div>
     </div>
   </div>
 </section>
