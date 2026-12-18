@@ -928,14 +928,24 @@ function growChart(chart, target, focus, done) {
 (function fitPhones() {
   const phone = document.querySelector('.device');
   if (!phone || !('ResizeObserver' in window)) return;
-  const sticky = matchMedia('(min-width: 901px)');
-  const fit = () => {
+  const sticky = matchMedia('(min-width: 901px)'), narrow = matchMedia('(max-width: 760px)');
+  // The phone's natural size changes only at the 760px breakpoint, so it is measured then, not on every
+  // resize: clearing the zoom to re-measure forced two full layouts of the phone each time, even when
+  // nothing changed (opening a course dialog was enough to trigger it, mid-animation).
+  let natural;
+  const measure = () => {
     phone.style.zoom = '';
+    natural = {w: phone.offsetWidth, h: phone.offsetHeight};
+  };
+  const fit = () => {
+    if (!natural) measure();
     const room = phone.parentElement.clientWidth - 24;
     const tall = innerHeight - (parseFloat(getComputedStyle(phone.parentElement).top) || 0) - 56;
-    const scale = Math.min(1, room / phone.offsetWidth, sticky.matches ? tall / phone.offsetHeight : 1);
-    if (scale < 1) phone.style.zoom = scale.toFixed(3);
+    const scale = Math.min(1, room / natural.w, sticky.matches ? tall / natural.h : 1);
+    const zoom = scale < 1 ? scale.toFixed(3) : '';
+    if (phone.style.zoom !== zoom) phone.style.zoom = zoom;
   };
+  narrow.addEventListener('change', () => { natural = null; fit(); });
   new ResizeObserver(fit).observe(phone.parentElement);
   addEventListener('resize', fit, {passive: true});
 })();

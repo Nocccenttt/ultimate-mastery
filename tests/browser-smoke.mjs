@@ -153,6 +153,13 @@ async function howItWorks(page) {
     return {ratio: r.height / r.width, clipped: [...d.querySelectorAll('.screen')].filter(s => s.scrollHeight > s.clientHeight + 1).map(s => s.id)};
   }));
   assert.ok(frame.length === 1 && Math.abs(frame[0].ratio - 844 / 390) < .02 && !frame[0].clipped.length, JSON.stringify(frame));
+  // Narrowing the window from a scaled-down phone gives the same phone as loading at that width:
+  // a 721px column has room for the full 360px phone (it once kept shrinking it instead).
+  const size = page.viewportSize();
+  await page.setViewportSize({width: 1024, height: 700});
+  await page.setViewportSize({width: 800, height: 900});
+  await page.waitForFunction(() => Math.round(document.querySelector('.device').getBoundingClientRect().width) === 360);
+  await page.setViewportSize(size);
 
   // Check in: without a chosen priority, the lowest rating is suggested; nothing leaves the page.
   await page.locator('#checkin').scrollIntoViewIfNeeded();

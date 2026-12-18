@@ -637,7 +637,6 @@ html{scrollbar-gutter:stable}
 .you-card b{font-size:14px;color:var(--ink)}
 .you-card p+p span{font-size:12px;color:var(--muted)}
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
-.feature.reverse .app-figure{order:-1}
 .feature-copy h2{margin-bottom:24px}
 .feature-note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
 .pillar-list{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin:30px 0 0}
@@ -756,7 +755,6 @@ html{scrollbar-gutter:stable}
   .systems{grid-template-columns:1fr}
   .systems li{padding:26px 24px 24px}
   .feature{grid-template-columns:1fr;gap:40px}
-  .feature.reverse .app-figure{order:1}
   .pillar-list{grid-template-columns:1fr}
   .app-screen{padding:16px;border-radius:26px}
   .app-screen.device{padding:0;border-radius:14% / 6.47%}
@@ -1032,7 +1030,7 @@ body:has(dialog[open]) .chapters{-webkit-backdrop-filter:none;backdrop-filter:no
   .tour-switch{display:inline-flex;grid-row:1;justify-self:center;background:#e8e8ed}
   .tour-switch button{color:#515154}
   .tour-switch [aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  .tour-phone{grid-column:1;grid-row:2;position:static;justify-self:center}
+  .tour-phone{grid-column:1;grid-row:2;position:static}
   .tour-steps{grid-column:1;grid-row:3}
   .tour-step{display:block;min-height:0;padding:0}
   .tour-step:not(.is-active){display:none}
