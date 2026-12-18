@@ -165,7 +165,7 @@
         <div class="screens">
           <div class="screen is-active" data-screen="growth" id="growth-app">
             <div class="app-bar"><strong>My Growth</strong><span>December</span></div>
-            <figure class="stat-chart light" id="growth-chart"><svg viewBox="-18 0 356 352" role="img" aria-label="Pillar chart"></svg><figcaption><i class="key now"></i>This month <i class="key ghost"></i>Last month</figcaption></figure>
+            <figure class="stat-chart light" id="growth-chart"><svg viewBox="-30 -8 380 362" role="img" aria-label="Pillar chart"></svg><figcaption><i class="key now"></i>This month <i class="key ghost"></i>Last month</figcaption></figure>
             <div class="pillar-grid" role="group" aria-label="Pillars. Choose one to see its goal and quests."><button type="button" class="pillar-card" data-pillar="wealth" aria-pressed="false"><span class="pc-name">Wealth</span><span class="pc-score">5<small>/10</small></span><span class="pc-delta">Same</span></button><button type="button" class="pillar-card is-priority" data-pillar="career" aria-pressed="true"><span class="pc-name">Career &amp; Business</span><span class="pc-score">6<small>/10</small></span><span class="pc-delta up">+1</span></button><button type="button" class="pillar-card" data-pillar="health" aria-pressed="false"><span class="pc-name">Health</span><span class="pc-score">4<small>/10</small></span><span class="pc-delta">Same</span></button><button type="button" class="pillar-card" data-pillar="fulfillment" aria-pressed="false"><span class="pc-name">Fulfillment</span><span class="pc-score">7<small>/10</small></span><span class="pc-delta up">+1</span></button></div>
             <div class="pillar-detail" id="pillar-detail" aria-live="polite">
           <p class="pd-label">Goal</p><p class="pd-goal">Communicate with clients more confidently</p>
@@ -174,7 +174,7 @@
           </div>
           <div class="screen" data-screen="learn" id="learn-app">
             <div class="app-bar"><strong>The 7S</strong><span class="sample-tag">Sample</span></div>
-            <figure class="stat-chart light" id="learn-chart"><svg viewBox="-18 0 356 352" role="img" aria-label="7S chart"></svg></figure>
+            <figure class="stat-chart light" id="learn-chart"><svg viewBox="-30 -8 380 362" role="img" aria-label="7S chart"></svg></figure>
             <ol class="learn-list"><li><span>1</span><b>State</b><i>3 of 4 lessons</i></li><li><span>2</span><b>Story</b><i>1 of 4 lessons</i></li><li><span>3</span><b>Strategy</b><i>4 of 4 lessons</i></li><li><span>4</span><b>Structure</b><i>2 of 4 lessons</i></li><li><span>5</span><b>Self-Image</b><i>2 of 4 lessons</i></li><li><span>6</span><b>Self-Mastery</b><i>3 of 4 lessons</i></li><li><span>7</span><b>Systems</b><i>0 of 4 lessons</i></li></ol>
           </div>
           <div class="screen chat" data-screen="ai" id="chat" role="img" aria-label="Preview of an MJ AI conversation. A member says they keep putting off a hard conversation with a client. MJ AI connects it to their Career and Business priority, asks what story they tell themselves, then suggests a small Growth Quest: prepare three talking points and start the conversation this week. Sample conversation.">
@@ -346,29 +346,29 @@
       </div>
       <div class="ci-pane" id="ci-pane-pillars" role="tabpanel" aria-labelledby="ci-tab-pillars" data-group="pillars">
         <figure class="stat-chart" id="stat-live">
-          <svg viewBox="-18 0 356 352" role="img" aria-label="Stat chart of your four ratings"></svg>
+          <svg viewBox="-30 -8 380 362" role="img" aria-label="Stat chart of your four ratings"></svg>
           <figcaption>Your stat chart · moves as you rate</figcaption>
         </figure>
         <div class="sliders">
-        <label class="slider"><span>Wealth</span><output for="ci-wealth">5</output><input type="range" id="ci-wealth" name="wealth" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
-        <label class="slider"><span>Career &amp; Business</span><output for="ci-career">5</output><input type="range" id="ci-career" name="career" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
-        <label class="slider"><span>Health</span><output for="ci-health">5</output><input type="range" id="ci-health" name="health" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
-        <label class="slider"><span>Fulfillment</span><output for="ci-fulfillment">5</output><input type="range" id="ci-fulfillment" name="fulfillment" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+        <label class="slider"><span>Wealth</span><output for="ci-wealth">5</output><input type="range" aria-label="Wealth" id="ci-wealth" name="wealth" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+        <label class="slider"><span>Career &amp; Business</span><output for="ci-career">5</output><input type="range" aria-label="Career &amp; Business" id="ci-career" name="career" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+        <label class="slider"><span>Health</span><output for="ci-health">5</output><input type="range" aria-label="Health" id="ci-health" name="health" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+        <label class="slider"><span>Fulfillment</span><output for="ci-fulfillment">5</output><input type="range" aria-label="Fulfillment" id="ci-fulfillment" name="fulfillment" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
       </div>
       </div>
       <div class="ci-pane" id="ci-pane-7s" role="tabpanel" aria-labelledby="ci-tab-7s" data-group="seven" hidden>
         <figure class="stat-chart" id="stat-live-7s">
-          <svg viewBox="-18 0 356 352" role="img" aria-label="Stat chart of your 7S ratings"></svg>
+          <svg viewBox="-30 -8 380 362" role="img" aria-label="Stat chart of your 7S ratings"></svg>
           <figcaption>Optional. How strong does each foundation feel?</figcaption>
         </figure>
         <div class="sliders seven-sliders">
-          <label class="slider"><span><i>1</i>State</span><output for="ci7-state">5</output><input type="range" id="ci7-state" name="state" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
-          <label class="slider"><span><i>2</i>Story</span><output for="ci7-story">5</output><input type="range" id="ci7-story" name="story" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
-          <label class="slider"><span><i>3</i>Strategy</span><output for="ci7-strategy">5</output><input type="range" id="ci7-strategy" name="strategy" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
-          <label class="slider"><span><i>4</i>Structure</span><output for="ci7-structure">5</output><input type="range" id="ci7-structure" name="structure" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
-          <label class="slider"><span><i>5</i>Self-Image</span><output for="ci7-selfImage">5</output><input type="range" id="ci7-selfImage" name="selfImage" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
-          <label class="slider"><span><i>6</i>Self-Mastery</span><output for="ci7-selfMastery">5</output><input type="range" id="ci7-selfMastery" name="selfMastery" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
-          <label class="slider"><span><i>7</i>Systems</span><output for="ci7-systems">5</output><input type="range" id="ci7-systems" name="systems" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>1</i>State</span><output for="ci7-state">5</output><input type="range" aria-label="State" id="ci7-state" name="state" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>2</i>Story</span><output for="ci7-story">5</output><input type="range" aria-label="Story" id="ci7-story" name="story" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>3</i>Strategy</span><output for="ci7-strategy">5</output><input type="range" aria-label="Strategy" id="ci7-strategy" name="strategy" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>4</i>Structure</span><output for="ci7-structure">5</output><input type="range" aria-label="Structure" id="ci7-structure" name="structure" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>5</i>Self-Image</span><output for="ci7-selfImage">5</output><input type="range" aria-label="Self-Image" id="ci7-selfImage" name="selfImage" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>6</i>Self-Mastery</span><output for="ci7-selfMastery">5</output><input type="range" aria-label="Self-Mastery" id="ci7-selfMastery" name="selfMastery" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
+          <label class="slider"><span><i>7</i>Systems</span><output for="ci7-systems">5</output><input type="range" aria-label="Systems" id="ci7-systems" name="systems" min="1" max="10" step="0.01" value="5" aria-valuetext="5 out of 10"></label>
         </div>
       </div>
       <fieldset class="priority"><legend>What matters most right now?</legend>
@@ -380,11 +380,11 @@
       <p class="overline">YOUR STARTING POINT</p>
       <h3 id="result-title">Your priority: <span id="result-priority">Health</span>.</h3>
       <div class="result-stats">
-        <figure class="stat-chart" id="stat-result"><svg viewBox="-18 0 356 352" role="img" aria-label="Your stat chart"></svg></figure>
+        <figure class="stat-chart" id="stat-result"><svg viewBox="-30 -8 380 362" role="img" aria-label="Your stat chart"></svg></figure>
         <ul class="result-bars" id="result-bars"></ul>
       </div>
       <div class="result-seven" id="result-seven" hidden>
-        <figure class="stat-chart" id="stat-result-7s"><svg viewBox="-18 0 356 352" role="img" aria-label="Your 7S chart"></svg></figure>
+        <figure class="stat-chart" id="stat-result-7s"><svg viewBox="-30 -8 380 362" role="img" aria-label="Your 7S chart"></svg></figure>
         <p><span class="sample-tag dark">Sample</span><b id="result-seven-text"></b><span>The 7S ratings are a sample of how the app could show them.</span></p>
       </div>
       <p class="result-quest"><span>A first Growth Quest could be</span><b id="result-quest"></b></p>

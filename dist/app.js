@@ -676,7 +676,9 @@ function statChart(svg, labels, names = labels) {
   const grad = el('radialGradient', {id: `${uid}-fill`, cx: C, cy: CY, r: R, gradientUnits: 'userSpaceOnUse'}, el('defs', {}));
   el('stop', {offset: '0', class: 'sc-stop-in'}, grad);
   el('stop', {offset: '1', class: 'sc-stop-out'}, grad);
-  [1, .8, .6, .4, .2].forEach((f, i) => el('polygon', {class: 'sc-ring' + (i % 2 ? ' alt' : ''), points: shape(R * f)}));
+  // Circular grade rings (A outermost, E innermost) and a faint orbit through the grade badges.
+  el('circle', {class: 'sc-orbit', cx: C, cy: CY, r: R + 30});
+  [1, .8, .6, .4, .2].forEach((f, i) => el('circle', {class: 'sc-ring' + (i % 2 ? ' alt' : ''), cx: C, cy: CY, r: R * f}));
   keys.forEach((_, i) => el('line', {class: 'sc-axis', x1: C, y1: CY, x2: at(i, R)[0], y2: at(i, R)[1]}));
   ['A', 'B', 'C', 'D', 'E'].forEach((g, i) => { el('text', {class: 'sc-scale', x: C + 6, y: CY - R * (1 - i * .2) + 12}).textContent = g; });
   const ghost = el('polygon', {class: 'sc-ghost'});
@@ -1080,7 +1082,7 @@ function growChart(chart, target, focus, done) {
 
 // Stat card: a 1080 x 1920 story image of the result, drawn in the browser. Nothing is uploaded.
 // Phones share it straight to an app where they can; everywhere else it downloads.
-const STYLE_PROPS = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linejoin', 'opacity', 'font-size', 'font-weight', 'text-anchor', 'stop-color', 'stop-opacity'];
+const STYLE_PROPS = ['filter', 'fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linejoin', 'opacity', 'font-size', 'font-weight', 'text-anchor', 'stop-color', 'stop-opacity'];
 function inlineChart(svg) {
   const copy = svg.cloneNode(true);
   const from = [svg, ...svg.querySelectorAll('*')], to = [copy, ...copy.querySelectorAll('*')];

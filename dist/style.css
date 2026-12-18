@@ -599,8 +599,12 @@ html{scrollbar-gutter:stable}
 .tour-grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:0 72px;align-items:start}
 .tour-switch{display:none}
 .tour-steps{grid-column:1;grid-row:1}
-.tour-step{display:flex;align-items:center;min-height:82vh;padding:6vh 0;transition:opacity 320ms ease}
-.tour-step:not(.is-active){opacity:.3}
+.tour-step{display:flex;align-items:center;min-height:82vh;padding:6vh 0}
+/* The story on the phone is marked by a blue label and a short bar, so the others stay fully readable. */
+.tour-step .overline{position:relative;transition:color 240ms ease}
+.tour-step .overline::before{content:"";position:absolute;left:-20px;top:50%;width:3px;height:22px;border-radius:2px;background:var(--blue);transform:translateY(-50%) scaleY(0);transition:transform 240ms var(--ease-out)}
+.tour-step.is-active .overline{color:var(--blue)}
+.tour-step.is-active .overline::before{transform:translateY(-50%) scaleY(1)}
 .tour-phone{grid-column:2;grid-row:1;position:sticky;top:calc(var(--hh,64px) + 60px);margin:0;padding-top:4px}
 #growth-app .stat-chart{width:100%;max-width:240px;margin:-8px auto 0}
 #growth-app .pillar-grid{gap:8px;margin-top:10px}
@@ -714,7 +718,7 @@ html{scrollbar-gutter:stable}
 .quest-fields dt{font-size:12px;color:var(--muted)}
 .quest-fields dd{margin:0;font-size:13px;line-height:1.45;color:var(--ink)}
 .lifecycle{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:16px 0 8px}
-.lifecycle button{min-height:40px;padding:9px 0 0;border-top:3px solid #d7d7dc;background:none;font-size:11px;font-weight:600;color:var(--muted);text-align:center;transition:border-color 200ms ease,color 200ms ease}
+.lifecycle button{min-height:46px;padding:9px 0 0;border-top:3px solid #d7d7dc;background:none;font-size:11px;font-weight:600;color:var(--muted);text-align:center;transition:border-color 200ms ease,color 200ms ease}
 .stage-note{min-height:2.9em;margin:0 2px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
 .lifecycle .done{border-color:var(--blue);color:var(--ink)}
 .lifecycle .now{border-color:var(--blue);color:var(--blue)}
@@ -856,7 +860,7 @@ body:has(dialog[open]) .chapters{-webkit-backdrop-filter:none;backdrop-filter:no
 .checkin-form{max-width:none;background:linear-gradient(90deg,#161617 0,#161617 46%,rgba(22,22,23,.6) 64%,rgba(22,22,23,.12) 100%)}
 .ci-mode,.tour-switch{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:#2c2c2e}
 .ci-mode{margin-bottom:24px}
-.ci-mode button,.tour-switch button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:99px;background:none;font:inherit;font-size:14px;font-weight:600;color:#a1a1a6;cursor:pointer;transition:background-color 200ms ease,color 200ms ease}
+.ci-mode button,.tour-switch button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:99px;background:none;font:inherit;font-size:14px;font-weight:600;color:#a1a1a6;cursor:pointer;min-height:44px;transition:background-color 200ms ease,color 200ms ease}
 .ci-mode [aria-selected="true"]{background:#48484a;color:#fff}
 .ci-mode button:focus-visible,.tour-switch button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .ci-pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:8px 64px;align-items:center}
@@ -873,6 +877,8 @@ body:has(dialog[open]) .chapters{-webkit-backdrop-filter:none;backdrop-filter:no
 .sc-axis{stroke:rgba(255,255,255,.14);stroke-width:1}
 .sc-stop-in{stop-color:rgba(47,140,255,.1)}
 .sc-stop-out{stop-color:rgba(47,140,255,.62)}
+.sc-orbit{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1;stroke-dasharray:2 5}
+.stat-chart.light .sc-orbit{stroke:#d2d2d7}
 .sc-ghost{fill:none;stroke:#86868b;stroke-width:1.5;stroke-dasharray:4 4}
 .sc-scale{font-size:10px;font-weight:700;fill:#6e6e73}
 .sc-area{stroke:#4c9dff;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(47,140,255,.45))}

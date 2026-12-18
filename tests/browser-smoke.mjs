@@ -157,6 +157,9 @@ async function howItWorks(page) {
   // Check in: without a chosen priority, the lowest rating is suggested; nothing leaves the page.
   await page.locator('#checkin').scrollIntoViewIfNeeded();
   // Arrow keys move one whole point; the stat chart grades follow the ratings.
+  // Every slider is announced by its name, not by the number beside it.
+  assert.equal(await page.getByRole('slider', {name: 'Career & Business', includeHidden: true}).count(), 1);
+  assert.equal(await page.getByRole('slider', {name: 'Self-Mastery', includeHidden: true}).count(), 1);
   await page.locator('#ci-wealth').fill('5');
   await page.locator('#ci-wealth').press('ArrowRight');
   await page.locator('#ci-wealth').press('ArrowRight');
