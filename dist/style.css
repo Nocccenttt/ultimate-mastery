@@ -167,7 +167,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .unlock.locked .lock{opacity:1;transform:none}
 .unlock.locked .unlock-name{color:rgba(255,255,255,.78)}
 .unlock.locked .unlock-state{color:rgba(255,255,255,.62)}
-.unlock.unlocking .unlock-icon{animation:unlock-pop 460ms var(--ease-out) var(--d,0ms) both}
+.unlock.unlocking .unlock-icon{animation:unlock-pop 380ms var(--ease-out) var(--d,0ms) both}
 .collection.instant *{transition-delay:0ms!important;animation:none!important}
 .collection-bleed{max-width:1680px;margin-inline:auto;padding-inline:24px}
 .unlock-tag,.unlock-line{display:none}
@@ -345,7 +345,7 @@ mark.todo{padding:1px 4px;border-radius:5px;background:#ffe9a8;color:#3d3000}
 .footer-link{display:inline-flex;align-items:center;min-height:44px;font-size:12px;color:#65656c}
 
 /* Scroll reveal: subtle (UI/UX Pro Max motion 3/10). Visible by default; hidden only once JS runs. */
-.js .reveal{opacity:0;transform:translateY(16px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out)}
 .js .reveal.in{opacity:1;transform:none}
 .js .tiles .reveal:nth-child(even){transition-delay:60ms}
 
@@ -360,7 +360,7 @@ dialog .close svg{width:18px;height:18px;stroke-width:2}
 /* Course detail: a white sheet behind a photo that grows out of its tile. */
 .piece{fill:currentColor;stroke:none}
 #course-dialog{width:auto;max-width:min(1000px,calc(100vw - 48px));background:transparent;box-shadow:none;isolation:isolate}
-#course-dialog[open]::backdrop{animation:fade-in 300ms ease}
+#course-dialog[open]::backdrop{animation:fade-in 200ms ease}
 dialog[data-still]{animation:none!important}
 #course-dialog.morph{overflow:visible}
 #course-dialog.morph.is-closing{animation:none}
@@ -368,7 +368,7 @@ dialog[data-still]{animation:none!important}
 .cd-glow{position:absolute;inset:0;z-index:-2;border-radius:28px;box-shadow:0 30px 120px rgba(0,0,0,.28)}
 .unlock.lifted{opacity:0}
 .cd-media .cd-photo{position:absolute;inset:0}
-#course-dialog.is-closing::backdrop{animation-duration:300ms}
+#course-dialog.is-closing::backdrop{animation-duration:240ms}
 #course-dialog.dismissing::backdrop{animation:fade-out 240ms ease forwards}
 .cd-grabber{display:none}
 #course-detail{display:grid;grid-template-columns:auto minmax(0,440px);gap:48px;align-items:center;padding:16px 56px 16px 16px}
@@ -389,9 +389,9 @@ dialog[data-still]{animation:none!important}
 .cd-nav{display:flex;align-items:center;gap:8px}
 .cd-count{min-width:52px;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .cd-step svg{width:18px;height:18px;stroke-width:2}
-.cd-in{animation:cd-in 460ms var(--ease-out) both;animation-delay:calc(var(--base,140ms) + var(--i,0) * 45ms)}
+.cd-in{animation:cd-in 320ms var(--ease-out) both;animation-delay:calc(var(--base,110ms) + var(--i,0) * 30ms)}
 #course-detail.instant *{animation:none!important}
-@keyframes cd-in{from{opacity:0;transform:translate(var(--dx,0),10px)}}.checkout-shell{display:grid;grid-template-columns:.9fr 1.1fr}
+@keyframes cd-in{from{opacity:0;transform:translate(var(--dx,0),8px)}}.checkout-shell{display:grid;grid-template-columns:.9fr 1.1fr}
 .checkout-intro{padding:50px 36px;background:var(--surface)}
 .checkout-intro .overline{font-size:11px}
 .checkout-intro h2{font-size:40px}
@@ -416,6 +416,8 @@ dialog[data-still]{animation:none!important}
 #complete>p:not(.overline){font-size:15px;margin-bottom:28px}
 .checkout-panel .enter-step{animation:step-in 200ms var(--ease-out)}
 body:has(dialog[open]){overflow:hidden}
+/* Locking scroll hides the scrollbar; reserving its gutter keeps the page (and the tile being lifted) from shifting. */
+html{scrollbar-gutter:stable}
 @keyframes dialog-in{from{opacity:0;transform:scale(.97)}}
 @keyframes dialog-out{to{opacity:0;transform:scale(.97)}}
 @keyframes fade-in{from{opacity:0}}
@@ -431,7 +433,7 @@ body:has(dialog[open]){overflow:hidden}
   .text-link:hover{text-decoration:underline;text-underline-offset:4px}
   .navlinks a:hover,.footer-link:hover{color:var(--blue)}
   .tier-switch button[aria-pressed="false"]:hover{color:var(--ink)}
-  .unlock-photo{transition:transform 450ms var(--ease-out)}
+  .unlock-photo{transition:transform 300ms var(--ease-out)}
   .unlock:hover .unlock-photo{transform:scale(1.05)}
 }
 
@@ -532,7 +534,7 @@ body:has(dialog[open]){overflow:hidden}
   .footer-top{flex-wrap:wrap;gap:16px 28px}
   .footer-top p{order:3;width:100%}
   dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 12px);border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
-  dialog[open]{animation:sheet-in 400ms var(--ease-drawer)}
+  dialog[open]{animation:sheet-in 320ms var(--ease-drawer)}
   dialog.is-closing{animation:sheet-out 220ms var(--ease-drawer) forwards}
   dialog .close{right:10px;top:10px}
   .checkout-shell{display:block}

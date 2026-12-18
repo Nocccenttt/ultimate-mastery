@@ -63,7 +63,7 @@ function setTier(tier, instant) {
     const unlocking = tile.classList.contains('locked') && !locked;
     tile.classList.toggle('locked', locked);
     tile.classList.remove('unlocking');
-    tile.style.setProperty('--d', unlocking ? `${order++ * 70}ms` : '0ms');
+    tile.style.setProperty('--d', unlocking ? `${order++ * 50}ms` : '0ms');
     if (unlocking) {
       void tile.offsetWidth; // restart the pop if the switch is flipped quickly
       tile.classList.add('unlocking');
@@ -380,7 +380,7 @@ function renderCourse(index) {
   current = index;
   const locked = tiles[index].classList.contains('locked');
   courseDetail.style.setProperty('--dx', '0px');
-  courseDetail.style.setProperty('--base', '220ms');
+  courseDetail.style.setProperty('--base', '110ms');
   courseDetail.innerHTML = `<div class="cd-media"><span class="cd-grabber" aria-hidden="true"></span><img class="cd-photo" draggable="false" decoding="async" src="assets/${courses[index].image}" alt="" width="960" height="1200"><span class="cd-piece${locked ? ' is-locked' : ''}">${pieceHTML(index)}</span></div>${copyHTML(index)}`;
 }
 
@@ -410,7 +410,7 @@ function openCourse(index, trigger, keyboard) {
   const media = courseDialog.querySelector('.cd-media');
   const sheet = courseDialog.querySelector('.cd-sheet');
   const from = tileRect(index);
-  const grow = {duration: 560, easing: drawer};
+  const grow = {duration: 400, easing: drawer};
   if (from) {
     lifted = tiles[index];
     lifted.classList.add('lifted');
@@ -419,10 +419,10 @@ function openCourse(index, trigger, keyboard) {
     // A hovered tile shows its photo at 105%; start there so the lift has no jump.
     if (lifted.matches(':hover')) media.querySelector('.cd-photo').animate([{transform: 'scale(1.05)'}, {transform: 'none'}], grow);
   } else {
-    sheet.animate([{opacity: 0, transform: 'scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 320, easing: easeOut});
+    sheet.animate([{opacity: 0, transform: 'scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: easeOut});
   }
-  courseDialog.querySelector('.cd-glow').animate([{opacity: 0}, {opacity: 1}], {duration: 300, delay: 260, easing: 'ease', fill: 'backwards'});
-  courseDialog.querySelector('.close').animate([{opacity: 0}, {opacity: 1}], {duration: 240, delay: 300, easing: 'ease', fill: 'backwards'});
+  courseDialog.querySelector('.cd-glow').animate([{opacity: 0}, {opacity: 1}], {duration: 240, delay: 160, easing: 'ease', fill: 'backwards'});
+  courseDialog.querySelector('.close').animate([{opacity: 0}, {opacity: 1}], {duration: 160, delay: 200, easing: 'ease', fill: 'backwards'});
 }
 
 function closeCourse() {
@@ -437,8 +437,8 @@ function closeCourse() {
   [media, sheet, ...media.querySelectorAll('.cd-photo')].forEach(el => el.getAnimations().forEach(animation => animation.cancel()));
   const to = tileRect(current);
   // The copy leaves first (from whatever opacity it has reached), then the photo and sheet travel.
-  const back = {duration: 360, delay: 50, easing: drawer, fill: 'both'};
-  courseDialog.querySelectorAll('.cd-copy, .close, .cd-glow').forEach(el => el.animate([{opacity: 0}], {duration: 90, easing: 'ease', fill: 'forwards'}));
+  const back = {duration: 300, delay: 20, easing: drawer, fill: 'both'};
+  courseDialog.querySelectorAll('.cd-copy, .close, .cd-glow').forEach(el => el.animate([{opacity: 0}], {duration: 70, easing: 'ease', fill: 'forwards'}));
   let done;
   if (to) {
     const tile = tiles[current];
@@ -448,11 +448,11 @@ function closeCourse() {
     sheet.animate([{...onto(sheet, sheetNow, 28), opacity: 1}, {opacity: 1, offset: .45}, {...onto(sheet, to, 28), opacity: 0}], back);
     done = media.animate([{...onto(media, mediaNow, 20), opacity: 1}, {opacity: 1, offset: .7}, {...onto(media, to, 28), opacity: 0}], back).finished;
     // The tile fades up underneath as the photo lands, so its title and icon arrive softly.
-    tile.animate([{opacity: 0}, {opacity: 1}], {duration: 160, delay: 270, easing: 'ease', fill: 'backwards'});
+    tile.animate([{opacity: 0}, {opacity: 1}], {duration: 120, delay: 200, easing: 'ease', fill: 'backwards'});
     tile.classList.remove('lifted');
   } else {
-    sheet.animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...back, duration: 200});
-    done = media.animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...back, duration: 200}).finished;
+    sheet.animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...back, duration: 160});
+    done = media.animate([{opacity: 1}, {opacity: 0, transform: 'scale(.97)'}], {...back, duration: 160}).finished;
   }
   opener = tiles[current];
   done.then(() => {
@@ -489,13 +489,13 @@ function stepCourse(dir, animated) {
   const old = [...media.querySelectorAll('.cd-photo')];
   const photo = Object.assign(document.createElement('img'), {className: 'cd-photo is-next', draggable: false, decoding: 'async', src: `assets/${courses[index].image}`, alt: '', width: 960, height: 1200});
   media.querySelector('.cd-piece').before(photo);
-  photo.animate([{opacity: 0, transform: 'scale(1.04)'}, {opacity: 1, transform: 'none'}], {duration: 440, easing: easeOut}).finished
+  photo.animate([{opacity: 0, transform: 'scale(1.04)'}, {opacity: 1, transform: 'none'}], {duration: 300, easing: easeOut}).finished
     .then(() => old.forEach(img => img.remove()), () => {});
   const piece = media.querySelector('.cd-piece');
   piece.classList.toggle('is-locked', tiles[index].classList.contains('locked'));
   piece.innerHTML = pieceHTML(index);
-  piece.firstElementChild.animate([{opacity: 0, transform: 'scale(.8)'}, {opacity: 1, transform: 'none'}], {duration: 300, easing: easeOut});
-  const exit = courseDetail.querySelector('.cd-copy').animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: `translateX(${-dir * 12}px)`}], {duration: 120, easing: easeOut, fill: 'forwards'});
+  piece.firstElementChild.animate([{opacity: 0, transform: 'scale(.8)'}, {opacity: 1, transform: 'none'}], {duration: 220, easing: easeOut});
+  const exit = courseDetail.querySelector('.cd-copy').animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: `translateX(${-dir * 12}px)`}], {duration: 80, easing: easeOut, fill: 'forwards'});
   const step = {exit, index, dir};
   pending = step;
   exit.finished.then(() => { if (pending === step) finishStep(); }, () => {});
