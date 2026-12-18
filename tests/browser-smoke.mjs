@@ -2,7 +2,20 @@ import assert from 'node:assert/strict';
 
 // Pass a Playwright `page` already open on the served dist/ folder. No browser is launched here.
 export async function membershipSmoke(page) {
-  assert.equal(await page.getByRole('heading', {name: 'Go beyond the blueprint. Master every part of you.', exact: true}).count(), 1);
+  assert.equal(await page.getByRole('heading', {name: 'Master yourself. Expand everything.', level: 1, exact: true}).count(), 1);
+
+  // The playbook's five website sections are on the page.
+  for (const name of ['Grow in what matters most.', 'Master the foundations. Expand your possibilities.',
+    'Your journey is personal. Your coaching should be, too.', 'Turn what you learn into how you live.',
+    'See your progress. Shape what’s next.']) {
+    assert.equal(await page.getByRole('heading', {name, exact: true}).count(), 1, name);
+  }
+  // Playbook guardrails: every app preview is labelled as sample data, and no tier is promised
+  // MJ AI, Growth Quests or a Success Partner until the entitlements per tier are confirmed.
+  const previews = await page.locator('.app-figure').evaluateAll(figs => figs.map(f => f.querySelector('figcaption')?.textContent ?? ''));
+  assert.ok(previews.length >= 6 && previews.every(c => /sample/i.test(c)), `unlabelled preview: ${previews}`);
+  const promises = await page.locator('#compare-table, #inclusions, .steps, #enroll-dialog').allTextContents();
+  assert.ok(!/MJ AI|Growth Quest|Success Partner/i.test(promises.join(' ')), 'an entitlement is promised before it is confirmed');
 
   // One price to buy: $199. Success Blueprint's $99 appears only in the comparison table, and
   // Ultimate Mastery Plus ($399) only in the table and its teaser, neither with a checkout button. No Platinum.
